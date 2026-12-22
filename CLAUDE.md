@@ -20,11 +20,13 @@ inglés, con una página por rubro. Respondé siempre en español.
   navegar seguro dondequiera que estés (`VPN` en `app/lib/oferta.ts`). Una
   VPN no da internet: protege la conexión que el cliente ya tiene (Wi-Fi o
   datos). **Nunca prometer «internet gratis»**: así se publicó un día y se
-  corrigió el 22/12/2026, al saber que se entrega con una VPN. Va en el lema
-  del hero y del loader, la cinta, el universo de canales, la barra de estado
+  corrigió el 22/12/2026, al saber que se entrega con una VPN. El lema del
+  hero, del loader y de la imagen al compartir dice «Te damos VPN para navegar
+  seguro en todas partes» («We give you a VPN to browse securely everywhere»).
+  La VPN va además en la cinta, el universo de canales, la barra de estado
   de los celulares animados, «Armá tu colmena» (bajo el precio del plan pago,
   el final del armado y el mensaje de WhatsApp; con Gratis se apaga), el pie,
-  la descripción, la imagen al compartir y la pregunta frecuente «¿Qué es la
+  la descripción y la pregunta frecuente «¿Qué es la
   VPN incluida?». No inventar proveedor, países ni límites. En el plan va bajo
   el precio y no en una línea propia: con una línea más, el Black anual no
   entra en el celular. Su ícono es un escudo, no un globo.

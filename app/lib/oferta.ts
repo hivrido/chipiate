@@ -50,7 +50,7 @@ export const RUTA: Record<Lang, string> = { es: "", en: "/en" };
  * pregunta frecuente. Gratis no la incluye: se apaga con el resto.
  */
 export const VPN = {
-  lema: { es: "VPN incluida: navegá seguro dondequiera que estés", en: "VPN included: browse securely wherever you are" },
+  lema: { es: "Te damos VPN para navegar seguro en todas partes", en: "We give you a VPN to browse securely everywhere" },
   corto: { es: "VPN incluida en todo el mundo", en: "VPN included worldwide" },
   /** Bajo el precio del plan pago. */
   plan: { es: "VPN incluida", en: "VPN included" },
