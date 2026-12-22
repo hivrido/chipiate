@@ -1217,3 +1217,20 @@ button.ac-nodo:focus-visible { outline: 2px solid var(--violet-light); outline-o
   .ac-tira { --w: 30px; margin-bottom: 10px; }
   .ac-monedas { margin-bottom: 4px; }
 }
+/* Menos de 350 px (320, el primer iPhone SE): el texto se parte más y los
+   640 px de alto ya no alcanzan para el plan Black anual ni para los datos
+   con errores. El celular gana 40 px de alto; la cabecera del plan pasa a
+   una columna —nombre, precio, facturación, internet— en lugar de partir el
+   nombre en dos renglones, y los nombres de las monedas se juntan menos para
+   que DIAMANTE no pise a BLACK. */
+@media (max-width: 349px) {
+  .ac { height: 680px; }
+  .ac-plan-cab { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .ac-plan-cab > p { display: contents; }
+  .ac-plan-cab b { order: 1; }
+  .ac-plan-cab .ac-plan-precio { text-align: left; }
+  .ac-plan-precio span { order: 2; }
+  .ac-plan-cab p:first-child small { order: 3; }
+  .ac-plan-cab .ac-plan-internet { order: 4; }
+  .ofx-moneda-nombre { font-size: 0.46rem; letter-spacing: 0.04em; }
+}
