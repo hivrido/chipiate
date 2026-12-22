@@ -1,6 +1,6 @@
 /**
- * Las páginas de Agentes Chipiate, en los dos idiomas: la principal
- * (/agentes, /en/agents) y las de cada rubro. Componentes de servidor: todo el
+ * Las páginas de Chipiate, en los dos idiomas: la principal (/, /en/) y
+ * las de cada rubro. Componentes de servidor: todo el
  * texto llega con el HTML y sale de app/lib/oferta.ts.
  *
  * Usan las piezas de la casa —hero .dw-*, cinta, SectionTitle, ScrollReveal,
@@ -35,6 +35,7 @@ import Medicion from "./Medicion";
 import {
   AREAS,
   FAQ,
+  INTERNET,
   PAQUETES,
   PRODUCTOS,
   RUBROS,
@@ -78,7 +79,7 @@ function BotonWa({
 
 /* ── Hero ── */
 
-function Hero({ lang, t, titulo, texto, otra, pagina }: P & { titulo: string; texto: string; otra: string; pagina?: string }) {
+function Hero({ lang, t, titulo, texto, pagina }: P & { titulo: string; texto: string; pagina?: string }) {
   const demo = wa(demoWhatsappNumber, t.msj.demo);
   const agendar = wa(whatsappNumber, t.msj.agendar);
   return (
@@ -90,9 +91,6 @@ function Hero({ lang, t, titulo, texto, otra, pagina }: P & { titulo: string; te
             <b>{t.heroEyebrow[0]}</b>
             <span>{t.heroEyebrow[1]}</span>
           </p>
-          <a className="ofx-idioma" href={otra} hrefLang={lang === "es" ? "en" : "es"} lang={lang === "es" ? "en" : "es"}>
-            {t.idioma}
-          </a>
         </div>
         <div className="ofx-hero-grid">
           <div className="ofx-hero-copy">
@@ -118,15 +116,20 @@ function Hero({ lang, t, titulo, texto, otra, pagina }: P & { titulo: string; te
   );
 }
 
+/* La cinta de agentes. El internet gratis se cuela dos veces por vuelta, en
+   dorado y con su globo: al arrancar y a la mitad. */
 function Cinta({ lang }: { lang: Lang }) {
-  const items = AREAS.flatMap((a) => a.agentes.filter((g) => g.status === "disponible").map((g) => g.nombre[lang]));
+  const agentes = AREAS.flatMap((a) => a.agentes.filter((g) => g.status === "disponible").map((g) => g.nombre[lang]));
+  const mitad = Math.ceil(agentes.length / 2);
+  const internet = INTERNET.corto[lang];
+  const items = [internet, ...agentes.slice(0, mitad), internet, ...agentes.slice(mitad)];
   return (
     <div className="web-ticker" aria-hidden>
       <div className="web-ticker-track">
         {[0, 1].map((c) => (
           <div className="web-ticker-run" key={c}>
-            {items.map((x) => (
-              <span className="web-ticker-item" key={x}>{x}<i className="web-ticker-dot" /></span>
+            {items.map((x, i) => (
+              <span className={`web-ticker-item${x === internet ? " is-internet" : ""}`} key={i}>{x}<i className="web-ticker-dot" /></span>
             ))}
           </div>
         ))}
@@ -454,7 +457,7 @@ export function PaginaOferta({ lang }: { lang: Lang }) {
   return (
     <div className="ofx" lang={lang}>
       <Medicion />
-      <Hero {...p} titulo={t.heroTitulo} texto={t.heroTexto} otra={`${RUTA[lang === "es" ? "en" : "es"]}/`} />
+      <Hero {...p} titulo={t.heroTitulo} texto={t.heroTexto} />
       <AsiSeUsa lang={lang} datos={EXPLICADO_GENERAL} rubro="general" />
       <Semana lang={lang} datos={EXPLICADO_GENERAL} rubro="general" />
       <Cinta lang={lang} />
@@ -483,7 +486,6 @@ export function PaginaRubro({ lang, rubro }: { lang: Lang; rubro: Rubro }) {
         {...p}
         titulo={rubro.titulo[lang]}
         texto={rubro.subtitulo[lang]}
-        otra={`${RUTA[lang === "es" ? "en" : "es"]}/${rubro.slug}/`}
         pagina={rubro.slug}
       />
       <AsiSeUsa lang={lang} datos={explicado} rubro={rubro.slug} />

@@ -4,6 +4,7 @@ import Loader from "./Loader";
 import Cursor from "../ui/Cursor";
 import SmoothScroll from "../ui/SmoothScroll";
 import WhatsAppBtn from "../ui/WhatsAppBtn";
+import type { Lang } from "../../lib/oferta";
 
 /**
  * `preloader={false}` en las rutas que entran directo desde buscadores y
@@ -13,9 +14,12 @@ import WhatsAppBtn from "../ui/WhatsAppBtn";
  */
 export default function ClientShell({
   children,
+  lang = "es",
   preloader = true,
 }: {
   children: React.ReactNode;
+  /** El idioma del lema del loader. */
+  lang?: Lang;
   preloader?: boolean;
 }) {
   const [, forceUpdate] = useState(0);
@@ -25,7 +29,7 @@ export default function ClientShell({
     <>
       <SmoothScroll />
       <Cursor />
-      {preloader && <Loader onDone={handleDone} />}
+      {preloader && <Loader lang={lang} onDone={handleDone} />}
       <WhatsAppBtn />
       <div id="main" className="visible">
         {children}

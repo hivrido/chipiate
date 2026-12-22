@@ -384,6 +384,30 @@
   .hh-app-con.is-der .hh-app-monto { background: #1d1729; border: 1px solid color-mix(in srgb, var(--app-ac) 60%, transparent); }
 }
 
+/* Barra de estado: la red del celular es el internet gratis de Chipiate. Tres
+   columnas —red, la isla, señal y batería— para que el texto no la pise. */
+.hh-app-barra {
+  position: absolute; z-index: 4; left: 2.6em; right: 2.4em; top: 1.2em; height: 2.2em;
+  display: grid; grid-template-columns: 1fr 12.4em 1fr; align-items: center;
+  pointer-events: none;
+}
+.hh-app-red {
+  display: flex; align-items: center; gap: 0.35em; min-width: 0; overflow: hidden;
+  font-size: 1.15em; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; text-overflow: ellipsis;
+  color: #f0d595; text-shadow: 0 0 0.7em rgba(232, 201, 122, 0.45);
+}
+.hh-app-red i {
+  flex: none; width: 1.15em; height: 1.15em; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9s1.3-6.5 3.9-9Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9s1.3-6.5 3.9-9Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.hh-app-iconos { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 0.6em; color: rgba(242, 240, 247, 0.85); }
+.hh-app-iconos svg { height: 1.15em; width: auto; fill: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  .hh-app-red i { animation: hh-app-red 2.4s ease-in-out infinite; }
+}
+@keyframes hh-app-red { 50% { scale: 1.18; filter: drop-shadow(0 0 0.35em rgba(232, 201, 122, 0.9)); } }
+
 /* Sin el ciclo mientras la caja no se ve (cliente.ts pone .is-viendo) */
 .hh-app-caja:not(.is-viendo) *, .hh-app-caja:not(.is-viendo) *::before, .hh-app-caja:not(.is-viendo) *::after { animation-play-state: paused !important; }
 

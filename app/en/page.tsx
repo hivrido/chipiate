@@ -12,7 +12,7 @@ export const metadata = metaOferta("en");
 
 export default function Home() {
   return (
-    <ClientShell>
+    <ClientShell lang="en">
       <IdiomaIngles />
       <JsonLd data={ldOferta("en")} />
       <Header lang="en" logoDelay={300} />

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, useRef } from "react";
 import Logo from "../ui/Logo";
+import { INTERNET, type Lang } from "../../lib/oferta";
 
 const LOADER_KEY = "chipiate_loader_seen";
 const LOADER_EXPIRY = 1000 * 60 * 30; // 30 minutes
@@ -19,7 +20,7 @@ const shouldSkip = () => {
   }
 };
 
-export default function Loader({ onDone }: { onDone: () => void }) {
+export default function Loader({ lang = "es", onDone }: { lang?: Lang; onDone: () => void }) {
   const [bar, setBar] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [instant, setInstant] = useState(false);
@@ -81,9 +82,8 @@ export default function Loader({ onDone }: { onDone: () => void }) {
           {/* Draw animation starts at 0ms — logo draws itself during loader */}
           <Logo delay={200} height={70} />
         </div>
-        <div className="loader-tagline">
-          Is the Future
-        </div>
+        {/* El lema es el valor agregado: internet gratis dondequiera que estés */}
+        <div className="loader-tagline">{INTERNET.lema[lang]}</div>
       </div>
       <div ref={countRef} className="loader-count">0%</div>
       <div className={`loader-bar${bar ? " full" : ""}`} />

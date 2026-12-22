@@ -40,6 +40,21 @@ export const testimonials: Testimonio[] = [];
 /** Prefijo de cada idioma: el español vive en la raíz y el inglés en /en. */
 export const RUTA: Record<Lang, string> = { es: "", en: "/en" };
 
+/**
+ * El valor agregado de Chipiate: quien lo contrata tiene internet gratis en
+ * todo el mundo. Lo repiten el lema del hero y del loader, la cinta, el
+ * universo de canales, la barra de estado de los celulares animados, el plan
+ * pago de «Armá tu colmena» —con su armado y su mensaje de WhatsApp— y el pie.
+ * Gratis no lo incluye: se apaga con el resto.
+ * Sin detalles de cómo se entrega ni de sus límites hasta tenerlos confirmados.
+ */
+export const INTERNET = {
+  lema: { es: "Internet gratis dondequiera que estés", en: "Free internet wherever you are" },
+  corto: { es: "Internet gratis en todo el mundo", en: "Free internet worldwide" },
+  /** La red del celular, a la izquierda de la isla: tiene que entrar en ese hueco. */
+  barra: { es: "Internet gratis", en: "Free internet" },
+} satisfies Record<string, L>;
+
 /* ── Agentes de IA ─────────────────────────────────────────────────────── */
 
 export type Agente = { id: string; nombre: L; texto: L; status: Status };
@@ -931,10 +946,10 @@ export const T = {
   es: {
     seoTitulo: "Agentes de IA y equipo creativo para tu negocio | Chipiate",
     seoDescripcion:
-      "Agentes de IA y el equipo de Chipiate crean tu contenido, publican, hacen la pauta, atienden a tus clientes y ordenan tu administración. Vos aprobás todo desde WhatsApp.",
+      "Agentes de IA y el equipo de Chipiate crean tu contenido, publican y atienden a tus clientes. Vos aprobás todo desde WhatsApp, con internet gratis dondequiera que estés.",
     eyebrow: "Agentes Chipiate",
-    /* La línea de arriba del hero: la marca y lo que la define. */
-    heroEyebrow: ["CHIPIATE", "La unión del humano con la inteligencia artificial"],
+    /* La línea de arriba del hero: la marca y su valor agregado. */
+    heroEyebrow: ["CHIPIATE", INTERNET.lema.es],
     heroTitulo: "Resolvé todo con tu WhatsApp.",
     heroTexto:
       "Agentes de IA y el equipo de Chipiate crean tu contenido, publican, hacen la pauta, atienden a tus clientes y ordenan tu administración. Vos aprobás todo desde WhatsApp.",
@@ -1104,7 +1119,6 @@ export const T = {
       ["Idiomas", "Español e inglés"],
     ] as [string, string][],
     notaPie: "Precios en USD. La inversión publicitaria se paga aparte. Los resultados dependen de cada negocio.",
-    idioma: "English",
     msj: {
       general: "Hola Chipiate! Quiero saber más sobre los Agentes Chipiate.",
       demo: "Hola! Quiero probar la recepción por WhatsApp.",
@@ -1120,9 +1134,9 @@ export const T = {
   en: {
     seoTitulo: "AI agents and a creative team for your business | Chipiate",
     seoDescripcion:
-      "Chipiate's AI agents and creative team produce your content, post it, run your ads, answer your customers and handle your admin. You approve everything from WhatsApp.",
+      "Chipiate's AI agents and creative team produce your content, post it and answer your customers. You approve everything from WhatsApp, with free internet wherever you are.",
     eyebrow: "Chipiate Agents",
-    heroEyebrow: ["CHIPIATE", "The union of human and artificial intelligence"],
+    heroEyebrow: ["CHIPIATE", INTERNET.lema.en],
     heroTitulo: "Get it all done from your WhatsApp.",
     heroTexto:
       "Chipiate's AI agents and creative team produce your content, post it, run your ads, answer your customers and handle your admin. You approve everything from WhatsApp.",
@@ -1291,7 +1305,6 @@ export const T = {
       ["Languages", "English and Spanish"],
     ] as [string, string][],
     notaPie: "Prices in USD. Ad spend is paid separately. Results depend on each business.",
-    idioma: "Español",
     msj: {
       general: "Hi Chipiate! I'd like to know more about Chipiate Agents.",
       demo: "Hi! I'd like to try the WhatsApp reception.",

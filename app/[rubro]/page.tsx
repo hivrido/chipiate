@@ -24,9 +24,9 @@ export default async function RubroPage({ params }: Props) {
   const rubro = rubroPorSlug((await params).rubro);
   if (!rubro) notFound();
   return (
-    <ClientShell>
+    <ClientShell lang="es">
       <JsonLd data={ldOferta("es", rubro)} />
-      <Header lang="es" logoDelay={300} />
+      <Header lang="es" logoDelay={300} otra={`/en/${rubro.slug}/`} />
       <main className="dw-page page-wrapper">
         <PaginaRubro lang="es" rubro={rubro} />
         <Pie ruta={`/${rubro.slug}/`} lang="es" rubros={enlacesRubros("es")} />

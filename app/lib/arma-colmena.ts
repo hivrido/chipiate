@@ -12,7 +12,7 @@
  *
  * Los planes pagos y sus precios salen de PLANES (oferta.ts).
  */
-import { PLANES, type L, type Lang } from "./oferta";
+import { INTERNET, PLANES, type L, type Lang } from "./oferta";
 
 /* ── Tipos ───────────────────────────────────────────────────────────── */
 
@@ -685,6 +685,8 @@ export function mensajeColmena(
     d.plan
       ? `${EMOJI_PLAN[d.plan.id] ?? "💜"} *${t.plan} ${d.plan.nombre}* · ${d.plan.precio}${d.anual ? ` (${t.anual})` : ""}`
       : `🌱 *${t.plan} ${PLAN_GRATIS.nombre[lang]}* · ${t.soloBasico(basico.nombre[lang])}`,
+    /* El valor agregado viaja con el plan pago; Gratis no lo incluye. */
+    d.plan ? `🌎 ${INTERNET.corto[lang]}` : null,
     RAYA,
     "",
     d.plan ? `🚀 ${t.quiero}` : `🚀 ${t.quieroGratis}`,
@@ -720,7 +722,7 @@ export const TEXTOS_HB = {
     activar: "Activar mi colmena",
     planTitulo: "Elegí cómo activarla",
     paraVos: "Para vos",
-    gratisAviso: (n: number, basico: string) => `Con Gratis se apagan ${n} agentes y el director. Te queda solo lo básico: ${basico}.`,
+    gratisAviso: (n: number, basico: string) => `Con Gratis se apagan ${n} agentes, el director y el internet gratis en todo el mundo. Te queda solo lo básico: ${basico}.`,
     subir: (plan: string, precio: string) => `Activar todo con ${plan} · ${precio}`,
     pagoOk: "Colmena completa activada",
     experto: "Un experto de Chipiate la revisa con vos antes de arrancar.",
@@ -786,7 +788,7 @@ export const TEXTOS_HB = {
     activar: "Activate my hive",
     planTitulo: "Choose how to activate it",
     paraVos: "For you",
-    gratisAviso: (n: number, basico: string) => `With Free, ${n} agents and the director switch off. You keep only the basics: ${basico}.`,
+    gratisAviso: (n: number, basico: string) => `With Free, ${n} agents, the director and free worldwide internet switch off. You keep only the basics: ${basico}.`,
     subir: (plan: string, precio: string) => `Turn everything on with ${plan} · ${precio}`,
     pagoOk: "Full hive activated",
     experto: "A Chipiate expert reviews it with you before you start.",

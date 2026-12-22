@@ -23,10 +23,10 @@ export default async function IndustryPage({ params }: Props) {
   const rubro = rubroPorSlug((await params).rubro);
   if (!rubro) notFound();
   return (
-    <ClientShell>
+    <ClientShell lang="en">
       <IdiomaIngles />
       <JsonLd data={ldOferta("en", rubro)} />
-      <Header lang="en" logoDelay={300} />
+      <Header lang="en" logoDelay={300} otra={`/${rubro.slug}/`} />
       <main className="dw-page page-wrapper">
         <PaginaRubro lang="en" rubro={rubro} />
         <Pie ruta={`/en/${rubro.slug}/`} lang="en" rubros={enlacesRubros("en")} />

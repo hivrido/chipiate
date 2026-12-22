@@ -13,8 +13,9 @@ const TEXTOS = {
   es: {
     inicio: "/",
     otra: "/en/",
-    empezar: "Empezar",
-    empezarAria: "Empezar: armá tu colmena de agentes",
+    otraLang: "en",
+    idioma: "English",
+    idiomaAria: "English version",
     menu: "Menú",
     abrir: "Menu",
     cerrar: "Cerrar",
@@ -32,8 +33,9 @@ const TEXTOS = {
   en: {
     inicio: "/en/",
     otra: "/",
-    empezar: "Start",
-    empezarAria: "Start: build your agent hive",
+    otraLang: "es",
+    idioma: "Español",
+    idiomaAria: "Versión en español",
     menu: "Menu",
     abrir: "Menu",
     cerrar: "Close",
@@ -51,16 +53,19 @@ const TEXTOS = {
 } as const;
 
 /**
- * El header: el logo que se dibuja, la píldora dorada que lleva al celular de
- * «Armá tu colmena» y el menú lateral.
+ * El header: el logo que se dibuja, el botón que cambia de idioma y el menú
+ * lateral. La píldora dorada que antes iba acá es hoy «Empezar» dentro del
+ * celular de «Armá tu colmena».
  *
  * @param logoDelay Retardo del dibujo del logo: el valor por defecto espera al
  *   preloader; en una página sin él hay que acortarlo o el header se ve vacío.
+ * @param otra La misma página en el otro idioma; sin ella, su portada.
  */
-export default function Header({ lang = "es", logoDelay }: { lang?: Lang; logoDelay?: number }) {
+export default function Header({ lang = "es", logoDelay, otra }: { lang?: Lang; logoDelay?: number; otra?: string }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   const t = TEXTOS[lang];
+  const destino = otra ?? t.otra;
 
   return (
     <>
@@ -71,11 +76,14 @@ export default function Header({ lang = "es", logoDelay }: { lang?: Lang; logoDe
 
         <div className="header-right">
           <div className="header-social">
-            <a href="#arma" className="play-btn" aria-label={t.empezarAria}>
-              <span className="play-btn-ico" aria-hidden="true">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="currentColor" /></svg>
+            <a href={destino} className="idioma-btn" hrefLang={t.otraLang} lang={t.otraLang} aria-label={t.idiomaAria}>
+              <span className="idioma-btn-ico" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9s1.3-6.5 3.9-9Z" />
+                </svg>
               </span>
-              <span className="play-btn-txt" aria-hidden="true">{t.empezar}</span>
+              <span className="idioma-btn-txt" aria-hidden="true">{t.idioma}</span>
             </a>
           </div>
           <div
@@ -106,7 +114,7 @@ export default function Header({ lang = "es", logoDelay }: { lang?: Lang; logoDe
             <li key={item.href}>
               <ScrambleLink
                 label={item.label}
-                href={item.href}
+                href={"lang" in item ? destino : item.href}
                 index={i}
                 delay={open ? `${i * 0.05 + 0.1}s` : "0s"}
                 onClick={close}

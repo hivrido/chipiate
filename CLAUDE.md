@@ -12,9 +12,22 @@ inglés, con una página por rubro. Respondé siempre en español.
   `#A78BFA`, magenta `#FF1B8D`, dorado sutil. Orbitron para títulos y Rubik
   para texto (`app/fonts/`).
 - Logo: las letras cromadas en celeste y magenta. El original pesado vive en
-  `contenido/` (fuera del repo); la web usa `public/images/logo/` y el
-  componente `app/components/ui/Logo.tsx`, que dibuja los trazos de las 8
-  letras (sacados del original) y termina en el cromado.
+  `contenido/` (fuera del repo). En la web, `app/components/ui/Logo.tsx`
+  dibuja los trazos de las 8 letras (sacados del original) y **termina en
+  blanco**, a pedido; el cromado (`public/images/logo/chipiate.png`) queda
+  para la imagen al compartir y los datos estructurados.
+- **Valor agregado: internet gratis.** Quien contrata un plan pago tiene
+  internet gratis dondequiera que esté, en todo el mundo (`INTERNET` en
+  `app/lib/oferta.ts`). Va en el lema del hero y del loader, la cinta, el
+  universo de canales, la barra de estado de los celulares animados, «Armá
+  tu colmena» (bajo el precio del plan pago, el final del armado y el
+  mensaje de WhatsApp; con Gratis se apaga), el pie, la descripción y la
+  imagen al compartir. No inventar cómo se entrega ni sus límites. En el
+  plan va bajo el precio y no en una línea propia: con una línea más, el
+  Black anual no entra en el celular.
+- Encabezado: el botón violeta a fucsia cambia de idioma (a la misma página
+  en la otra lengua). La píldora dorada es «Empezar» dentro del celular de
+  «Armá tu colmena».
 - WhatsApp, precios (Gratis · Plata 19 · Oro 29 · Diamante 99 · Black 199
   USD/mes) y la etiqueta de Google Ads (`app/layout.tsx`) son los mismos que
   usa la casa, a pedido: los contactos llegan al mismo número.

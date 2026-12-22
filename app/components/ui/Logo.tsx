@@ -2,8 +2,7 @@
 import { useEffect, useId, useRef } from "react";
 
 /* Las ocho letras de CHIPIATE, sacadas tal cual del logo original
-   (contenido/logo.svg) y en su mismo sistema de coordenadas: por eso el
-   logo cromado cae justo encima de los trazos. */
+   (contenido/logo.svg) y en su mismo sistema de coordenadas. */
 const PATHS = [
   // C
   "M72.31,312.61c-3.75-1.2-7.5-2.39-11.25-3.58c-3.54-2.68-7.06-5.36-10.58-8.03 c-1.54-2.83-3.08-5.66-4.62-8.48c3.46-23.86,6.92-47.72,10.38-71.58c2.37-3.15,4.73-6.3,7.09-9.45 c4.28-3.28,8.56-6.56,12.82-9.84c4.06-1.78,8.11-3.56,12.15-5.34c40.36-3.01,80.74-5.67,121.14-7.99 c-12.51,9.6-25.09,19.24-37.76,28.91c-27.1,1.69-54.19,3.53-81.28,5.53c-2.84,20.86-5.68,41.73-8.52,62.59 c27.52-2.03,55.06-3.9,82.6-5.62c10.8,8.19,21.68,16.41,32.64,24.65 C155.51,306.77,113.9,309.51,72.31,312.61z",
@@ -23,12 +22,13 @@ const PATHS = [
   "M1060.2,306.15c-4.13-1.73-8.26-3.46-12.38-5.18c-4.29-3.21-8.56-6.42-12.83-9.62 c-2.29-3.09-4.58-6.18-6.87-9.27c-2.52-23.8-5.05-47.6-7.57-71.39c1.62-2.88,3.23-5.76,4.84-8.64 c3.54-2.75,7.07-5.5,10.59-8.24c3.69-1.26,7.37-2.51,11.04-3.76c40.39,2.48,80.76,5.31,121.11,8.49 c-10.24,8.06-20.57,16.14-30.98,24.24c-27.08-2-54.18-3.84-81.28-5.53c1.03,8.93,2.06,17.86,3.08,26.79 c27.29,1.7,54.57,3.55,81.84,5.57c1.22,8.94,2.43,17.88,3.65,26.83c-27.46-2.03-54.93-3.89-82.41-5.6 c0.34,2.98,0.69,5.95,1.03,8.93c27.54,1.71,55.07,3.59,82.6,5.62c13.03,9.81,26.15,19.66,39.34,29.55 C1143.42,311.62,1101.82,308.7,1060.2,306.15z",
 ];
 
-/* La porción del logo original que ocupa el dibujo: letras, relieve y brillo. */
+/* La porción del logo original que ocupa el dibujo. */
 const CAJA = { x: 36, y: 126, w: 1164, h: 266 };
 
 /**
- * El logotipo, que se dibuja solo: trazo letra a letra, un barrido de luz, el
- * relleno y, al final, el logo cromado de la marca.
+ * El logotipo, que se dibuja solo: trazo letra a letra en celeste, un barrido
+ * de luz y el relleno, y termina en blanco (a pedido: el cromado queda para la
+ * imagen al compartir y los datos estructurados).
  *
  * La coreografía es CSS puro (reglas `.hv-logo` en globals.css). El reposo es
  * el logo completo: la animación parte de ahí hacia atrás
@@ -78,8 +78,11 @@ export default function Logo({
       void el.getBoundingClientRect();
       el.classList.add("is-go");
     };
+    /* Termina cuando se rellena la última letra. */
+    const rellenos = el.querySelectorAll(".hv-logo-fill");
+    const ultima = rellenos[rellenos.length - 1];
     const termino = (e: AnimationEvent) => {
-      if (e.animationName === "hv-logo-img") corriendo = false;
+      if (e.animationName === "hv-logo-fill" && e.target === ultima) corriendo = false;
     };
     const io = new IntersectionObserver(([entry]) => entry.isIntersecting && dibujar(), { threshold: 0.4 });
     io.observe(el);
@@ -93,9 +96,6 @@ export default function Logo({
   const aspect = CAJA.w / CAJA.h;
   const mode = !animate ? "" : startOnView ? " hv-logo--view" : " hv-logo--draw";
   const item = (i: number) => ({ "--i": i }) as React.CSSProperties;
-  /* El header y el pie lo muestran chico: con la versión de 600 px alcanza
-     para pantallas de alta densidad. El loader, más grande, lleva la de 1200. */
-  const imagen = height > 56 ? "/images/logo/chipiate-1200.webp" : "/images/logo/chipiate-600.webp";
 
   return (
     <svg
@@ -121,7 +121,6 @@ export default function Logo({
       {PATHS.map((d, i) => (
         <path key={`f${i}`} className="hv-logo-fill" d={d} fill="#f0f0f0" style={item(i)} />
       ))}
-      <image className="hv-logo-img" href={imagen} x={CAJA.x} y={CAJA.y} width={CAJA.w} height={CAJA.h} preserveAspectRatio="none" />
       {animate &&
         PATHS.map((d, i) => (
           <path key={`s${i}`} className="hv-logo-stroke" d={d} pathLength={1} fill="none" stroke={accent} strokeWidth="2.5" style={item(i)} />

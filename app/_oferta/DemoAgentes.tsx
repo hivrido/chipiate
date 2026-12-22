@@ -6,8 +6,8 @@
  *
  * Es una ilustración: los números de tarea y los horarios son de muestra.
  */
-import { Conector, DemoCaja, Entra, Pasos, v } from "../components/demo/demo-base";
-import { T, type Lang } from "../lib/oferta";
+import { BarraEstado, Conector, DemoCaja, Entra, Pasos, v } from "../components/demo/demo-base";
+import { INTERNET, T, type Lang } from "../lib/oferta";
 
 const chat = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H9l-5 4V6Z" /></svg>;
 const enviar = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-4 16-4-7-8-1Z" /></svg>;
@@ -83,6 +83,7 @@ export default function DemoAgentes({ lang, href }: { lang: Lang; href: string }
             </Entra>
             <Entra t={5.4} className="hh-app-cita ofx-d-enviado">{d.enviado}</Entra>
           </div>
+          <BarraEstado red={INTERNET.barra[lang]} />
         </div>
 
         <div className="hh-app-cons" style={v({ "--e": 0 })}>

@@ -12,7 +12,7 @@ export const metadata = metaOferta("es");
 
 export default function Portada() {
   return (
-    <ClientShell>
+    <ClientShell lang="es">
       <JsonLd data={ldOferta("es")} />
       <Header lang="es" logoDelay={300} />
       <main className="dw-page page-wrapper">

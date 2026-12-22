@@ -47,7 +47,7 @@ import {
   type PreguntaHB,
   type Respuestas,
 } from "../lib/arma-colmena";
-import { MESES_ANUAL, PLANES, T, usd, wa, whatsappNumber, type Lang } from "../lib/oferta";
+import { INTERNET, MESES_ANUAL, PLANES, T, usd, wa, whatsappNumber, type Lang } from "../lib/oferta";
 import { medir } from "../lib/medir";
 import PunyIntro from "./PunyIntro";
 import "../components/ui/boton-flujo.css";
@@ -410,7 +410,7 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
               <ul className="ac-puntos">
                 {tx.introPuntos.map((x) => <li key={x}>{x}</li>)}
               </ul>
-              <button type="button" className="boton-flujo ac-cta ac-cta-play" onClick={empezar}>
+              <button type="button" className="ac-cta ac-cta-play" onClick={empezar}>
                 <span className="ac-play-ico" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" /></svg>
                 </span>
@@ -558,7 +558,12 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
                         <b>{tp.plan(plan.nombre[lang])}</b>
                         {anual ? <small>{tp.facturado}</small> : null}
                       </p>
-                      <span>{precioDe(plan.mes)}</span>
+                      {/* El internet gratis va bajo el precio, a la altura de «facturado
+                          anual»: en una línea propia, el Black anual no entra en el celular */}
+                      <p className="ac-plan-precio">
+                        <span>{precioDe(plan.mes)}</span>
+                        <small className="ac-plan-internet"><i aria-hidden="true" />{INTERNET.barra[lang]}</small>
+                      </p>
                     </div>
                     <p className="ac-ok">{tx.pagoOk}</p>
                     <p className="ac-texto">{tx.experto}</p>
@@ -938,10 +943,11 @@ function Armando({
         <div className="ac-arma-listo">
           <p className="ac-arma-listo-t">{tx.listoCorto}</p>
           <p className="ac-arma-listo-s">{cierre}</p>
+          {gratis ? null : <p className="ac-arma-internet">{INTERNET.corto[lang]}</p>}
         </div>
       </div>
       <p className="ac-oculto" role="status">
-        {listo ? `${tx.listoCorto} ${cierre}` : ""}
+        {listo ? `${tx.listoCorto} ${cierre}${gratis ? "" : `. ${INTERNET.corto[lang]}.`}` : ""}
       </p>
     </div>
   );

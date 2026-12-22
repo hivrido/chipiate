@@ -4,7 +4,8 @@
  * «Se conecta con lo que ya usás» como un sistema solar: Chipiate es
  * el sol y cada canal un planeta que orbita en una de tres órbitas inclinadas.
  * De los planetas salen pulsos de datos hacia el centro: todo entra a
- * Chipiate.
+ * Chipiate. Del sol salen ondas doradas que cubren el sistema entero: el
+ * internet gratis que llega dondequiera que estés.
  *
  * Los planetas son botones reales dentro de una lista: se leen con lector de
  * pantalla y se recorren con Tab. El canvas dibuja solo el fondo (estrellas,
@@ -13,7 +14,7 @@
  * reducido queda un cuadro fijo.
  */
 import { useEffect, useRef, useState } from "react";
-import { INTEGRACIONES, T, type Lang } from "../lib/oferta";
+import { INTEGRACIONES, INTERNET, T, type Lang } from "../lib/oferta";
 
 const ORBITAS = 3;
 /* Radio de cada órbita (fracción del semiancho) y segundos por vuelta. */
@@ -21,6 +22,10 @@ const RADIO = [0.38, 0.64, 0.9];
 /* En pantallas angostas: más aire alrededor del sol. */
 const RADIO_ANGOSTO = [0.5, 0.76, 1];
 const VUELTA = [46, 68, 96];
+/* Las ondas del internet gratis: cuántas viajan a la vez y cuánto tarda cada
+   una en ir del sol al borde. */
+const ONDAS = 3;
+const ONDA_MS = 3600;
 
 type Planeta = { nombre: string; pronto: boolean; orbita: number; fase: number };
 
@@ -127,6 +132,23 @@ export default function Universo({ lang }: { lang: Lang }) {
         ctx.strokeStyle = "rgba(167, 139, 250, 0.26)";
         ctx.beginPath(); ctx.ellipse(cx, cy, r, r * incl, 0, 0, Math.PI); ctx.stroke();
       }
+      /* Internet gratis: ondas que nacen detrás del sol y se abren hasta pasar
+         la última órbita, cada vez más tenues. Con movimiento reducido quedan
+         dos aros fijos. */
+      for (let k = 0; k < ONDAS; k++) {
+        const f = (ahora / ONDA_MS + k / ONDAS) % 1;
+        const r = rx * (0.12 + f * 1.02);
+        const a = 0.55 * (1 - f) * Math.min(1, f * 5);
+        /* Un halo ancho y tenue debajo del filo: se lee como onda y no como
+           otra órbita, sin el costo de shadowBlur. */
+        ctx.beginPath(); ctx.ellipse(cx, cy, r, r * incl, 0, 0, Math.PI * 2);
+        ctx.lineWidth = 7;
+        ctx.strokeStyle = `rgba(232, 201, 122, ${a * 0.2})`;
+        ctx.stroke();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = `rgba(244, 220, 155, ${a})`;
+        ctx.stroke();
+      }
       /* Pulsos de datos: viajan del planeta al sol y se apagan al llegar. */
       for (let i = pulsos.length - 1; i >= 0; i--) {
         const q = pulsos[i];
@@ -216,6 +238,7 @@ export default function Universo({ lang }: { lang: Lang }) {
           </>
         ) : null}
       </div>
+      <p className="ofx-uni-internet"><i aria-hidden="true" />{INTERNET.corto[lang]}</p>
       <p className="ofx-uni-ayuda" aria-hidden="true">{u.ayuda}</p>
     </div>
   );

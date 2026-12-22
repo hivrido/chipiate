@@ -35,6 +35,24 @@ export function Pasos({ valores, t, cada = 1.5, className = "" }: { valores: str
   );
 }
 
+/**
+ * La barra de estado del celular: a la izquierda de la isla, la red —el
+ * internet gratis de Chipiate—; a la derecha, señal y batería. Va última
+ * dentro de `.hh-app-pant`: el modo sin movimiento muestra la escena que es
+ * `:first-child`.
+ */
+export function BarraEstado({ red }: { red: string }) {
+  return (
+    <div className="hh-app-barra">
+      <span className="hh-app-red"><i />{red}</span>
+      <span className="hh-app-iconos">
+        <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5.5" width="3" height="6.5" rx="1" /><rect x="10" y="3" width="3" height="9" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" /></svg>
+        <svg viewBox="0 0 27 12"><rect x="0.75" y="0.75" width="22" height="10.5" rx="3" fill="none" stroke="currentColor" strokeWidth="1.5" opacity="0.5" /><rect x="2.6" y="2.6" width="16" height="6.8" rx="1.6" /><path d="M25 4.2v3.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" opacity="0.5" /></svg>
+      </span>
+    </div>
+  );
+}
+
 /** Nodo externo unido a la pieza central. `envia`: el brazo crece hacia ella. */
 export function Conector({ lado, y, t, label, valor, envia = false }: { lado: "izq" | "der"; y: number; t: number; label: string; valor: string; envia?: boolean }) {
   return (

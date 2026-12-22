@@ -252,26 +252,62 @@
 .ac-cta { width: 100%; min-height: 48px; }
 .ac-cta:disabled { opacity: 0.35; cursor: not-allowed; filter: saturate(0.4); box-shadow: none; }
 .ac-cta.is-wa { --lumen-1: #25d366; }
-/* «Empezar»: la píldora de PLAY del menú —relieve, botón redondo oscuro con
-   el triángulo que late, brillo que respira y destello que la cruza— con el
-   violeta y magenta de la casa en lugar del oro. */
+/* «Empezar»: la píldora dorada que antes iba en el menú, con todos sus
+   efectos —relieve, haz dorado y blanco que recorre el borde, botón redondo
+   oscuro con el triángulo que late, brillo que respira y destello que la
+   cruza—, a lo ancho del celular. No lleva `.boton-flujo`: todo lo suyo está
+   acá. Lumen la enciende como a cualquier botón. */
+@property --ac-haz { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes ac-haz { to { --ac-haz: 360deg; } }
 .ac-cta-play {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: 40px 1fr 40px;
-  gap: 0;
+  align-items: center;
   min-height: 56px;
   padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  color: #1a1206;
+  background: linear-gradient(135deg, #fff1c4 0%, var(--gold-light, #e8c97a) 28%, var(--gold, #c9a84c) 62%, #a8842f 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    inset 0 -3px 8px rgba(40, 0, 70, 0.45),
-    0 0 0 1px rgba(196, 181, 253, 0.5),
-    0 8px 28px -6px rgba(192, 38, 211, 0.75);
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -2px 6px rgba(90, 60, 10, 0.35),
+    0 0 0 1px rgba(232, 201, 122, 0.45),
+    0 6px 22px -6px rgba(201, 168, 76, 0.65);
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s;
 }
+/* El haz: dorado y blanco, recortado a un aro de 2 px por fuera del borde */
+.ac-cta-play::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  padding: 2px;
+  pointer-events: none;
+  background: conic-gradient(from var(--ac-haz), transparent 0deg, transparent 220deg, rgba(232, 201, 122, 0.7) 300deg, #fff 342deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+/* El destello que la cruza cada tanto */
 .ac-cta-play::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
   background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.75) 50%, transparent 65%);
   background-size: 260% 100%;
   background-repeat: no-repeat;
+  background-position: 130% 0;
   mix-blend-mode: overlay;
 }
 .ac-play-ico {
@@ -282,12 +318,12 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #12061f;
-  color: #e9d5ff;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3), inset 0 0 14px -2px rgba(255, 27, 141, 0.9);
+  background: #120c04;
+  color: var(--gold-light, #e8c97a);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), inset 0 0 14px -2px rgba(232, 201, 122, 0.8);
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s;
 }
-.boton-flujo .ac-play-ico svg { width: 17px; height: 17px; margin-left: 2px; fill: currentColor; stroke: none; }
+.ac-play-ico svg { width: 17px; height: 17px; margin-left: 2px; fill: currentColor; }
 .ac-play-txt {
   position: relative;
   z-index: 2;
@@ -295,25 +331,27 @@
   font-weight: 900;
   letter-spacing: 0.28em;
   margin-right: -0.28em;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3), 0 1px 10px rgba(30, 0, 50, 0.5);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
 }
-.ac-cta-play.lumen-pulso,
-.ac-cta-play:focus-visible {
+.ac .ac-cta-play.lumen-pulso,
+.ac .ac-cta-play:focus-visible {
+  color: #000;
   transform: translateY(-2px) scale(1.02);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    inset 0 -3px 8px rgba(40, 0, 70, 0.35),
-    0 0 0 1px #e9d5ff,
-    0 0 40px -2px rgba(255, 27, 141, 0.8),
-    0 0 70px -10px rgba(124, 58, 237, 0.7);
+    inset 0 -2px 6px rgba(90, 60, 10, 0.3),
+    0 0 0 1px #fff1c4,
+    0 0 38px -2px rgba(232, 201, 122, 0.85),
+    0 0 70px -10px rgba(124, 58, 237, 0.6);
 }
 .ac-cta-play.lumen-pulso .ac-play-ico,
-.ac-cta-play:focus-visible .ac-play-ico { transform: rotate(360deg) scale(1.08); color: #fff; }
-@keyframes ac-play-brillo { 50% { filter: brightness(1.14); } }
+.ac-cta-play:focus-visible .ac-play-ico { transform: rotate(360deg) scale(1.08); color: #fff1c4; }
+@keyframes ac-play-brillo { 50% { filter: brightness(1.12); } }
 @keyframes ac-play-destello { 0%, 55% { background-position: 130% 0; } 100% { background-position: -30% 0; } }
 @keyframes ac-play-late { 50% { transform: scale(1.18); } }
 @media (prefers-reduced-motion: no-preference) {
-  .ac-cta-play { animation: flujo-degrade 5s ease-in-out infinite alternate, ac-play-brillo 2.8s ease-in-out infinite; }
+  .ac-cta-play { animation: ac-play-brillo 2.8s ease-in-out infinite; }
+  .ac-cta-play::before { animation: ac-haz 2.6s linear infinite; }
   .ac-cta-play::after { animation: ac-play-destello 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
   .ac-play-ico svg { animation: ac-play-late 1.4s ease-in-out infinite; }
 }
@@ -761,6 +799,32 @@ button.ac-nodo:focus-visible { outline: 2px solid var(--violet-light); outline-o
   text-shadow: 0 0 24px rgba(255, 27, 141, 0.6), 0 3px 0 rgba(60, 16, 83, 0.65);
 }
 .ac .ac-arma-listo-s { max-width: 30ch; font-size: 0.76rem; line-height: 1.42; color: var(--ofx-tenue, rgba(255, 255, 255, 0.62)); }
+/* Con plan pago, el armado termina encendiendo el internet gratis. */
+.ac .ac-arma-internet {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 2px;
+  padding: 5px 11px 5px 8px;
+  border: 1px solid rgba(232, 201, 122, 0.45);
+  border-radius: 999px;
+  background: rgba(40, 28, 6, 0.55);
+  box-shadow: 0 0 18px -6px rgba(232, 201, 122, 0.7);
+  font: 700 0.6rem/1.2 var(--font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f6dfa0;
+}
+.ac-arma-internet::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9s1.3-6.5 3.9-9Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9s1.3-6.5 3.9-9Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+@keyframes ac-arma-internet { from { opacity: 0; scale: 0.85; } }
 .ac-arma.is-listo .ac-arma-carga { opacity: 0; translate: 0 -10px; }
 .ac-arma.is-listo .ac-arma-listo { opacity: 1; translate: none; }
 
@@ -844,6 +908,20 @@ button.ac-nodo:focus-visible { outline: 2px solid var(--violet-light); outline-o
 .ac-plan-cab b { font-family: var(--font-display); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: color-mix(in srgb, var(--m2) 65%, #fff); }
 .ac-plan-cab small { font-size: 0.66rem; color: var(--ofx-oro, #e8c97a); }
 .ac-plan-cab span { font-family: var(--font-display); font-size: 0.95rem; font-weight: 800; white-space: nowrap; }
+/* Bajo el precio, el internet gratis del plan pago: la segunda fila de la
+   cabecera, a la par de «facturado anual», para no sumarle altura a la caja. */
+.ac-plan-cab .ac-plan-precio { justify-items: end; gap: 2px; text-align: right; }
+.ac-plan-precio span { line-height: 1.15; }
+.ac-plan-cab .ac-plan-internet {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-weight: 700; line-height: 1.2; white-space: nowrap;
+  color: #f6dfa0; text-shadow: 0 0 10px rgba(232, 201, 122, 0.45);
+}
+.ac-plan-internet i {
+  flex: none; width: 11px; height: 11px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9s1.3-6.5 3.9-9Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9s1.3-6.5 3.9-9Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 .ac-incluye { margin-top: 8px; padding-top: 7px; border-top: 1px solid rgba(255, 255, 255, 0.07); font-size: 0.66rem; line-height: 1.45; color: rgba(255, 255, 255, 0.6); }
 .ac-incluye b { font-weight: 600; color: color-mix(in srgb, var(--m2) 70%, #fff); }
 .ac-ok {
@@ -1101,6 +1179,7 @@ button.ac-nodo:focus-visible { outline: 2px solid var(--violet-light); outline-o
   .ac-arma.is-listo .ac-nodo.is-centro.is-hecho { animation: ac-arma-corona 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); }
   .ac-arma.is-listo .ac-arma-tilde { transition: stroke-dashoffset 0.45s 0.2s ease-out, opacity 0.2s; }
   .ac-arma-ondas i { animation: ac-arma-onda 1.6s ease-out infinite; }
+  .ac-arma.is-listo .ac-arma-internet { animation: ac-arma-internet 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s backwards; }
   .ac-arma-ondas i:nth-child(2) { animation-delay: 0.45s; }
   .ac-arma-ondas i:nth-child(3) { animation-delay: 0.9s; }
   .ac-arma-giro svg { animation: ac-arma-gira 1.2s linear infinite; }
