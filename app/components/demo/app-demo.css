@@ -1,0 +1,396 @@
+/* ── GROW DIGITAL: el celular que muestra los sistemas (app-demo.tsx) ──
+
+   Todo se mide en `em` y 1em es el 1 % del alto de la caja (container query):
+   así la escena entera escala con la caja sin JavaScript y los conectores
+   siguen apuntando a la fila que les toca en cualquier ancho.
+
+   El ciclo dura 21 s, 7 por escena. Cada pieza calcula su retardo con el
+   número de escena (`--e`, heredado) y su segundo de entrada (`--t`); todas
+   las animaciones duran el ciclo entero, así que sus porcentajes son
+   segundos: 1 s = 4,762 %.
+
+   Todo lo que entra se vuelve a ocultar al 66,7 % (14 s después de entrar).
+   Como ninguna pieza entra después del segundo 7 de su escena, eso cae
+   siempre después de que la escena se fue y antes de que vuelva: si no, en
+   la segunda vuelta lo de la primera seguía a la vista —"Entregado" encima
+   de "Preparando", el total viejo encima del nuevo— hasta su propio segundo. */
+
+.hh-app {
+  --app-ac: var(--ac, #b026ff);
+  --app-ciclo: 21s;
+  --app-tinta: #f2f0f7;
+  --app-gris: #9a93ad;
+  --app-borde: rgba(255, 255, 255, 0.08);
+  container-type: size;
+  text-shadow: none;
+  isolation: isolate;
+  background:
+    radial-gradient(60% 70% at 50% 50%, color-mix(in srgb, var(--app-ac) 22%, transparent), transparent 70%),
+    #0b0914;
+}
+.hh-app::after { display: none; }
+/* Las unidades de contenedor miden contra un ancestro, no contra el propio
+   contenedor: por eso la escala vive en este lienzo y no en .hh-app. */
+.hh-app-lienzo { position: absolute; inset: 0; font-size: 1cqh; }
+
+/* Retardo común: escena + segundo de entrada */
+.hh-app-in, .hh-app-paso, .hh-app-escribe, .hh-app-chip, .hh-app-brazo, .hh-app-monto {
+  animation-duration: var(--app-ciclo);
+  animation-iteration-count: infinite;
+  animation-fill-mode: backwards;
+  animation-timing-function: var(--hh-ease, ease-out);
+  animation-delay: calc((var(--e) * 7 + var(--t, 0)) * 1s);
+}
+.hh-app-in { animation-name: hh-app-in; }
+.hh-app-paso { animation-name: hh-app-paso; }
+.hh-app-paso.is-largo { animation-name: hh-app-paso-largo; }
+
+@keyframes hh-app-esc {
+  0% { opacity: 0; transform: scale(0.97); }
+  2% { opacity: 1; transform: none; }
+  /* Se va del todo antes de que entre la siguiente: nunca hay dos encimadas */
+  31.4% { opacity: 1; transform: none; }
+  33.2%, 100% { opacity: 0; transform: scale(1.01); }
+}
+@keyframes hh-app-in {
+  0% { opacity: 0; transform: translateY(0.8em); }
+  2.4%, 66% { opacity: 1; transform: none; }
+  66.7%, 100% { opacity: 0; transform: translateY(0.8em); }
+}
+/* Vive ~1,4 s y deja lugar al siguiente valor */
+@keyframes hh-app-paso {
+  0% { opacity: 0; transform: translateY(0.7em); }
+  2%, 5.2% { opacity: 1; transform: none; }
+  6.4%, 100% { opacity: 0; transform: translateY(-0.7em); }
+}
+/* Para los valores que cambian una sola vez a mitad de escena (~3,6 s) */
+@keyframes hh-app-paso-largo {
+  0% { opacity: 0; transform: translateY(0.7em); }
+  2%, 15.6% { opacity: 1; transform: none; }
+  16.8%, 100% { opacity: 0; transform: translateY(-0.7em); }
+}
+@keyframes hh-app-breve {
+  0% { opacity: 0; }
+  1.4%, 3.4% { opacity: 1; }
+  4.2%, 100% { opacity: 0; }
+}
+@keyframes hh-app-traza {
+  0% { stroke-dashoffset: 1; }
+  5%, 66% { stroke-dashoffset: 0; }
+  66.7%, 100% { stroke-dashoffset: 1; }
+}
+@keyframes hh-app-crece {
+  0% { transform: scaleX(0); }
+  2.4%, 66% { transform: scaleX(1); }
+  66.7%, 100% { transform: scaleX(0); }
+}
+@keyframes hh-app-barra {
+  0% { transform: scaleX(0.04); }
+  19%, 66% { transform: scaleX(1); }
+  66.7%, 100% { transform: scaleX(0.04); }
+}
+/* El repartidor: 150,40 → 150,100 → 60,100 → 60,170 → 40,170 (2,7 s) */
+@keyframes hh-app-auto {
+  0% { transform: translate(150px, 40px); }
+  3.2% { transform: translate(150px, 100px); }
+  8% { transform: translate(60px, 100px); }
+  11.8% { transform: translate(60px, 170px); }
+  12.9%, 66% { transform: translate(40px, 170px); }
+  66.7%, 100% { transform: translate(150px, 40px); }
+}
+@keyframes hh-app-halo { 0% { opacity: 0.6; transform: scale(0.6); } 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes hh-app-punto { 0%, 60%, 100% { transform: none; opacity: 0.4; } 30% { transform: translateY(-0.5em); opacity: 1; } }
+
+/* ── Fondo y pestañas ── */
+.hh-app-aros { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.hh-app-aros i {
+  position: absolute; left: 50%; top: 50%; width: var(--d); aspect-ratio: 1; translate: -50% -50%;
+  border-radius: 50%; border: 1px solid color-mix(in srgb, var(--app-ac) 22%, transparent);
+}
+.hh-app-aros i:nth-child(1) { --d: 66em; }
+.hh-app-aros i:nth-child(2) { --d: 96em; border-color: color-mix(in srgb, var(--app-ac) 14%, transparent); }
+.hh-app-aros i:nth-child(3) { --d: 126em; border-color: color-mix(in srgb, var(--app-ac) 8%, transparent); }
+
+.hh-app-caja { display: grid; gap: clamp(14px, 1.8vw, 22px); min-width: 0; }
+.hh-cap.is-inv .hh-app-caja { order: 2; }
+.hh-app-tabs {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+  list-style: none; margin: 0; padding: 0;
+}
+.hh-app-tabs li {
+  position: relative; isolation: isolate; padding: 10px 18px 10px 32px; border-radius: 99px; white-space: nowrap;
+  font-family: var(--hh-disp); font-size: clamp(10px, 1vw, 12.5px); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: #cfc8e0; background: rgba(255, 255, 255, 0.03);
+  border: 1px solid color-mix(in srgb, var(--ac) 30%, rgba(255, 255, 255, 0.1));
+}
+.hh-app-tabs li::before {
+  content: ""; position: absolute; left: 14px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px;
+  border-radius: 50%; background: var(--ac); box-shadow: 0 0 8px var(--ac);
+}
+/* La pestaña encendida: un relleno que sigue a su escena */
+.hh-app-tabs li::after {
+  content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--ac) 80%, #000), color-mix(in srgb, var(--ac) 45%, #ff1b8d));
+  box-shadow: 0 0 26px -4px var(--ac), 0 0 0 1px rgba(255, 255, 255, 0.35) inset;
+  opacity: 0;
+  animation: hh-app-esc 21s infinite backwards; animation-delay: calc(var(--e) * 7s);
+}
+
+/* ── El teléfono ── */
+.hh-app-tel {
+  position: absolute; z-index: 2; left: 50%; top: 8em; width: 42em; height: 84em; translate: -50% 0;
+  border-radius: 6em; padding: 1.2em;
+  background: linear-gradient(160deg, #2a2338, #120e1b 40%, #0d0a14);
+  box-shadow:
+    0 0 0 0.25em rgba(255, 255, 255, 0.06) inset,
+    0 0 0 1px color-mix(in srgb, var(--app-ac) 45%, transparent),
+    0 3em 8em -2em rgba(0, 0, 0, 0.9),
+    0 0 9em -3em var(--app-ac);
+}
+.hh-app-pant {
+  position: relative; height: 100%; border-radius: 4.8em; overflow: hidden;
+  background: linear-gradient(180deg, #120d1d, #0a0711);
+  font-family: var(--hh-texto); color: var(--app-tinta);
+}
+.hh-app-pant::before {
+  content: ""; position: absolute; z-index: 5; left: 50%; top: 1.2em; width: 11em; height: 2.2em; translate: -50% 0;
+  border-radius: 99em; background: #000;
+}
+.hh-app-esc {
+  position: absolute; inset: 0; padding: 0 2.4em;
+  opacity: 0; animation: hh-app-esc var(--app-ciclo) infinite backwards; animation-delay: calc(var(--e) * 7s);
+}
+.hh-app-cons {
+  position: absolute; inset: 0; pointer-events: none;
+  opacity: 0; animation: hh-app-esc var(--app-ciclo) infinite backwards; animation-delay: calc(var(--e) * 7s);
+}
+
+.hh-app small { display: block; font-family: var(--hh-disp); font-size: 1.45em; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--app-gris); }
+.hh-app-card {
+  position: absolute; left: 2.4em; right: 2.4em; padding: 1.8em 2em;
+  border-radius: 2.4em; border: 1px solid var(--app-borde);
+  background: rgba(255, 255, 255, 0.035);
+}
+.hh-app-par { display: flex; justify-content: space-between; align-items: center; gap: 1em; font-size: 2em; }
+.hh-app-par small { font-size: 0.72em; }
+.hh-app-fila-sec { display: flex; justify-content: space-between; margin-top: 1em; font-size: 1.7em; color: var(--app-gris); }
+.hh-app-pasos { display: grid; }
+.hh-app-pasos > * { grid-area: 1 / 1; }
+
+/* Cabecera */
+.hh-app-cab { position: absolute; left: 2.4em; right: 2.4em; top: 4.4em; display: flex; align-items: center; gap: 1.4em; }
+.hh-app-cab b { font-size: 2.2em; font-weight: 600; }
+.hh-app-logo {
+  display: grid; place-items: center; width: 4.6em; height: 4.6em; border-radius: 1.4em;
+  background: linear-gradient(140deg, var(--app-ac), color-mix(in srgb, var(--app-ac) 50%, #ff1b8d));
+  box-shadow: 0 0 2em -0.4em var(--app-ac);
+}
+.hh-app-logo svg { width: 2.8em; height: 2.8em; fill: none; stroke: #fff; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.hh-app-logo.is-crm { background: linear-gradient(140deg, #25d366, #0fa37f); box-shadow: 0 0 2em -0.4em #25d366; }
+.hh-app-avatar { margin-left: auto; width: 4em; height: 4em; border-radius: 50%; background: radial-gradient(circle at 50% 38%, #f3d1b8 0 26%, transparent 27%), radial-gradient(circle at 50% 100%, #e8c97a 0 42%, transparent 43%), #2a2338; }
+.hh-app-online { margin-left: auto; display: flex; align-items: center; gap: 0.6em; font-size: 1.6em; color: #34d399; }
+.hh-app-online::before { content: ""; width: 0.6em; height: 0.6em; border-radius: 50%; background: currentColor; box-shadow: 0 0 0.8em currentColor; }
+
+/* ── Escena 1: cobros ── */
+.hh-app-ventas { top: 11em; }
+.hh-app-total { display: flex; align-items: center; justify-content: space-between; margin-top: 1.2em; }
+.hh-app-total .hh-app-pasos { white-space: nowrap; font-family: var(--hh-disp); font-size: 3.4em; font-weight: 800; letter-spacing: 0.02em; }
+.hh-app-spark { width: 11em; height: 5.5em; overflow: visible; }
+.hh-app-spark path {
+  fill: none; stroke: #34d399; stroke-width: 1.6; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: hh-app-traza var(--app-ciclo) infinite backwards linear; animation-delay: calc((var(--e) * 7 + 0.6) * 1s);
+  filter: drop-shadow(0 0 3px rgba(52, 211, 153, 0.6));
+}
+.hh-app-trans { top: 29.5em; bottom: 23.2em; }
+.hh-app-tx { display: flex; align-items: center; gap: 1.1em; height: 6em; border-top: 1px solid var(--app-borde); }
+.hh-app-trans small { margin-bottom: 1.2em; }
+.hh-app-tx > * { font-size: 1.9em; }
+.hh-app-tx i { width: 1.6em; height: 1.6em; border-radius: 0.5em; background: color-mix(in srgb, var(--app-ac) 60%, #ff1b8d); box-shadow: 0 0 1em -0.2em var(--app-ac); }
+.hh-app-tx span { color: var(--app-gris); }
+.hh-app-tx b { margin-left: auto; font-weight: 600; }
+.hh-app-pago { bottom: 2.4em; display: grid; gap: 0.9em; }
+.hh-app-tarjetas { display: flex; gap: 0.4em; }
+.hh-app-tarjetas i { width: 1.6em; height: 1.1em; border-radius: 0.2em; background: #ff5f6d; }
+.hh-app-tarjetas i:nth-child(2) { background: #e8c97a; }
+.hh-app-tarjetas i:nth-child(3) { background: #60a5fa; }
+
+/* ── Escena 2: envíos con geolocalización ── */
+.hh-app-esc.is-mapa { padding: 0; }
+.hh-app-mapa { display: block; width: 100%; height: auto; }
+.hh-app-manzanas rect { fill: rgba(255, 255, 255, 0.055); }
+.hh-app-ruta {
+  fill: none; stroke: var(--app-ac); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 4px var(--app-ac));
+  animation: hh-app-traza var(--app-ciclo) infinite backwards linear; animation-delay: calc((var(--e) * 7 + 0.7) * 1s);
+}
+.hh-app-pin circle { fill: #1b1526; stroke: #fff; stroke-width: 1.2; }
+.hh-app-pin path { fill: #fff; }
+.hh-app-pin.is-local circle { fill: #ff1b8d; }
+.hh-app-pin.is-casa circle { fill: #34d399; }
+.hh-app-auto {
+  transform: translate(150px, 40px);
+  animation: hh-app-auto var(--app-ciclo) infinite backwards linear; animation-delay: calc((var(--e) * 7 + 1.8) * 1s);
+}
+.hh-app-auto circle { fill: #fff; stroke: var(--app-ac); stroke-width: 2.5; }
+.hh-app-auto .hh-app-auto-halo { fill: var(--app-ac); stroke: none; transform-box: fill-box; transform-origin: center; animation: hh-app-halo 1.4s ease-out infinite; }
+.hh-app-etiqueta {
+  position: absolute; left: 2.4em; top: 4.6em; padding: 0.6em 1.2em; border-radius: 99em;
+  background: rgba(10, 7, 17, 0.8); border: 1px solid var(--app-borde); font-size: 1.6em;
+}
+.hh-app-cajon {
+  position: absolute; left: 1.2em; right: 1.2em; bottom: 1.2em; top: 47em; padding: 2em 2.2em;
+  border-radius: 3.4em 3.4em 3.8em 3.8em; background: #15101f; border: 1px solid var(--app-borde);
+  box-shadow: 0 -2em 4em -1em rgba(0, 0, 0, 0.7);
+}
+.hh-app-estado { font-family: var(--hh-disp); font-size: 2.7em; font-weight: 800; }
+.hh-app-progreso { height: 0.7em; margin: 1.6em 0 1.8em; border-radius: 99em; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.hh-app-progreso i {
+  display: block; height: 100%; border-radius: inherit; transform-origin: left;
+  background: linear-gradient(90deg, var(--app-ac), #34d399);
+  animation: hh-app-barra var(--app-ciclo) infinite backwards linear; animation-delay: calc((var(--e) * 7 + 0.6) * 1s);
+}
+.hh-app-recibo { display: grid; gap: 0.8em; padding-top: 1.4em; border-top: 1px solid var(--app-borde); }
+.hh-app-recibo .hh-app-par { font-size: 1.8em; color: var(--app-gris); }
+.hh-app-recibo .is-total { color: var(--app-tinta); }
+
+/* ── Escena 3: CRM con agente IA ── */
+.hh-app-chat { position: absolute; left: 2.4em; right: 2.4em; top: 10.6em; height: 23em; }
+.hh-app-msj {
+  position: absolute; left: 0; top: 0; max-width: 80%; padding: 1.1em 1.5em; border-radius: 0.6em 2em 2em 2em;
+  font-size: 1.75em; line-height: 1.35; background: rgba(255, 255, 255, 0.08);
+}
+.hh-app-msj.is-bot {
+  left: auto; right: 0; top: auto; bottom: 0; border-radius: 2em 0.6em 2em 2em;
+  background: linear-gradient(140deg, var(--app-ac), color-mix(in srgb, var(--app-ac) 55%, #ff1b8d));
+}
+.hh-app-escribe {
+  position: absolute; right: 0; bottom: 0.6em; display: flex; gap: 0.6em; padding: 1.3em 1.6em; border-radius: 2em;
+  background: rgba(255, 255, 255, 0.08); animation-name: hh-app-breve;
+}
+.hh-app-escribe i { width: 0.8em; height: 0.8em; border-radius: 50%; background: var(--app-tinta); animation: hh-app-punto 1s ease-in-out infinite; }
+.hh-app-escribe i:nth-child(2) { animation-delay: 0.15s; }
+.hh-app-escribe i:nth-child(3) { animation-delay: 0.3s; }
+.hh-app-lead { top: 36em; display: grid; gap: 1em; }
+.hh-app-lead .hh-app-par b { font-weight: 600; }
+.hh-app-lead > small { text-transform: none; letter-spacing: 0.02em; font-family: var(--hh-texto); font-weight: 400; font-size: 1.6em; }
+.hh-app-tag > * { padding: 0.25em 0.8em; border-radius: 99em; font-size: 0.72em; font-weight: 600; background: rgba(255, 255, 255, 0.1); }
+.hh-app-tag > :last-child { background: rgba(52, 211, 153, 0.18); color: #34d399; }
+.hh-app-cita { padding: 1em 1.2em; border-radius: 1.4em; font-size: 1.6em; background: color-mix(in srgb, var(--app-ac) 22%, transparent); border: 1px solid color-mix(in srgb, var(--app-ac) 50%, transparent); }
+.hh-app-kpis { position: absolute; left: 2.4em; right: 2.4em; top: 57.5em; display: grid; grid-template-columns: 1fr 1fr; gap: 1.4em; }
+.hh-app-input {
+  position: absolute; left: 2.4em; right: 2.4em; bottom: 2.6em; display: flex; align-items: center; gap: 1em;
+  padding: 0.6em 0.6em 0.6em 1.8em; border-radius: 99em; border: 1px solid var(--app-borde); background: rgba(255, 255, 255, 0.04);
+}
+.hh-app-input span { flex: 1; font-size: 1.6em; color: var(--app-gris); }
+.hh-app-input i { width: 4em; height: 4em; border-radius: 50%; background: linear-gradient(140deg, #25d366, #0fa37f); display: grid; place-items: center; }
+.hh-app-input svg { width: 2em; height: 2em; fill: #fff; }
+.hh-app-kpis .hh-app-card { position: static; display: grid; gap: 0.8em; }
+.hh-app-kpis .hh-app-pasos, .hh-app-kpis b { font-family: var(--hh-disp); font-size: 3.4em; font-weight: 800; }
+
+/* ── Conectores ──
+   Cuelgan del teléfono: `--y` es la altura (en em, desde su borde superior)
+   de la fila a la que apuntan. El brazo crece desde quien manda. */
+.hh-app-con {
+  position: absolute; top: calc(var(--y) * 1em - 2.2em); height: 4.4em;
+  display: flex; align-items: center;
+}
+.hh-app-con.is-izq { right: calc(100% - 1.4em); }
+.hh-app-con.is-der { left: calc(100% - 1.4em); flex-direction: row-reverse; }
+.hh-app-chip {
+  position: relative; z-index: 1; padding: 0.7em 1.4em; border-radius: 99em; white-space: nowrap;
+  font-family: var(--hh-disp); font-size: 1.75em; font-weight: 700; letter-spacing: 0.06em; color: #fff;
+  background: linear-gradient(140deg, var(--app-ac), color-mix(in srgb, var(--app-ac) 50%, #ff1b8d));
+  box-shadow: 0 0 0 0.3em color-mix(in srgb, var(--app-ac) 22%, transparent), 0 0 2.4em -0.4em var(--app-ac);
+  animation-name: hh-app-in;
+}
+.hh-app-con.is-der .hh-app-chip { background: #1d1729; box-shadow: 0 0 0 1px color-mix(in srgb, var(--app-ac) 60%, transparent); }
+.hh-app-brazo {
+  position: relative; z-index: 2; width: 14em; height: 0.25em; margin: 0 -0.2em;
+  background: linear-gradient(90deg, var(--app-ac), #ff1b8d);
+  box-shadow: 0 0 1em var(--app-ac);
+  animation-name: hh-app-crece; animation-delay: calc((var(--e) * 7 + var(--t) + 0.25) * 1s);
+}
+/* Crece desde quien manda: el chip si envía, el teléfono si recibe */
+.hh-app-con.is-izq.is-envia .hh-app-brazo, .hh-app-con.is-der:not(.is-envia) .hh-app-brazo { transform-origin: left; }
+.hh-app-con.is-izq:not(.is-envia) .hh-app-brazo, .hh-app-con.is-der.is-envia .hh-app-brazo { transform-origin: right; }
+.hh-app-brazo::after {
+  content: ""; position: absolute; top: 50%; width: 1.2em; height: 1.2em; margin-top: -0.6em; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 1em var(--app-ac);
+}
+.hh-app-con.is-izq .hh-app-brazo::after { right: -0.6em; }
+.hh-app-con.is-izq .hh-app-monto { right: calc(7em / 1.6); translate: 50% -50%; }
+.hh-app-con.is-der .hh-app-monto { left: calc(7em / 1.6); translate: -50% -50%; }
+.hh-app-con.is-der .hh-app-brazo::after { left: -0.6em; }
+.hh-app-monto {
+  /* Centrado sobre el brazo (14em del lienzo, a 1,6em de cuerpo: 7 / 1,6) */
+  position: absolute; z-index: 2; top: 50%; padding: 0.4em 0.9em; border-radius: 99em; white-space: nowrap;
+  font-size: 1.6em; font-weight: 600; color: #fff; background: #0d0a14;
+  border: 1px solid color-mix(in srgb, var(--app-ac) 60%, transparent);
+  animation-name: hh-app-in; animation-delay: calc((var(--e) * 7 + var(--t) + 0.5) * 1s);
+}
+
+/* En el celular la caja es más alta que ancha y las pestañas van arriba */
+@media (max-width: 860px) {
+  .hh-app-caja { width: min(100%, 520px); justify-self: center; }
+  .hh-cap-media.hh-app { aspect-ratio: 4 / 5; }
+  .hh-app-tabs { gap: 5px; }
+  /* Rubik y no Orbitron: es más angosta y las tres entran en una fila desde
+     360 px (en 320 bajan a dos, centradas, antes que achicarse más) */
+  .hh-app-tabs li { padding: 7px 9px 7px 20px; font-family: var(--hh-texto); font-size: clamp(9px, 2.45vw, 12px); letter-spacing: 0.04em; }
+  .hh-app-tabs li::before { left: 8px; width: 6px; height: 6px; margin-top: -3px; }
+  /* Poco margen a los costados del teléfono: brazo corto y chip compacto
+     para que ningún conector quede cortado por el borde de la caja. */
+  /* Poco margen a los costados del teléfono: nombre y monto van en un chip
+     de dos renglones —grilla, el monto encima de la mitad baja del chip— y
+     el brazo queda como una línea corta. Letra con piso en px: a este
+     tamaño de caja el em del lienzo ronda los 4 px. */
+  .hh-app-con {
+    display: grid; grid-template-rows: auto auto; align-items: center;
+    height: auto; top: calc(var(--y) * 1em); translate: 0 -50%;
+  }
+  .hh-app-con.is-izq { right: calc(100% - 1em); grid-template-columns: auto auto; }
+  .hh-app-con.is-der { left: calc(100% - 1em); grid-template-columns: auto auto; }
+  .hh-app-chip { grid-row: 1 / 3; align-self: stretch; padding: 5px 10px 19px; font-size: max(1.25em, 8.5px); letter-spacing: 0.08em; text-transform: uppercase; }
+  .hh-app-brazo { grid-row: 1 / 3; width: 4em; }
+  .hh-app-brazo::after { display: none; }
+  .hh-app-con.is-izq .hh-app-chip, .hh-app-con.is-izq .hh-app-monto { grid-column: 1; }
+  .hh-app-con.is-izq .hh-app-brazo { grid-column: 2; }
+  .hh-app-con.is-der .hh-app-chip, .hh-app-con.is-der .hh-app-monto { grid-column: 2; }
+  .hh-app-con.is-der .hh-app-brazo { grid-column: 1; }
+  .hh-app-con .hh-app-monto,
+  .hh-app-con.is-izq .hh-app-monto,
+  .hh-app-con.is-der .hh-app-monto {
+    position: relative; grid-row: 2; align-self: end; justify-self: start;
+    inset: auto; translate: none; padding: 0 10px 5px;
+    font-size: max(1.5em, 9.5px); line-height: 1.1; background: none; border: 0;
+  }
+}
+
+/* Celular: no hay lugar a los costados para nombre y monto con letra que se
+   lea. Queda la píldora del monto —o de la acción— apuntando a su fila; el
+   nombre de quien manda lo dicen la pestaña y la pantalla. */
+@media (max-width: 600px) {
+  .hh-app-chip { display: none; }
+  .hh-app-brazo { width: 2.6em; }
+  .hh-app-con .hh-app-monto,
+  .hh-app-con.is-izq .hh-app-monto,
+  .hh-app-con.is-der .hh-app-monto {
+    grid-row: 1 / 3; align-self: center; padding: 3px 7px; border-radius: 99px;
+    font-size: max(1.5em, 8.5px); font-weight: 700; color: #fff;
+    background: linear-gradient(140deg, var(--app-ac), color-mix(in srgb, var(--app-ac) 50%, #ff1b8d));
+    box-shadow: 0 0 10px -2px var(--app-ac);
+  }
+  .hh-app-con.is-der .hh-app-monto { background: #1d1729; border: 1px solid color-mix(in srgb, var(--app-ac) 60%, transparent); }
+}
+
+/* Sin el ciclo mientras la caja no se ve (cliente.ts pone .is-viendo) */
+.hh-app-caja:not(.is-viendo) *, .hh-app-caja:not(.is-viendo) *::before, .hh-app-caja:not(.is-viendo) *::after { animation-play-state: paused !important; }
+
+/* Movimiento reducido: la primera escena, quieta y completa */
+@media (prefers-reduced-motion: reduce) {
+  .hh-app-caja *, .hh-app-caja *::before, .hh-app-caja *::after { animation: none !important; }
+  .hh-app-esc:not(:first-child), .hh-app-cons:not(:nth-child(2)), .hh-app-paso, .hh-app-escribe { display: none; }
+  .hh-app-esc:first-child, .hh-app-cons:nth-child(2), .hh-app-tabs li:first-child::after { opacity: 1; }
+  .hh-app-spark path, .hh-app-ruta { stroke-dashoffset: 0; }
+}

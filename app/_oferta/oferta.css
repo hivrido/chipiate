@@ -1,0 +1,593 @@
+/**
+ * Estilos de las páginas de Agentes (/agentes, /en/agents y sus rubros).
+ *
+ * Misma gramática que /origen: Orbitron en títulos y etiquetas, Rubik en el
+ * texto, violeta y magenta con oro de acento, bordes de 1 px y brillo solo
+ * donde algo pide atención. Hero, cinta, títulos y cierre vienen de
+ * globals.css; acá va lo propio: el hilo que une los pasos, los nodos de los
+ * agentes, las pestañas, los precios y las preguntas.
+ *
+ * Todo cuelga de `.ofx` para que nada se filtre a otra página.
+ */
+
+.ofx :is(button, a, [role="button"]) { --lumen-1: #7c3aed; --lumen-2: #ff1b8d; --lumen-3: #e8c97a; }
+
+.ofx {
+  --ofx-pink: #ff1b8d;
+  --ofx-oro: #e8c97a;
+  --ofx-texto: rgba(255, 255, 255, 0.74);
+  --ofx-tenue: rgba(255, 255, 255, 0.58);
+  --ofx-linea: rgba(255, 255, 255, 0.09);
+  --ofx-grad: linear-gradient(135deg, var(--violet), var(--ofx-pink));
+  text-align: left;
+}
+.ofx p { padding-bottom: 0; }
+
+/* ── Hero ── */
+.ofx-hero .section-container { position: relative; z-index: 1; }
+.ofx-hero .dw-hero-title { max-width: 17ch; font-size: clamp(2rem, 5.4vw, 4.2rem); text-wrap: balance; }
+.ofx-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
+.ofx-hero-top .dw-hero-eyebrow { margin: 0; }
+/* CHIPIATE en blanco y su lema detrás de un rombo de luz. En angostas la
+   marca va arriba y el lema abajo, sin el rombo. */
+.ofx-hero-marca { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; line-height: 1.7; }
+.ofx-hero-marca b { font-weight: 800; letter-spacing: 0.3em; color: #fff; }
+.ofx-hero-marca span { display: inline-flex; align-items: center; gap: 12px; }
+.ofx-hero-marca span::before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  rotate: 45deg;
+  background: var(--ofx-pink, #ff1b8d);
+  box-shadow: 0 0 8px var(--ofx-pink, #ff1b8d);
+}
+@media (max-width: 640px) {
+  .ofx-hero-marca { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .ofx-hero-marca span::before { display: none; }
+}
+.ofx-idioma {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ofx-tenue);
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+.ofx-idioma:hover, .ofx-idioma:focus-visible { color: #fff; border-color: var(--violet-light); }
+
+.ofx-sec { position: relative; padding: 120px 0; background: var(--bg); }
+.ofx-sec--alt { background: var(--bg-2); }
+
+.ofx-num {
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  color: var(--violet-light);
+  text-shadow: 0 0 8px rgba(124, 58, 237, 0.6);
+}
+.ofx-eyebrow {
+  display: block;
+  margin-bottom: 14px;
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ofx-pink);
+}
+.ofx-sub {
+  margin: 0 0 24px;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+  font-weight: 700;
+  color: #fff;
+}
+.ofx-sub--sec { margin-bottom: 32px; }
+.ofx-intro { margin: 0 0 32px; max-width: 60ch; font-size: 1.02rem; line-height: 1.7; color: var(--ofx-texto); }
+
+.ofx-pronto {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 3px 8px;
+  border: 1px solid rgba(232, 201, 122, 0.4);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  color: var(--ofx-oro);
+}
+
+.ofx-nodo {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--violet-light);
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.18), 0 0 14px rgba(167, 139, 250, 0.9);
+}
+
+/* ── Pestañas ── */
+.ofx-tabs-lista { display: flex; flex-wrap: wrap; gap: 10px; margin: 48px 0 40px; }
+.ofx-tabs-lista button,
+.ofx-tabs-lista button:hover {
+  padding: 14px 22px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ofx-tenue);
+  cursor: pointer;
+  transition: color 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+.ofx-tabs-lista button.lumen-pulso,
+.ofx-tabs-lista button:focus-visible { color: #fff; border-color: var(--violet-light); }
+.ofx-tabs-lista button:focus-visible { outline: 2px solid var(--violet-light); outline-offset: 3px; }
+.ofx-tabs-lista button.is-activo {
+  color: #fff;
+  border-color: transparent;
+  background: var(--ofx-grad);
+  box-shadow: 0 0 28px rgba(124, 58, 237, 0.45);
+}
+.ofx-panel[hidden] { display: none; }
+.ofx-panel { animation: ofx-entra 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes ofx-entra { from { opacity: 0; transform: translateY(12px); } }
+
+
+/* ── Paquetes ── */
+.ofx-paquetes-bloque { margin-top: 80px; }
+
+/* ── Servicios y productos ── */
+.ofx-grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Cada celda lleva su propio borde: con fondo de grilla, los huecos de una
+   fila incompleta se verían como bloques grises. */
+.ofx-card {
+  outline: 1px solid var(--ofx-linea);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px 24px;
+  background: var(--bg-2);
+}
+.ofx-card h4 { margin: 0; font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; line-height: 1.35; color: #fff; }
+.ofx-card p { margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--ofx-texto); }
+.ofx .ofx-card-precio {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ofx-oro);
+}
+.ofx-card.is-pronto h4 { color: rgba(255, 255, 255, 0.82); }
+
+/* ── Rubros ── */
+.ofx-oro { margin: 32px 0 0; }
+.ofx-oro-link {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ofx-oro);
+  border-bottom: 1px solid rgba(232, 201, 122, 0.35);
+  padding-bottom: 4px;
+}
+
+/* ── Página de rubro ── */
+.ofx-volver {
+  display: inline-block;
+  margin-bottom: 40px;
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ofx-tenue);
+}
+.ofx-volver:hover { color: #fff; }
+.ofx-rubro-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.ofx-lista { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; background: var(--ofx-linea); border: 1px solid var(--ofx-linea); }
+.ofx-lista li {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 22px 22px;
+  background: var(--bg);
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: #fff;
+}
+.ofx-lista.is-problemas li { color: var(--ofx-texto); }
+.ofx-lista .ofx-nodo { transform: translateY(-2px); }
+.ofx-aviso {
+  margin: 36px 0 32px;
+  padding: 18px 22px;
+  border-left: 2px solid var(--ofx-oro);
+  background: rgba(232, 201, 122, 0.05);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--ofx-texto);
+}
+
+/* ── Integraciones: el universo (Universo.tsx) ── */
+.ofx-uni {
+  position: relative;
+  margin: 48px auto 0;
+  height: clamp(440px, 46vw, 620px);
+  border-radius: 28px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 42% 38% at 50% 50%, rgba(124, 58, 237, 0.2), transparent 70%),
+    radial-gradient(ellipse 80% 70% at 50% 50%, rgba(76, 29, 149, 0.16), transparent 75%),
+    #07060b;
+  border: 1px solid rgba(167, 139, 250, 0.12);
+}
+.ofx-uni-cielo { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+
+.ofx-uni-sol {
+  position: absolute; left: 50%; top: 50%; z-index: 2; pointer-events: none;
+  width: 132px; height: 132px; margin: -66px 0 0 -66px;
+  display: grid; place-content: center; text-align: center; gap: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #c4b5fd 0%, #7c3aed 38%, #2e1065 78%);
+  box-shadow: 0 0 40px rgba(124, 58, 237, 0.55), 0 0 120px rgba(124, 58, 237, 0.35), inset 0 -10px 30px rgba(0, 0, 0, 0.45);
+}
+.ofx-uni-sol b { font-family: var(--font-display); font-size: 0.92rem; letter-spacing: 0.16em; color: #fff; }
+.ofx-uni-sol small { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.72); }
+.ofx-uni-corona {
+  position: absolute; inset: -18px; border-radius: 50%; z-index: -1;
+  background: conic-gradient(from 0deg, transparent, rgba(167, 139, 250, 0.5), transparent 30%, rgba(212, 175, 90, 0.28), transparent 60%, rgba(167, 139, 250, 0.4), transparent);
+  filter: blur(10px);
+  -webkit-mask: radial-gradient(circle, transparent 54%, #000 56%, transparent 72%);
+          mask: radial-gradient(circle, transparent 54%, #000 56%, transparent 72%);
+}
+
+.ofx-uni-planetas { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.ofx-uni-planetas li { position: absolute; left: 0; top: 0; will-change: transform; }
+.ofx-uni-planetas button {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 13px 7px 8px;
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  border-radius: 999px;
+  /* Sin backdrop-filter: son 24 piezas en movimiento y cada una lo
+     recalcularía en cada cuadro. El fondo casi opaco hace el mismo papel. */
+  background: rgba(14, 10, 24, 0.9);
+  font: 500 0.78rem/1 var(--font-body);
+  color: rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+.ofx-uni-planetas i {
+  width: 14px; height: 14px; border-radius: 50%; flex: none;
+  background: radial-gradient(circle at 35% 30%, #fff, var(--pl, #a78bfa) 45%, #1e1033 100%);
+  box-shadow: 0 0 10px var(--pl, #a78bfa);
+}
+.ofx-uni-planetas .o1 { --pl: #c084fc; }
+.ofx-uni-planetas .o2 { --pl: #d4af5a; }
+.ofx-uni-planetas .is-pronto i { background: #3b3550; box-shadow: none; }
+.ofx-uni-planetas .is-pronto button { color: var(--ofx-tenue); border-style: dashed; }
+.ofx-uni-planetas .is-activo { z-index: 5 !important; opacity: 1 !important; }
+.ofx-uni-planetas button:focus-visible,
+.ofx-uni-planetas .is-activo button {
+  outline: none;
+  border-color: rgba(196, 181, 253, 0.9);
+  background: rgba(46, 16, 101, 0.88);
+  box-shadow: 0 0 0 1px rgba(196, 181, 253, 0.4), 0 0 24px rgba(124, 58, 237, 0.6);
+}
+
+.ofx-uni-ficha {
+  position: absolute; left: 24px; bottom: 24px; z-index: 6;
+  min-width: 230px; max-width: calc(100% - 48px);
+  display: grid; gap: 6px;
+  padding: 18px 20px;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 18px;
+  background: rgba(12, 9, 20, 0.88);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  opacity: 0; transform: translateY(10px); pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ofx-uni-ficha.is-visible { opacity: 1; transform: none; }
+.ofx-uni-ficha small { font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: #a78bfa; }
+.ofx-uni-ficha b { font-family: var(--font-display); font-size: 1.15rem; color: #fff; }
+.ofx-uni-ficha span { justify-self: start; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; background: rgba(34, 197, 94, 0.12); color: #86efac; }
+.ofx-uni-ficha span.is-pronto { background: rgba(255, 255, 255, 0.06); color: var(--ofx-tenue); }
+.ofx-uni-ficha em { font-style: normal; font-size: 0.8rem; color: var(--ofx-texto); }
+
+.ofx-uni-ayuda {
+  position: absolute; right: 24px; bottom: 22px; z-index: 2; margin: 0;
+  font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ofx-tenue);
+}
+
+@media (max-width: 640px) {
+  .ofx-uni { height: 620px; border-radius: 22px; margin-top: 36px; }
+  .ofx-uni-sol { width: 96px; height: 96px; margin: -48px 0 0 -48px; }
+  .ofx-uni-sol b { font-size: 0.72rem; }
+  .ofx-uni-sol small { font-size: 0.52rem; }
+  .ofx-uni-planetas button { padding: 5px 9px 5px 6px; gap: 6px; font-size: 0.66rem; }
+  .ofx-uni-planetas i { width: 10px; height: 10px; }
+  .ofx-uni-ficha { left: 14px; right: 14px; bottom: 14px; min-width: 0; max-width: none; }
+  .ofx-uni-ayuda { left: 0; right: 0; bottom: 14px; text-align: center; }
+  .ofx-uni-ficha.is-visible ~ .ofx-uni-ayuda { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ofx-uni-corona { animation: hh-gira 14s linear infinite; }
+}
+
+/* ── Confianza ── */
+
+/* ── Fundadores ── */
+.ofx-fund {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+  max-width: 760px;
+  padding: 44px;
+  border: 1px solid rgba(232, 201, 122, 0.35);
+  background: linear-gradient(160deg, rgba(232, 201, 122, 0.08), transparent 60%);
+}
+.ofx-fund h2 { margin: 0; font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 2rem); color: #fff; }
+.ofx-fund p { margin: 0; font-size: 1rem; line-height: 1.7; color: var(--ofx-texto); }
+.ofx .ofx-fund-lugares { color: var(--ofx-oro); font-family: var(--font-display); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; }
+
+/* ── Preguntas frecuentes ── */
+.ofx-faq { display: grid; margin-top: 48px; border-top: 1px solid var(--ofx-linea); max-width: 860px; }
+.ofx-faq details { border-bottom: 1px solid var(--ofx-linea); }
+.ofx-faq summary {
+  position: relative;
+  padding: 24px 48px 24px 0;
+  list-style: none;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #fff;
+  cursor: pointer;
+}
+.ofx-faq summary::-webkit-details-marker { display: none; }
+.ofx-faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  translate: 0 -50%;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--violet-light);
+  transition: rotate 0.3s ease;
+}
+.ofx-faq details[open] summary::after { rotate: 45deg; }
+.ofx-faq summary:focus-visible { outline: 2px solid var(--violet-light); outline-offset: 4px; }
+.ofx-faq details p { margin: 0 0 24px; max-width: 64ch; font-size: 0.96rem; line-height: 1.7; color: var(--ofx-texto); }
+
+/* ── Nota al pie ── */
+.ofx .ofx-nota {
+  margin: 0;
+  padding: 26px clamp(20px, 5vw, 64px);
+  border-top: 1px solid var(--ofx-linea);
+  background: var(--bg);
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--ofx-tenue);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .ofx-rubro-dos { grid-template-columns: 1fr; gap: 40px; }
+}
+@media (max-width: 768px) {
+  .ofx-sec { padding: 84px 0; }
+  /* Las pestañas entran enteras y parejas en el ancho: antes la fila se
+     desplazaba y la última quedaba cortada contra el borde. */
+  .ofx-tabs-lista { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+  .ofx-tabs-lista button,
+  .ofx-tabs-lista button:hover { min-height: 46px; padding: 10px 6px; font-size: 0.58rem; letter-spacing: 0.08em; line-height: 1.3; text-align: center; }
+  .ofx-fund { padding: 30px 24px; }
+}
+@media (max-width: 520px) {
+  }
+@media (prefers-reduced-motion: reduce) {
+  .ofx-panel { animation: none; }
+}
+
+/* ── Capítulos al estilo de la home ──
+   «Cómo funciona» y la colmena usan el marco de GROW DIGITAL (grow.css,
+   marca.css) y piezas de la portada (app-demo.css, colmena.css), que leen
+   las variables de `.hh`: acá se declaran con las fuentes de Next. */
+.ofx-cap,
+.ofx-colmena {
+  --hh-disp: var(--font-display);
+  --hh-texto: var(--font-body);
+  --hh-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --hh-gris: #9a93ad;
+  --hh-lila: #a78bfa;
+  --hh-tenue: #5d5772;
+}
+/* La copia a la izquierda y el celular a la derecha: alterna con el hero. */
+.ofx-cap .gd-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.ofx-cap .gd-copy { order: -1; }
+/* Espejado: el celular primero y la copia a la derecha. */
+.ofx-cap.is-inv .gd-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.ofx-cap.is-inv .gd-copy { order: 0; }
+@media (max-width: 860px) {
+  .ofx-cap .gd-grid,
+  .ofx-cap.is-inv .gd-grid { grid-template-columns: minmax(0, 1fr); }
+  .ofx-cap.is-inv .gd-copy { order: -1; }
+}
+/* El celular, más alto que en la home: al lado de una copia larga, la caja
+   apaisada de GROW (16/11) lo dejaba petiso. Tope 100/94: chip y brazo de
+   los conectores miden en em del lienzo, que crece con el alto, y con la
+   caja más alta los más largos («API oficial», «WhatsApp») se cortan contra
+   el borde. */
+@media (min-width: 861px) {
+  .ofx-cap .hh-cap-media.hh-app { aspect-ratio: 100 / 94; }
+}
+/* En tablet GROW estira la caja a todo el ancho y el celular no entraba en
+   la pantalla: vuelve al ancho de la portada. */
+@media (max-width: 860px) {
+  .ofx-cap .gd-demo .hh-app-caja { width: min(100%, 520px); margin-inline: auto; }
+}
+
+/* Los cuatro compromisos, numerados como los pasos de la casa. */
+.ofx-cpuntos { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 0; border-top: 1px solid rgba(167, 139, 250, 0.14); }
+.ofx-cpuntos li { display: grid; grid-template-columns: 3.2em 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid rgba(167, 139, 250, 0.14); }
+.ofx-cpuntos-n { font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; color: #a78bfa; padding-top: 3px; }
+.ofx-cpuntos h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 0.98rem; font-weight: 700; line-height: 1.3; color: #fff; }
+.ofx-cpuntos p { margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--ofx-texto); }
+
+/* ── Escenas de «Vos dirigís» (DemoControl) ── */
+.ofx-c-pieza { top: 11em; display: flex; align-items: center; gap: 1.6em; }
+.ofx-c-pieza small { display: block; margin-bottom: 0.6em; }
+.ofx-c-mini { position: relative; flex: none; width: 8em; height: 8em; border-radius: 1.6em; background: radial-gradient(circle at 70% 30%, #c084fc, #6d28d9 55%, #1e1033); box-shadow: 0 0 2em -0.6em #a78bfa; }
+.ofx-c-mini i { position: absolute; left: 50%; top: 50%; translate: -40% -50%; border: 1em solid transparent; border-left: 1.5em solid #fff; border-right: 0; }
+.ofx-c-checks { top: 24em; display: grid; }
+.ofx-c-lista,
+.ofx-c-oficial { position: absolute; left: 1.5em; right: 1.5em; text-align: center; }
+.ofx-c-lista { top: 35.5em; }
+.ofx-c-escribe { top: 7em; }
+.ofx-c-historial { top: 11em; display: grid; gap: 1.4em; }
+.ofx-c-evento { display: grid; grid-template-columns: 4.6em 1fr auto; align-items: baseline; gap: 1em; font-size: 1.7em; padding-left: 1.2em; position: relative; }
+.ofx-c-evento::before { content: ""; position: absolute; left: 0; top: .45em; width: .5em; height: .5em; border-radius: 50%; background: #a78bfa; box-shadow: 0 0 .8em #a78bfa; }
+.ofx-c-evento span { color: var(--hh-tenue); font-variant-numeric: tabular-nums; }
+.ofx-c-evento b { font-weight: 600; color: #fff; }
+.ofx-c-evento em { font-style: normal; color: var(--hh-lila); font-size: .85em; }
+.ofx-c-oficial { top: 24.5em; }
+.ofx-c-seguro { top: 49em; display: flex; align-items: center; gap: 1.6em; }
+.ofx-c-seguro-tx { font-size: 1.6em; line-height: 1.35; }
+.ofx-c-candado { flex: none; width: 4.4em; height: 4.4em; display: grid; place-items: center; border-radius: 50%; background: rgba(167, 139, 250, 0.16); }
+.ofx-c-candado svg { width: 2.4em; height: 2.4em; fill: none; stroke: #c4b5fd; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes hh-gira { to { transform: rotate(360deg); } }
+@keyframes hh-frase { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+
+/* La colmena va dentro de la pestaña: sin el fondo ni el aire propios de una
+   sección, que ya los pone la de la oferta. */
+.ofx-colmena .gd-sec { padding: 0 0 clamp(56px, 7vw, 96px); background: none; overflow: visible; }
+.ofx-colmena .gd-sec::before,
+.ofx-colmena .gd-sec::after { display: none; }
+.ofx-colmena .section-container { padding: 0; max-width: none; }
+
+/* ── Las áreas como piezas del catálogo ── */
+.ofx-fichas .ofx-sub { margin-bottom: 8px; }
+.ofx-fichas-p { margin: 0 0 26px; color: var(--ofx-tenue); line-height: 1.6; }
+
+/* ── Escenas propias del celular (DemoAgentes.tsx) ──
+   Mismas unidades que app-demo.css: 1em es el 1 % del alto de la caja. */
+.ofx-d-pieza { top: 11em; display: grid; gap: 1.2em; }
+.ofx-d-vista {
+  position: relative; height: 17em; border-radius: 1.6em; overflow: hidden;
+  background:
+    radial-gradient(60% 70% at 70% 30%, color-mix(in srgb, var(--app-ac) 55%, transparent), transparent 70%),
+    linear-gradient(150deg, #2a1546, #120a1f);
+}
+.ofx-d-vista i {
+  position: absolute; left: 50%; top: 50%; width: 5em; height: 5em; margin: -2.5em 0 0 -2.5em; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.4);
+}
+.ofx-d-vista i::after { content: ""; position: absolute; left: 2em; top: 1.5em; border: 1em solid transparent; border-left: 1.5em solid #fff; border-right: 0; }
+.ofx-d-vista span { position: absolute; left: 1.6em; bottom: 1.6em; width: 50%; height: 1em; border-radius: 1em; background: rgba(255, 255, 255, 0.5); }
+.ofx-d-vista span + span { bottom: 3.4em; width: 32%; background: rgba(255, 255, 255, 0.28); }
+.ofx-d-nombre { font-size: 2em; font-weight: 600; }
+/* El globo y las citas cambian su font-size: sus medidas van divididas por él
+   (1.75 y 1.6) para caer en el mismo 1 % de la caja que el resto. */
+.hh-app-msj.is-bot.ofx-d-preg { left: auto; right: 1.37em; top: 25.2em; bottom: auto; }
+.ofx-d-botones { position: absolute; left: 2.4em; right: 2.4em; top: 53em; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; }
+.ofx-d-botones span {
+  display: grid; place-items: center; height: 5.4em; border-radius: 99em; font-size: 1.6em; font-weight: 600;
+  border: 1px solid var(--app-borde); color: var(--app-gris);
+}
+.ofx-d-botones .is-si { border: 0; color: #fff; background: linear-gradient(140deg, #25d366, #0fa37f); box-shadow: 0 0 2em -0.6em #25d366; }
+.ofx-d-prog { position: absolute; left: 1.5em; right: 1.5em; top: 38.8em; text-align: center; }
+.ofx-d-semana { top: 11em; }
+.ofx-d-semana small { margin-bottom: 1.2em; }
+.ofx-d-semana .hh-app-tx b { color: #34d399; }
+.ofx-d-prox { top: 46em; display: grid; gap: 0.9em; }
+.ofx-d-prox span { font-size: 1.9em; }
+.ofx-d-enviado { position: absolute; left: 1.5em; right: 1.5em; top: 43.2em; text-align: center; }
+
+/* `.gd-sec .hh-cap-media` fija 16/11 y le gana al panal vertical del
+   celular: la colmena recupera sus propias medidas. */
+.ofx-colmena .hh-cap-media.hh-colmena { aspect-ratio: 16 / 11; min-height: 420px; }
+.ofx-colmena .hh-colmena-cta { --lumen-1: #ff1b8d; --lumen-2: #7b00ff; --lumen-3: #ffd1ea; }
+@media (max-width: 560px) {
+  .ofx-colmena .hh-cap-media.hh-colmena { aspect-ratio: auto; min-height: 0; }
+}
+/* Son cinco áreas: de a tres, la segunda fila queda pareja (3 + 2). */
+@media (min-width: 900px) {
+  .ofx-fichas .cr-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* El título de «Cómo funciona» es más largo que GROW DIGITAL: un punto más
+   chico y repartido parejo entre las líneas. */
+.ofx-cap .gd-titulo { font-size: clamp(2.2rem, 4.2vw, 3.6rem); text-wrap: balance; }
+
+/* ── Paquetes, servicios y productos: piezas 3D (PiezasOferta.tsx) ──
+   El cuerpo es el de servicios-vivos.css; acá, el precio con su «/ mes»,
+   la etiqueta dorada y cómo se apaga lo que todavía no está. */
+.ofx .ofx-pz-lista { margin-top: 0; padding: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.ofx-pz { min-height: 340px; }
+.ofx-pz .svx-titulo { padding-top: 30px; font-size: clamp(1.15rem, 1.6vw, 1.4rem); }
+.ofx-pz-precio { display: grid; justify-items: end; gap: 2px; min-width: 0; }
+.ofx-pz-precio small { font-size: 0.78rem; color: var(--ofx-tenue); transform: translateZ(10px); }
+.ofx-pz .svx-num.ofx-pz-etiqueta {
+  color: #1a1206;
+  border: 0;
+  background: linear-gradient(135deg, #f4dc9b, var(--ofx-oro) 55%, #c9a84c);
+  box-shadow: 0 0 22px -4px rgba(232, 201, 122, 0.7);
+}
+/* El destacado: el haz del borde pasa a oro y la pieza respira más luz. */
+.ofx-pz.is-destacado { --svx-v: #b8860b; --svx-m: #e8c97a; }
+.ofx-pz.is-destacado .svx-cifra { filter: drop-shadow(0 1px 0 #8a6a1c) drop-shadow(0 2px 0 #5e4512) drop-shadow(0 10px 18px rgba(232, 201, 122, 0.45)); }
+.ofx-pz.is-pronto .svx-titulo,
+.ofx-pz.is-pronto .svx-desc { opacity: 0.72; }
+.ofx-pz.is-pronto .svx-num.ofx-pz-etiqueta { background: transparent; color: var(--ofx-oro); border: 1px solid rgba(232, 201, 122, 0.5); box-shadow: none; }
+.ofx-pz .svx-num { white-space: nowrap; flex-shrink: 0; }
+.ofx-pz-precio .svx-cifra { white-space: nowrap; }
+.ofx-pz-cinta {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  z-index: 2;
+  padding: 6px 16px;
+  border-radius: 99px;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #1a1206;
+  background: linear-gradient(135deg, #f4dc9b, var(--ofx-oro) 55%, #c9a84c);
+  box-shadow: 0 0 24px -4px rgba(232, 201, 122, 0.75), 0 2px 0 #8a6a1c;
+  transform: translateX(-50%) translateZ(60px);
+}
+
+/* ── Hero en dos columnas ────────────────────────────────────────────────
+   El texto a la izquierda y el celular de «Armá tu colmena» a la derecha
+   (ArmaColmena.tsx, estilos en arma-colmena.css). */
+.ofx-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.ofx-hero-grid .dw-hero-title { font-size: clamp(2.4rem, 5.4vw, 4.6rem); }
+.ofx-hero-grid .dw-hero-actions { margin-bottom: 36px; }
+@media (max-width: 1024px) {
+  .ofx-hero-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Las anclas del menú y del pie: al saltar a una sección, el título queda
+   debajo del header fijo y no tapado por él. */
+.ofx section[id],
+.ofx #arma { scroll-margin-top: calc(var(--header-h, 90px) + 16px); }

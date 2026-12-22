@@ -1,0 +1,102 @@
+/* ── Botón de flujo ────────────────────────────────────────────────────
+   La llamada de la home (`.hh-btn.hh-cap-cta` en src/home/home.css) para
+   las páginas de Next: píldora con el degradé de la casa —violeta a
+   fucsia— que se desplaza y cambia de color sin parar, el barrido de luz
+   que la cruza y el haz dorado y blanco que recorre el borde. Si allá
+   cambia, cambia acá.
+
+   La pieza que lo contiene puede llevar `.boton-flujo-padre`: al pasar por
+   ella el botón responde igual que con Lumen (`.lumen-pulso`), se eleva y
+   enciende el halo. Con movimiento reducido todo queda quieto. */
+
+.boton-flujo { --lumen-1: #ff1b8d; --lumen-2: #7b00ff; --lumen-3: #ffd1ea; }
+
+@property --flujo-haz { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes flujo-haz { to { --flujo-haz: 360deg; } }
+@keyframes flujo-degrade { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes flujo-barrido { 0%, 70% { background-position: 140% 0; } 100% { background-position: -40% 0; } }
+
+.boton-flujo {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(100deg, #5b21b6, #7c3aed 30%, #c026d3 60%, #ff1b8d 80%, #7c3aed);
+  background-size: 260% 100%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18) inset, 0 0 34px -6px rgba(192, 38, 211, 0.75), 0 18px 40px -20px #000;
+  text-shadow: 0 1px 8px rgba(30, 0, 50, 0.45);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* El haz: dorado y blanco, recortado a un aro de 2 px */
+.boton-flujo::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 2px;
+  pointer-events: none;
+  background: conic-gradient(from var(--flujo-haz), transparent 0deg, transparent 200deg, rgba(232, 201, 122, 0.55) 300deg, #fff 342deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+/* El barrido de luz que cruza el botón cada tanto */
+.boton-flujo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
+  background-size: 250% 100%;
+  background-position: 140% 0;
+}
+.boton-flujo svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.boton-flujo.lumen-pulso,
+.boton-flujo:focus-visible,
+.boton-flujo-padre.lumen-pulso .boton-flujo,
+.boton-flujo-padre:hover .boton-flujo,
+.boton-flujo-padre:focus-visible .boton-flujo {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4) inset, 0 0 52px -4px rgba(255, 27, 141, 0.85), 0 22px 44px -20px #000;
+}
+.boton-flujo.lumen-pulso svg,
+.boton-flujo-padre:hover .boton-flujo svg,
+.boton-flujo-padre:focus-visible .boton-flujo svg { transform: translateX(3px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .boton-flujo { animation: flujo-degrade 5s ease-in-out infinite alternate; }
+  .boton-flujo::before { animation: flujo-haz 2.6s linear infinite; }
+  .boton-flujo::after { animation: flujo-barrido 4.5s ease-in-out 3s infinite; }
+  /* Fuera de pantalla se detiene: la pieza que lo contiene lleva `.is-dormida`
+     (useInclinacion). En una grilla de fichas eran decenas de botones
+     repintándose en cada cuadro sin que nadie los viera. */
+  .is-dormida .boton-flujo,
+  .is-dormida .boton-flujo::before,
+  .is-dormida .boton-flujo::after { animation-play-state: paused; }
+}

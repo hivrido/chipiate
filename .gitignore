@@ -1,0 +1,29 @@
+# dependencias
+/node_modules
+
+# next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# varios
+.DS_Store
+*.pem
+*.zip
+npm-debug.log*
+
+# variables de entorno (vercel link deja acá su token)
+.env*
+
+# vercel
+.vercel
+
+# Material de marca original (contenido/logo.svg pesa 8 MB, el .ai 15 MB):
+# la web usa las versiones livianas de public/images/logo y public/favicon.*.
+/contenido/
+
+# Skills de Claude Code: locales, como en el resto de los proyectos.
+/.claude/skills/
+/.claude/settings.local.json

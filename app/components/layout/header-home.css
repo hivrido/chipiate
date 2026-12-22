@@ -1,0 +1,144 @@
+/* ── Header de la home ────────────────────────────────────────────────
+   La píldora dorada que la home (public/web/index.html) lleva junto al
+   menú, traída a las páginas de Next que piden `conPlay` en el Header.
+   Copia de scripts/cosmos.styles.css, que estiliza solo aquel HTML
+   escrito a mano: si cambia allá, cambia acá. `--beam` vive en
+   globals.css. */
+
+@keyframes btn-beam { to { --beam: 360deg; } }
+.header-social a.play-btn {
+  position: relative;
+  width: auto; height: 40px;
+  gap: 10px;
+  padding: 0 20px 0 6px;
+  border-radius: 999px;
+  color: #1a1206;
+  background: linear-gradient(135deg, #fff1c4 0%, var(--gold-light) 28%, var(--gold) 62%, #a8842f 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 -2px 6px rgba(90,60,10,.35),
+    0 0 0 1px rgba(232,201,122,.45),
+    0 6px 22px -6px rgba(201,168,76,.65);
+  text-decoration: none;
+  isolation: isolate;
+  overflow: visible;
+  animation: play-glow 2.8s ease-in-out infinite;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s cubic-bezier(.22, 1, .36, 1), color .2s;
+}
+.play-btn::before {
+  content: "";
+  position: absolute; inset: -3px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--beam), transparent 0deg, transparent 220deg, rgba(232,201,122,.7) 300deg, #fff 342deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: btn-beam 2.6s linear infinite;
+  pointer-events: none;
+}
+.play-btn::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.75) 50%, transparent 65%);
+  background-size: 260% 100%;
+  background-repeat: no-repeat;
+  background-position: 130% 0;
+  mix-blend-mode: overlay;
+  animation: play-sheen 3.6s cubic-bezier(.22, 1, .36, 1) infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+.play-btn-ico {
+  position: relative;
+  display: grid; place-items: center;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: #120c04;
+  color: var(--gold-light);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.25), 0 0 14px -2px rgba(232,201,122,.8) inset;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1), color .3s;
+}
+.play-btn-ico svg { width: 14px; height: 14px; margin-left: 2px; animation: play-late 1.4s ease-in-out infinite; }
+.play-btn-txt {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: .28em;
+  margin-right: -.28em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 0 rgba(255,255,255,.35);
+}
+.header-social a.play-btn.lumen-pulso,
+.header-social a.play-btn:focus-visible {
+  color: #000;
+  transform: translateY(-2px) scale(1.04);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.7),
+    inset 0 -2px 6px rgba(90,60,10,.3),
+    0 0 0 1px #fff1c4,
+    0 0 38px -2px rgba(232,201,122,.85),
+    0 0 70px -10px rgba(124,58,237,.6);
+}
+.play-btn.lumen-pulso .play-btn-ico,
+.play-btn:focus-visible .play-btn-ico { transform: rotate(360deg) scale(1.08); color: #fff1c4; }
+@keyframes play-glow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.12); }
+}
+@keyframes play-sheen {
+  0%, 55% { background-position: 130% 0; }
+  100% { background-position: -30% 0; }
+}
+@keyframes play-late {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header-social a.play-btn, .play-btn::before, .play-btn::after, .play-btn-ico svg { animation: none; }
+}
+
+@media (max-width: 560px) {
+  .header-social a.play-btn { height: 34px; gap: 7px; padding: 0 14px 0 4px; }
+  .play-btn-ico { width: 26px; height: 26px; }
+  .play-btn-txt { font-size: 11px; letter-spacing: .22em; margin-right: -.22em; }
+}
+
+/* El menú de la home: alineado a la izquierda, número violeta y etiqueta
+   en blanco. En las páginas de Next el drawer hereda el centrado global y
+   `.nav-menu a span` pinta de violeta también la etiqueta. */
+.nav-drawer.nav-drawer-home { text-align: left; }
+.nav-drawer-home .nav-menu li,
+.nav-drawer-home .nav-title-dec,
+.nav-drawer-home .nav-cta { text-align: left; }
+.nav-drawer-home .nav-menu a span + span { color: inherit; margin-right: 0; }
+
+/* «Empezar» es más largo que una palabra de cuatro letras: en teléfonos el
+   logo baja un punto, los márgenes se achican y la píldora se aprieta para
+   que el botón del menú entre entero en la barra. `.main-header` delante
+   porque en globals.css la regla base de .logo-holder va después de la de
+   teléfonos y la pisa. En los más angostos la píldora queda solo con el
+   triángulo (su aria-label sigue diciendo «Empezar»). */
+@media (max-width: 560px) {
+  .main-header .logo-holder { padding: 0 14px; }
+  .logo-holder svg { height: 26px; }
+  .header-social a.play-btn { gap: 6px; padding: 0 12px 0 4px; }
+  .play-btn-txt { font-size: 10px; letter-spacing: .16em; margin-right: -.16em; }
+}
+/* Hasta 460 px el botón del menú va sin la palabra (globals.css la saca
+   recién en 400): con «Empezar» al lado no entra. */
+@media (max-width: 460px) {
+  .nav-btn-text { display: none; }
+}
+@media (max-width: 400px) {
+  .main-header .logo-holder { padding: 0 10px; }
+  .main-header .header-social { padding: 0 6px; }
+  .play-btn-txt { letter-spacing: .1em; margin-right: -.1em; }
+}
+@media (max-width: 340px) {
+  .play-btn-txt { display: none; }
+  .header-social a.play-btn { padding: 0 4px; }
+}

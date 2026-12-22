@@ -1,0 +1,42 @@
+/* ── El capítulo BRANDING en /branding (MarcaNova.tsx) ──
+   El marco es .gd-sec de grow.css; acá van las dos piezas que en la home
+   pone home.css: el rótulo en degradé y las etiquetas de lo que incluye. */
+
+.mn-sec .gd-kicker { color: color-mix(in srgb, var(--ac) 70%, #fff); }
+
+.mn-meta {
+  margin: 14px 0 0;
+  text-wrap: balance;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.25rem, 2.1vw, 1.9rem);
+  line-height: 1.15;
+  background: linear-gradient(100deg, #fff, var(--ac) 30%, #a78bfa 55%, #ff1b8d 78%, #fff);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mn-meta { animation: mn-frase 8s ease-in-out infinite alternate; }
+}
+@keyframes mn-frase { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+
+.mn-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.mn-tags li {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--ac) 55%, #fff);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ac) 40%, transparent) inset;
+  background: color-mix(in srgb, var(--ac) 8%, transparent);
+}
+.mn-sec .gd-cta { margin-top: 30px; }

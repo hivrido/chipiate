@@ -1,0 +1,94 @@
+/* ── Fondo animado de las piezas 3D (FondoFicha.tsx) ─────────────────────
+   Va detrás del contenido de la pieza, apenas despegado del fondo para que
+   acompañe la inclinación, y se desvanece hacia los bordes. Toma el color de
+   `--ff-c` (por defecto, el lila de la casa) y la pieza puede cambiarlo. */
+
+.ff {
+  --ff-c: #c38bff;
+  --ff-m: #ff1b8d;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.5;
+  transform: translateZ(4px);
+  -webkit-mask: radial-gradient(85% 80% at 72% 38%, #000 18%, transparent 78%);
+  mask: radial-gradient(85% 80% at 72% 38%, #000 18%, transparent 78%);
+}
+.ff svg {
+  position: absolute;
+  right: -12%;
+  top: -10%;
+  width: 82%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ff-c);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ff * { transform-box: fill-box; transform-origin: center; }
+
+/* Ondas de conversación */
+.ff-onda { opacity: 0; stroke-width: 1; }
+.ff-globo { stroke-width: 1.8; fill: color-mix(in srgb, var(--ff-c) 10%, transparent); }
+.ff-punto { fill: var(--ff-c); stroke: none; }
+
+/* Trazos que se dibujan */
+.ff-trazo { stroke-dasharray: 1; stroke-dashoffset: 1; stroke-width: 1.8; }
+.ff-trazo:nth-child(2) { stroke: var(--ff-m); }
+
+/* Red que propaga señal */
+.ff-enlace { stroke-width: 1; opacity: 0.55; }
+.ff-enlace.is-tenue { opacity: 0.25; stroke-dasharray: 3 5; }
+.ff-senal { stroke: #fff; stroke-width: 2.2; stroke-dasharray: 0.12 1; stroke-dashoffset: 0.12; opacity: 0; }
+.ff-nodo { fill: #120b1d; stroke-width: 1.6; }
+.ff-nodo.is-centro { fill: color-mix(in srgb, var(--ff-c) 35%, #120b1d); stroke: var(--ff-m); }
+
+/* Columnas que se ordenan */
+.ff-columna { fill: color-mix(in srgb, var(--ff-c) 22%, transparent); transform-origin: 50% 100%; transform: scaleY(var(--h)); }
+.ff-base { stroke-width: 1.2; opacity: 0.6; }
+
+/* Gráfico que se arma */
+.ff-guia { stroke-width: 0.8; opacity: 0.25; stroke-dasharray: 2 6; }
+.ff-linea { stroke-width: 2.2; stroke-dasharray: 1; stroke-dashoffset: 1; stroke: var(--ff-m); }
+.ff-marca { fill: #120b1d; stroke-width: 1.6; opacity: 0; }
+
+/* El panal de la colmena */
+.ff-celda { stroke-width: 1.2; fill: transparent; }
+.ff-celda.is-nucleo { stroke: var(--ff-m); stroke-width: 1.8; }
+
+/* Órbitas */
+.ff-sol { fill: color-mix(in srgb, var(--ff-m) 45%, transparent); stroke: var(--ff-m); }
+.ff-anillo { stroke-width: 0.9; opacity: 0.45; stroke-dasharray: 3 5; }
+.ff-astro { fill: var(--ff-c); stroke: none; }
+.ff-giro { transform-box: view-box; transform-origin: 100px 100px; }
+
+@keyframes ff-onda { 0% { opacity: 0.7; transform: scale(0.35); } 100% { opacity: 0; transform: scale(1.15); } }
+@keyframes ff-punto { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-6px); opacity: 1; } }
+@keyframes ff-trazo { 0% { stroke-dashoffset: 1; } 45%, 70% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+@keyframes ff-senal { 0% { stroke-dashoffset: 0.12; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { stroke-dashoffset: -1; opacity: 0; } }
+@keyframes ff-nodo { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+@keyframes ff-columna { 0%, 100% { transform: scaleY(var(--h)); } 50% { transform: scaleY(calc(1 - var(--h) * 0.55)); } }
+@keyframes ff-linea { 0% { stroke-dashoffset: 1; } 50%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+@keyframes ff-marca { 0%, 20% { opacity: 0; transform: scale(0); } 30%, 85% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(0); } }
+@keyframes ff-celda { 0%, 100% { fill: transparent; } 12% { fill: color-mix(in srgb, var(--ff-c) 34%, transparent); } 30% { fill: transparent; } }
+@keyframes ff-giro { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ff-onda { animation: ff-onda 4s ease-out infinite; animation-delay: calc(var(--k) * 1s); }
+  .ff-punto { animation: ff-punto 1.4s ease-in-out infinite; animation-delay: calc(var(--k) * 0.18s); }
+  .ff-trazo { animation: ff-trazo 6s ease-in-out infinite; animation-delay: calc(var(--k) * 0.9s); }
+  .ff-senal { animation: ff-senal 2.6s linear infinite; animation-delay: calc(var(--k) * 0.52s); }
+  .ff-nodo { animation: ff-nodo 2.6s ease-in-out infinite; animation-delay: calc(var(--k) * 0.52s); }
+  .ff-columna { animation: ff-columna 5s ease-in-out infinite; animation-delay: calc(var(--k) * -0.7s); }
+  .ff-linea { animation: ff-linea 6s ease-in-out infinite; }
+  .ff-marca { animation: ff-marca 6s ease-in-out infinite; animation-delay: calc(var(--k) * 0.3s); }
+  .ff-celda { animation: ff-celda 4.2s ease-in-out infinite; animation-delay: calc(var(--k) * 0.6s); }
+  .ff-giro { animation: ff-giro calc(14s + var(--k) * 8s) linear infinite; }
+  .ff-giro:nth-of-type(2) { animation-direction: reverse; }
+}
+/* Fuera de pantalla, quieto: la pieza lleva .is-dormida */
+.is-dormida .ff * { animation-play-state: paused; }

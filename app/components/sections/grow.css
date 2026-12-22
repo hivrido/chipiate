@@ -1,0 +1,168 @@
+/* ── GROW DIGITAL en /diseno-web ─────────────────────────────────────────
+   El celular trae su CSS de la home (src/home/app-demo.css). Lo que acá se
+   declara es lo que en la home pone home.css: las variables de la casa y la
+   caja `.hh-cap-media` que lo enmarca. */
+
+/* Sección propia, apenas después de la cinta: un escenario violeta oscuro,
+   distinto del negro liso de los servicios que siguen, con una grilla tenue
+   que se apaga hacia los bordes y un filo de luz arriba y abajo que la cierra
+   como pieza. */
+.gd-sec {
+  --ac: #b026ff;
+  --hh-disp: var(--font-display);
+  --hh-texto: var(--font-body);
+  --hh-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  isolation: isolate;
+  padding: clamp(84px, 10vw, 140px) 0 clamp(84px, 10vw, 130px);
+  overflow: hidden;
+  background:
+    radial-gradient(42% 58% at 26% 46%, color-mix(in srgb, var(--ac) 20%, transparent), transparent 72%),
+    radial-gradient(36% 40% at 88% 12%, rgba(255, 27, 141, 0.09), transparent 70%),
+    radial-gradient(60% 50% at 70% 100%, rgba(124, 58, 237, 0.12), transparent 70%),
+    linear-gradient(180deg, #0d0817, #08060e);
+}
+.gd-sec::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(0deg, rgba(167, 139, 250, 0.06) 0 1px, transparent 1px 56px),
+    repeating-linear-gradient(90deg, rgba(167, 139, 250, 0.06) 0 1px, transparent 1px 56px);
+  -webkit-mask: radial-gradient(70% 70% at 50% 45%, #000, transparent 75%);
+  mask: radial-gradient(70% 70% at 50% 45%, #000, transparent 75%);
+  pointer-events: none;
+}
+.gd-sec::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(176, 38, 255, 0.7) 30%, rgba(255, 27, 141, 0.7) 70%, transparent);
+  box-shadow: 0 0 18px rgba(176, 38, 255, 0.6);
+  pointer-events: none;
+}
+
+.gd-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+}
+
+.gd-demo { min-width: 0; }
+.gd-copy { text-align: left; }
+.gd-demo .hh-app-caja { width: 100%; }
+
+.gd-sec .hh-cap-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 11;
+  border-radius: clamp(16px, 2vw, 28px);
+  overflow: hidden;
+  background: #0b0914;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ac) 40%, transparent) inset,
+    0 40px 90px -50px var(--ac),
+    0 30px 60px -40px #000;
+}
+
+.gd-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #c38bff;
+}
+.gd-linea { width: 44px; height: 2px; background: var(--ac); box-shadow: 0 0 10px var(--ac); }
+
+.gd-titulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: #f2f0f7;
+}
+
+.gd-cuerpo {
+  margin: 26px 0 0;
+  max-width: 54ch;
+  font-size: clamp(0.98rem, 1.2vw, 1.1rem);
+  line-height: 1.75;
+  color: #b3acc4;
+}
+
+.gd-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 34px;
+  padding: 18px 34px;
+  border-radius: 99px;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(100deg, #9b1fe8, #ff1b8d);
+  box-shadow: 0 18px 40px -16px #b026ff;
+  transition: transform 0.4s var(--hh-ease), box-shadow 0.4s;
+}
+.gd-cta.lumen-pulso { transform: translateY(-2px); box-shadow: 0 24px 50px -14px #ff1b8d; }
+
+@media (max-width: 860px) {
+  .gd-grid { grid-template-columns: minmax(0, 1fr); }
+  .gd-copy { order: -1; }
+}
+
+/* ── Escena 3 del celular: sistema de reservas (EscenaReservas.tsx) ──
+   Mismas unidades que app-demo.css: 1em es el 1 % del alto de la caja. */
+.hh-rv-logo { background: linear-gradient(140deg, #f5b84a, #e0761c); box-shadow: 0 0 2em -0.4em #f5a43a; }
+.hh-rv-rubro { top: 11em; display: grid; gap: 0.8em; }
+.hh-rv-rubro-t { font-family: var(--hh-disp); font-size: 2.8em; font-weight: 800; white-space: nowrap; }
+.hh-rv-rubro .hh-app-fila-sec { margin-top: 0; }
+.hh-rv-cal { top: 24.5em; }
+.hh-rv-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9em; margin-top: 1.4em; }
+.hh-rv-slots > span {
+  position: relative; display: grid; place-items: center; height: 4.4em; border-radius: 1.2em;
+  font-size: 1.5em; font-weight: 600; color: var(--app-tinta);
+  border: 1px solid color-mix(in srgb, var(--app-ac) 35%, transparent);
+  background: color-mix(in srgb, var(--app-ac) 8%, transparent);
+}
+.hh-rv-slots > span { height: auto; padding: 0.7em 0; }
+.hh-rv-slots > .is-ocupado { color: var(--app-gris); border-color: var(--app-borde); background: rgba(255, 255, 255, 0.02); text-decoration: line-through; opacity: 0.55; }
+.hh-rv-elegido {
+  position: absolute; inset: -1px; display: grid; place-items: center; border-radius: inherit; color: #fff;
+  background: linear-gradient(140deg, var(--app-ac), color-mix(in srgb, var(--app-ac) 55%, #ff1b8d));
+  box-shadow: 0 0 1.6em -0.2em var(--app-ac);
+}
+.hh-rv-ok { top: 41.5em; display: grid; gap: 0.9em; }
+.hh-rv-ok .hh-app-par b { font-weight: 600; }
+.hh-app-kpis.hh-rv-kpis { top: 62em; }
+.hh-app-kpis.hh-rv-kpis .hh-app-card { padding-block: 1.4em; }
+.hh-rv-canales { justify-content: center; padding: 1.2em 1.8em; }
+.hh-rv-canales span { flex: none; text-align: center; color: #e3d4ff; }
+
+/* ── Catálogo de sistemas de reservas por rubro ── */
+.gd-catalogo { margin-top: clamp(56px, 7vw, 96px); text-align: left; }
+.gd-catalogo-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 32px; margin-bottom: 26px; }
+.gd-catalogo-t {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+  font-weight: 800;
+  color: #f2f0f7;
+}
+.gd-catalogo-t span { color: #c38bff; }
+.gd-catalogo-p { margin: 0; max-width: 52ch; color: #9a93ad; line-height: 1.6; }

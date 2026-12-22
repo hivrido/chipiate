@@ -1,0 +1,270 @@
+/**
+ * La colmena del capítulo 01 (Agentes IA): el panal, PUNY en el núcleo y la
+ * ficha de cada agente. Vive aparte de home.css porque también la monta
+ * /agentes (app/agentes/_oferta/ColmenaViva.tsx); la lógica está en
+ * colmena.ts. Usa las variables de `.hh` (--hh-disp, --hh-ease…): fuera de
+ * la portada, quien la monte las declara.
+ */
+/* ── LA COLMENA (capítulo 07) ──
+   Un panal a todo el ancho del recuadro, con el magenta y el borde de
+   /colmena-agentes. Una onda cruza las celdas de "Atraer" a "Convertir"
+   (--d: 0 a 1, cuánto avanzó cada celda en ese sentido). La ficha de un
+   agente se abre encima del recuadro. */
+.hh-colmena {
+  --cm: #ff0a82;
+  display: grid; place-items: center; align-content: center; gap: 6px; padding: clamp(16px, 2.6vw, 30px);
+  aspect-ratio: 16 / 11; min-height: 420px;
+  background:
+    radial-gradient(42% 52% at 50% 52%, rgba(255, 10, 130, 0.12), transparent 70%),
+    radial-gradient(60% 80% at 8% 50%, rgba(123, 0, 255, 0.08), transparent 70%),
+    radial-gradient(60% 80% at 92% 50%, rgba(255, 10, 130, 0.06), transparent 70%),
+    #0a0910;
+  box-shadow: 0 0 0 1px rgba(255, 10, 130, 0.22) inset, 0 40px 90px -50px var(--ac), 0 30px 60px -40px #000;
+}
+.hh-colmena::after { display: none; }
+.hh-col-defs { position: absolute; width: 0; height: 0; }
+.hh-col-escena { position: relative; width: 100%; }
+.hh-colmena-svg { position: relative; z-index: 1; display: block; width: 100%; height: auto; overflow: visible; }
+.hh-colmena-svg.is-alto { display: none; }
+/* PUNY: el lienzo calza justo en el hexágono del núcleo (coordenadas de
+   ANCHO y ALTO en secciones.tsx, en % de cada panal). */
+.hh-col-puny {
+  position: absolute; z-index: 0; display: block;
+  left: 41.34%; top: 36.71%; width: 17.32%; height: 32.91%;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  opacity: 0; transition: opacity 0.9s ease-out 0.3s;
+}
+@media (max-width: 560px) {
+  .hh-colmena { aspect-ratio: auto; min-height: 0; }
+  .hh-col-escena { width: min(100%, 400px); }
+  .hh-colmena-svg.is-ancho { display: none; }
+  .hh-colmena-svg.is-alto { display: block; }
+  .hh-col-puny { left: 35.47%; top: 38.02%; width: 29.05%; height: 19.77%; }
+}
+/* Con PUNY vivo, el núcleo SVG queda solo como marco y ondas. */
+.hh-colmena.is-puny .hh-col-puny { opacity: 1; }
+.hh-colmena.is-puny :is(.hh-col-nucleo-in, .hh-col-nucleo-t, .hh-col-nucleo-sub) { display: none; }
+.hh-colmena.is-puny .hh-col-nucleo-hex { fill: none; }
+.hh-colmena.is-puny .hh-col-nucleo { pointer-events: auto; cursor: pointer; }
+.hh-col-rotulo { font: 700 9px var(--hh-disp); letter-spacing: 0.32em; text-transform: uppercase; fill: rgba(255, 10, 130, 0.7); dominant-baseline: middle; }
+
+/* Puentes: el tramo entre dos celdas vecinas; el pulso lo recorre con la onda. */
+.hh-col-puente line { stroke: rgba(255, 10, 130, 0.2); stroke-width: 1; stroke-linecap: round; transition: stroke 0.25s, stroke-width 0.25s; }
+.hh-col-puente .hh-col-pulso { stroke: #ff5cae; stroke-width: 2; stroke-dasharray: 0 100; opacity: 0; filter: url(#hh-col-brillo); }
+.hh-col-puente:is(.is-on, .is-sel) line:first-child { stroke: rgba(255, 10, 130, 0.85); stroke-width: 1.6; }
+
+/* Celdas */
+.hh-col-nodo { cursor: pointer; outline: none; }
+.hh-col-nodo-hex { fill: rgba(255, 10, 130, 0.05); stroke: rgba(255, 10, 130, 0.32); stroke-width: 1; transition: fill 0.25s, stroke 0.25s; }
+.hh-col-nodo-onda { fill: rgba(255, 10, 130, 0.14); stroke: rgba(255, 92, 174, 0.9); stroke-width: 1.2; opacity: 0; pointer-events: none; }
+.hh-col-nodo-eco { fill: none; stroke: rgba(255, 10, 130, 0.1); stroke-width: 0.5; stroke-dasharray: 2 4; transition: stroke 0.25s; }
+.hh-col-nodo-punto { fill: rgba(255, 10, 130, 0.6); transition: fill 0.25s; }
+.hh-col-nodo-t { font: 700 9px var(--hh-disp); letter-spacing: 0.08em; text-transform: uppercase; fill: rgba(255, 255, 255, 0.86); text-anchor: middle; dominant-baseline: middle; pointer-events: none; transition: fill 0.25s; }
+.hh-col-nodo-n { font: 600 6.5px var(--hh-disp); letter-spacing: 0.2em; fill: rgba(255, 10, 130, 0.55); text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+.hh-col-nodo.is-on .hh-col-nodo-hex, .hh-col-nodo.is-sel .hh-col-nodo-hex { fill: rgba(255, 10, 130, 0.1); stroke: rgba(255, 10, 130, 0.6); }
+.hh-col-nodo:is(:hover, :focus-visible, [aria-pressed="true"]) .hh-col-nodo-hex { fill: rgba(255, 10, 130, 0.2); stroke: rgba(255, 10, 130, 0.95); stroke-width: 1.5; filter: url(#hh-col-brillo); }
+.hh-col-nodo:is(:hover, :focus-visible, [aria-pressed="true"]) .hh-col-nodo-eco { stroke: rgba(255, 10, 130, 0.4); stroke-dasharray: none; }
+.hh-col-nodo:is(:hover, :focus-visible, [aria-pressed="true"]) .hh-col-nodo-punto { fill: #fff; }
+.hh-col-nodo:is(:hover, :focus-visible, [aria-pressed="true"]) .hh-col-nodo-t { fill: #fff; }
+
+/* Núcleo */
+.hh-col-nucleo { pointer-events: none; }
+.hh-col-nucleo-eco { fill: none; stroke: rgba(255, 10, 130, 0.22); stroke-width: 0.6; stroke-dasharray: 3 5; }
+.hh-col-nucleo-hex { fill: rgba(255, 10, 130, 0.22); stroke: rgba(255, 10, 130, 0.85); stroke-width: 1.6; }
+.hh-col-nucleo-in { fill: rgba(255, 10, 130, 0.34); stroke: rgba(255, 10, 130, 0.95); stroke-width: 1; }
+.hh-col-nucleo-t { font: 900 17px var(--hh-disp); letter-spacing: 0.12em; fill: #ffe8f4; text-anchor: middle; dominant-baseline: middle; }
+.hh-col-nucleo-sub { font: 700 7px var(--hh-disp); letter-spacing: 0.34em; fill: rgba(255, 232, 244, 0.75); text-anchor: middle; dominant-baseline: middle; }
+
+.hh-colmena-pista {
+  margin-top: clamp(10px, 1.6vw, 20px); font-family: var(--hh-disp); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(240, 240, 240, 0.72); text-align: center; transition: opacity 0.3s;
+}
+.hh-colmena.is-abierta .hh-colmena-pista { opacity: 0; }
+/* Haz, rótulo de fase, traza y ondas de choque: quietos (o sin ver) salvo
+   que haya movimiento. */
+.hh-col-haz { opacity: 0; pointer-events: none; }
+.hh-col-haz line { stroke: rgba(255, 92, 174, 0.7); stroke-width: 1; }
+.hh-col-fase { font: 600 7.5px var(--hh-disp); letter-spacing: 0.22em; text-transform: uppercase; fill: rgba(240, 240, 240, 0.78); text-anchor: middle; dominant-baseline: middle; opacity: 0; }
+.hh-col-fase-0 { opacity: 1; }
+.hh-col-fase-signo { fill: var(--cm); }
+.hh-col-nodo-traza { fill: none; stroke: #ff8ac4; stroke-width: 1.6; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; pointer-events: none; filter: url(#hh-col-brillo); }
+.hh-col-choque { fill: none; stroke: rgba(255, 92, 174, 0.8); stroke-width: 1.2; opacity: 0; pointer-events: none; }
+
+/* La coreografía. Un ciclo de --onda (6 s) para todo el panal, con un solo
+   reloj: la celda en --d se enciende a --d × --vuelo. 0 → 50 %: el haz barre
+   y cada celda se eleva, traza su contorno y gira su núcleo 60°; al llegar al
+   centro, PUNY late y suelta dos ondas de choque. 57 → 85 %: el eco violeta
+   vuelve de Convertir a Atraer (aprende). Todas las animaciones arrancan
+   juntas y se pausan juntas fuera de pantalla, así que nunca se desfasan. */
+.hh-col-despliegue, .hh-col-celda, .hh-col-nodo { transform-box: view-box; transform-origin: 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .hh-colmena { --onda: 6s; --vuelo: 3s; }
+  .hh-col-haz.is-x { animation: hh-col-haz-x var(--onda) linear infinite; }
+  .hh-col-haz.is-y { animation: hh-col-haz-y var(--onda) linear infinite; }
+  .hh-col-fase { animation: var(--onda) linear infinite; }
+  .hh-col-fase-0 { animation-name: hh-col-fase-0; }
+  .hh-col-fase-1 { animation-name: hh-col-fase-1; }
+  .hh-col-fase-2 { animation-name: hh-col-fase-2; }
+  .hh-col-fase-3 { animation-name: hh-col-fase-3; }
+  .hh-col-fase-signo { animation: hh-col-titila 0.5s steps(2) infinite; }
+
+  .hh-col-celda { animation: hh-col-eleva var(--onda) ease-out infinite; animation-delay: calc(var(--d) * var(--vuelo)); }
+  .hh-col-nodo-onda { animation: hh-col-onda var(--onda) ease-out infinite; animation-delay: calc(var(--d) * var(--vuelo)); }
+  .hh-col-nodo-traza { animation: hh-col-traza var(--onda) ease-out infinite; animation-delay: calc(var(--d) * var(--vuelo)); }
+  .hh-col-nodo-punto { transform-box: fill-box; transform-origin: center; animation: hh-col-punto var(--onda) ease-out infinite; animation-delay: calc(var(--d) * var(--vuelo)); }
+  .hh-col-nodo-eco {
+    transform-box: fill-box; transform-origin: center;
+    animation: hh-col-gira60 var(--onda) infinite, hh-col-aprende var(--onda) ease-out infinite;
+    animation-delay: calc(var(--d) * var(--vuelo)), calc(var(--onda) * 0.57 + (1 - var(--d)) * 1.6s);
+  }
+  .hh-col-puente .hh-col-pulso { animation: hh-col-pulso var(--onda) ease-in-out infinite; animation-delay: calc(var(--d) * var(--vuelo) + 0.15s); }
+  .hh-col-puente:is(.is-sel, .is-on) .hh-col-pulso { animation-duration: 1.1s; animation-delay: 0s; }
+
+  .hh-col-nucleo-hex { animation: hh-col-late var(--onda) ease-out infinite; animation-delay: calc(var(--d) * var(--vuelo)); }
+  .hh-col-choque { transform-box: fill-box; transform-origin: center; animation: hh-col-choque var(--onda) cubic-bezier(0.2, 0.7, 0.3, 1) infinite; animation-delay: calc(var(--d) * var(--vuelo)); }
+  .hh-col-choque.is-2 { animation-delay: calc(var(--d) * var(--vuelo) + 0.22s); }
+  .hh-col-nucleo-eco { animation: hh-gira 28s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .hh-col-nucleo-in { animation: hh-gira 14s linear infinite reverse; transform-box: fill-box; transform-origin: center; }
+
+  /* Al pasar el puntero la celda se adelanta; el panal entero se inclina
+     hacia el puntero (--rx/--ry, cliente.ts). */
+  .hh-col-nodo { transition: transform 0.35s var(--hh-ease); }
+  .hh-col-nodo:is(:hover, :focus-visible) { transform: scale(1.07); }
+  .hh-col-escena { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.6s var(--hh-ease); }
+
+  /* Despliegue: la primera vez que se ve, las celdas salen del núcleo. */
+  .hh-col-despliegue { transition: transform 1.15s cubic-bezier(0.2, 0.9, 0.25, 1.12), opacity 0.5s ease-out; transition-delay: calc(var(--r) * 0.4s); }
+  .hh-colmena.is-lista:not(.is-desplegada) .hh-col-despliegue { transform: translate(var(--fx), var(--fy)) scale(0.15); opacity: 0; }
+  .hh-col-puente, .hh-col-rotulo, .hh-col-fases { transition: opacity 0.7s ease-out 1s; }
+  .hh-colmena.is-lista:not(.is-desplegada) :is(.hh-col-puente, .hh-col-rotulo, .hh-col-fases) { opacity: 0; transition-delay: 0s; }
+
+  .hh-colmena:not(.is-viendo) * { animation-play-state: paused !important; }
+}
+@keyframes hh-col-haz-x {
+  0% { transform: translateX(calc(var(--desde) * 1px)); opacity: 0; }
+  3%, 47% { opacity: 1; }
+  50% { transform: translateX(calc(var(--hasta) * 1px)); opacity: 0; }
+  100% { transform: translateX(calc(var(--hasta) * 1px)); opacity: 0; }
+}
+@keyframes hh-col-haz-y {
+  0% { transform: translateY(calc(var(--desde) * 1px)); opacity: 0; }
+  3%, 47% { opacity: 1; }
+  50% { transform: translateY(calc(var(--hasta) * 1px)); opacity: 0; }
+  100% { transform: translateY(calc(var(--hasta) * 1px)); opacity: 0; }
+}
+@keyframes hh-col-fase-0 { 0%, 21% { opacity: 1; } 23%, 98% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes hh-col-fase-1 { 0%, 22% { opacity: 0; } 24%, 32% { opacity: 1; } 34%, 100% { opacity: 0; } }
+@keyframes hh-col-fase-2 { 0%, 33% { opacity: 0; } 35%, 55% { opacity: 1; } 57%, 100% { opacity: 0; } }
+@keyframes hh-col-fase-3 { 0%, 56% { opacity: 0; } 58%, 96% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes hh-col-titila { 50% { opacity: 0; } }
+@keyframes hh-col-eleva {
+  0% { transform: scale(1); animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1.4); }
+  5% { transform: scale(1.085); }
+  18%, 100% { transform: scale(1); }
+}
+@keyframes hh-col-onda { 0% { opacity: 0; } 4% { opacity: 1; } 22%, 100% { opacity: 0; } }
+@keyframes hh-col-traza {
+  0% { stroke-dashoffset: 100; opacity: 1; }
+  12% { stroke-dashoffset: 0; opacity: 1; }
+  26%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes hh-col-punto { 0%, 100% { transform: scale(1); } 4% { transform: scale(2.3); } 14% { transform: scale(1); } }
+@keyframes hh-col-gira60 {
+  0% { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.6, -0.4, 0.3, 1.5); }
+  9%, 100% { transform: rotate(60deg); }
+}
+@keyframes hh-col-aprende { 0%, 100% { stroke: rgba(255, 10, 130, 0.1); } 6% { stroke: rgba(167, 139, 250, 0.95); stroke-width: 1.2; } 24% { stroke: rgba(255, 10, 130, 0.1); } }
+@keyframes hh-col-pulso {
+  0% { stroke-dasharray: 0 100; stroke-dashoffset: 0; opacity: 0; }
+  3% { opacity: 1; }
+  11% { stroke-dasharray: 30 100; stroke-dashoffset: -70; opacity: 1; }
+  16%, 100% { stroke-dasharray: 0 100; stroke-dashoffset: -100; opacity: 0; }
+}
+@keyframes hh-col-late { 0%, 100% { fill: rgba(255, 10, 130, 0.22); } 5% { fill: rgba(255, 10, 130, 0.55); } 20% { fill: rgba(255, 10, 130, 0.22); } }
+/* Con PUNY, el latido del núcleo es su marco que se enciende. */
+.hh-colmena.is-puny .hh-col-nucleo-hex { animation-name: hh-col-marco; }
+@keyframes hh-col-marco { 0%, 100% { stroke: rgba(255, 10, 130, 0.85); stroke-width: 1.6; } 5% { stroke: #ffd1ea; stroke-width: 3; } 20% { stroke: rgba(255, 10, 130, 0.85); stroke-width: 1.6; } }
+@keyframes hh-col-choque {
+  0% { transform: scale(1); opacity: 0; }
+  1% { opacity: 0.9; }
+  16% { transform: scale(2.7); opacity: 0; }
+  100% { transform: scale(2.7); opacity: 0; }
+}
+
+/* La ficha del agente: encima del recuadro, con su vidrio. */
+.hh-colmena-ficha {
+  position: absolute; inset: clamp(10px, 1.6vw, 18px); z-index: 2; overflow-y: auto; overscroll-behavior: contain;
+  display: grid; align-content: center; gap: 12px; padding: clamp(20px, 3vw, 34px);
+  background: linear-gradient(135deg, rgba(255, 10, 130, 0.1), rgba(10, 9, 16, 0.92) 60%);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 10, 130, 0.3); border-radius: clamp(10px, 1.4vw, 18px);
+}
+.hh-colmena-ficha[hidden] { display: none; }
+/* Entra entera en el recuadro, sin barra: la ficha es contenedor de su propio
+   alto y titular, textos, botones y espacios se achican con él (cqh) cuando
+   el recuadro es bajo, como en /agentes. El scroll queda solo de respaldo. */
+.hh-colmena-ficha { container-type: size; gap: 0; padding: clamp(16px, 2.2vw, 30px) clamp(18px, 2.6vw, 34px); scrollbar-width: none; }
+.hh-colmena-ficha::-webkit-scrollbar { display: none; }
+.hh-colmena-ficha > :not(:first-child) { margin-top: clamp(4px, 2.5cqh, 12px); }
+.hh-colmena-ficha > .hh-colmena-cta { margin-top: clamp(18px, 7cqh, 36px); }
+@media (max-width: 400px) { .hh-colmena-ficha .hh-colmena-desc { font-size: 13px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hh-colmena-ficha:not([hidden]) { animation: hh-col-ficha 0.38s var(--hh-ease) both; }
+}
+@keyframes hh-col-ficha { from { opacity: 0; transform: translateY(18px) scale(0.97); } }
+.hh-colmena-ficha-cab { display: flex; justify-content: space-between; align-items: center; }
+.hh-colmena-ficha-cab span { font-family: var(--hh-disp); font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(255, 10, 130, 0.8); }
+/* Cerrar: el mismo de los paneles del anillo, redondo, con la luz que gira
+   por el borde y la cruz que rota al pasar. */
+.hh-colmena-cerrar {
+  position: relative; width: clamp(34px, 11cqh, 44px); height: clamp(34px, 11cqh, 44px); display: grid; place-items: center; cursor: pointer; border-radius: 50%;
+  border: 1px solid rgba(255, 10, 130, 0.65); background: color-mix(in srgb, var(--cm) 20%, rgba(10, 8, 18, 0.72));
+  color: #fff; font-size: 17px; line-height: 1;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07), 0 0 26px -8px var(--cm);
+  transition: border-color 0.3s var(--hh-ease), background 0.3s var(--hh-ease), box-shadow 0.3s var(--hh-ease), transform 0.3s var(--hh-ease);
+}
+.hh-colmena-cerrar::before {
+  content: ""; position: absolute; inset: -2px; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from 0deg, transparent 0deg, transparent 200deg, rgba(255, 10, 130, 0.7) 300deg, #fff 342deg, transparent 360deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+}
+@media (prefers-reduced-motion: no-preference) { .hh-colmena-cerrar::before { animation: hh-gira 2.6s linear infinite; } }
+.hh-colmena-cerrar:hover, .hh-colmena-cerrar:focus-visible {
+  border-color: var(--cm); background: color-mix(in srgb, var(--cm) 38%, transparent);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 36px -6px var(--cm); transform: rotate(90deg); outline: none;
+}
+/* El titular del agente: grande y en el degradé que corre, como la bajada
+   del capítulo. */
+.hh-colmena-ficha h4 {
+  margin: 0; text-wrap: balance;
+  font-family: var(--hh-disp); font-weight: 800; font-size: clamp(1.05rem, min(2.3vw, 6.4cqh), 2.15rem); line-height: 1.12; letter-spacing: 0.01em;
+  background: linear-gradient(100deg, #fff, var(--ac, var(--cm)) 30%, #a78bfa 55%, #ff1b8d 78%, #fff);
+  background-size: 300% 100%; -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) { .hh-colmena-ficha h4 { animation: hh-frase 8s ease-in-out infinite alternate; } }
+.hh-colmena-desc { font-size: clamp(12px, 3.5cqh, 14px); line-height: clamp(1.4em, 5.1cqh, 1.7em); color: var(--hh-gris); white-space: pre-line; }
+.hh-colmena-dato { display: flex; align-items: flex-start; gap: 20px; }
+.hh-colmena-dato b { display: block; font-family: var(--hh-disp); font-size: clamp(1.1rem, min(2.6vw, 6.4cqh), 1.8rem); font-weight: 900; line-height: 1; color: var(--hh-lila); }
+.hh-colmena-ficha small { display: block; font-family: var(--hh-disp); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hh-tenue); margin-top: 6px; }
+.hh-colmena-barra { flex: 1; padding-top: 2px; }
+.hh-colmena-barra > div { display: flex; justify-content: space-between; }
+.hh-colmena-barra > div small { margin: 0 0 8px; }
+.hh-colmena-barra > div small:last-child { color: var(--hh-lila); }
+.hh-colmena-barra > span { display: block; height: 3px; border-radius: 2px; overflow: hidden; background: rgba(255, 10, 130, 0.12); }
+.hh-colmena-barra i { display: block; height: 100%; width: 0; border-radius: 2px; background: linear-gradient(90deg, #ff0a82, #7b00ff); transition: width 0.9s ease-out; }
+.hh-colmena-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.hh-colmena-tags button {
+  font-family: var(--hh-disp); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; padding: clamp(4px, 1.7cqh, 7px) 14px; cursor: pointer; border-radius: 999px;
+  border: 1px solid rgba(255, 10, 130, 0.3); color: rgba(255, 10, 130, 0.8); background: rgba(255, 10, 130, 0.04);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.hh-colmena-tags button:hover { border-color: rgba(255, 10, 130, 0.8); color: var(--cm); background: rgba(255, 10, 130, 0.1); }
+.hh-colmena-cta {
+  position: relative; justify-self: start; margin-top: clamp(2px, 2.6cqh, 14px); padding: clamp(10px, 3.6cqh, 15px) 28px; border-radius: 999px; color: #fff !important;
+  background: linear-gradient(100deg, #ff0a82, #c026d3 45%, #7c3aed); box-shadow: 0 0 28px -8px var(--cm);
+  font-family: var(--hh-disp); font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.hh-colmena-cta.lumen-pulso { transform: translateY(-2px); box-shadow: 0 0 30px -6px var(--cm); }

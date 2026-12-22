@@ -1,0 +1,82 @@
+# CLAUDE.md — Chipiate
+
+Sitio de Chipiate: la oferta de agentes de IA (agentes, paquetes, servicios,
+productos digitales, planes y «Armá tu colmena») como portada, en español e
+inglés, con una página por rubro. Respondé siempre en español.
+
+## Identidad
+
+- Todo el sitio dice **Chipiate**: textos, mensajes de WhatsApp, metadatos y
+  datos estructurados. No se nombra ninguna otra marca.
+- Colores, tipografías y movimiento: fondo `#0a0a0a`, violeta `#7C3AED` /
+  `#A78BFA`, magenta `#FF1B8D`, dorado sutil. Orbitron para títulos y Rubik
+  para texto (`app/fonts/`).
+- Logo: las letras cromadas en celeste y magenta. El original pesado vive en
+  `contenido/` (fuera del repo); la web usa `public/images/logo/` y el
+  componente `app/components/ui/Logo.tsx`, que dibuja los trazos de las 8
+  letras (sacados del original) y termina en el cromado.
+- WhatsApp, precios (Gratis · Plata 19 · Oro 29 · Diamante 99 · Black 199
+  USD/mes) y la etiqueta de Google Ads (`app/layout.tsx`) son los mismos que
+  usa la casa, a pedido: los contactos llegan al mismo número.
+- No inventar datos: testimonios, cifras o escasez solo si son reales.
+
+## Comandos
+
+```bash
+npm run dev     # puerto 3440
+npm run build   # next build --webpack; prerenderiza todo
+npm run start
+npm run lint
+```
+
+| Atajo | Acción |
+|---|---|
+| `out` | `npm run build` y verificar que salga limpio |
+| `dev` | `npm run dev` |
+| `lint` | `npm run lint` |
+| `git` | build, commit de lo pendiente y `git push origin main` |
+| `vercel` | deploy a producción |
+| `deploy` | `git` + `vercel` |
+
+## Deploy
+
+- Repo: `https://github.com/hivrido/chipiate` (público), rama `main`.
+- Vercel: proyecto `chipiate` del equipo fuxxia. URL pública:
+  `https://chipiate.vercel.app` (constante `SITE` en `app/lib/sitio.ts`; si
+  llega un dominio propio, se cambia ahí y en Vercel).
+- Antes de commitear, siempre `npm run build`. Commits en español, en
+  imperativo, con prefijo (`feat:`, `fix:`, `perf:`, `chore:`) y describiendo
+  el efecto para el usuario.
+- Deploy manual desde una copia limpia de `HEAD` (Git Bash), para que no suba
+  nada sin versionar:
+
+  ```bash
+  D=$(mktemp -d) && git archive HEAD | tar -x -C "$D" && cp -r .vercel "$D/" \
+    && (cd "$D" && npx vercel deploy --prod --yes); rm -rf "$D"
+  ```
+
+## Arquitectura
+
+- Next.js 16.5 (App Router), React 19.2, TypeScript, Tailwind 4 sin
+  `tailwind.config` (tokens en `app/globals.css`). Todo `○`/`●`: estático.
+- Rutas: `/` y `/en/` (portada), `/<rubro>/` y `/en/<rubro>/` (7 rubros,
+  `generateStaticParams` + `dynamicParams = false`). El prefijo de cada idioma
+  es `RUTA` en `app/lib/oferta.ts` (`""` y `"/en"`).
+- Un solo layout raíz con `lang="es-AR"`; las páginas en inglés lo corrigen con
+  `<IdiomaIngles />` (`app/lib/schema.tsx`) antes de pintar.
+- Fuente única de contenido: `app/lib/oferta.ts` (oferta, rubros, textos ES/EN),
+  `app/lib/arma-colmena.ts` (cuestionario y mensaje), `app/lib/oferta-explicado.ts`.
+  Los componentes de `app/_oferta/` solo arman.
+- Anclas del menú y del pie: `#como-funciona`, `#oferta`, `#rubros`,
+  `#preguntas` y `#arma` (el celular de «Armá tu colmena»). Lenis las recorre
+  con `anchors`; en táctil, `scroll-margin-top` las deja debajo del header.
+- Lumen (`app/components/immersive/lumen.ts`): la luz de los botones, un solo
+  contexto WebGL. El `:hover` de un botón nuevo se escribe con `.lumen-pulso`.
+- `app/components/layout/Pie.tsx` (componente) y `movimiento-pie.ts` (su
+  animación) no pueden llamarse igual con distinta mayúscula: Windows no los
+  distingue.
+
+## Verificar
+
+Después de un cambio visual, mirarlo en el navegador a 360, 390 y 1366 px, en
+los dos idiomas, y recorrer «Armá tu colmena» hasta el mensaje de WhatsApp.

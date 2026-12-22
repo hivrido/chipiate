@@ -1,0 +1,271 @@
+/* ── «Qué hacemos» en 3D (ServiciosVivos.tsx) ───────────────────────────
+   La pieza es `preserve-3d` para que sus capas se despeguen de verdad: por
+   eso no lleva nada que la aplane (overflow, isolation, opacity, filter).
+   Lo que necesita recorte —el foil, el piso— se recorta en su propia capa. */
+
+@property --haz-giro {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes svx-haz { to { --haz-giro: 360deg; } }
+@keyframes svx-piso { to { background-position: 0 44px, 44px 0; } }
+@keyframes svx-barrido {
+  0%, 55% { background-position: -200% 0, 0 0; }
+  100% { background-position: 300% 0, 0 0; }
+}
+
+.svx-lista {
+  --svx-v: #7c3aed;
+  --svx-l: #a78bfa;
+  --svx-m: #ff1b8d;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: clamp(22px, 2.6vw, 36px);
+  margin: clamp(40px, 6vw, 72px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ── La entrada: se levantan del piso de a una ── */
+.svx-marco {
+  perspective: 1100px;
+  min-width: 0;
+}
+.svx-js .svx-marco {
+  opacity: 0;
+  transform: translateY(70px) rotateX(26deg) scale(0.94);
+  transform-origin: 50% 100%;
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(mod(var(--i), 3) * 110ms);
+}
+.svx-js .svx-marco.is-in { opacity: 1; transform: none; }
+
+/* ── La pieza ── */
+.svx-pieza {
+  --rx: 0deg;
+  --ry: 0deg;
+  --z: 0;
+  --mx: 50%;
+  --my: 30%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 380px;
+  padding: clamp(26px, 2.6vw, 36px);
+  border-radius: 26px;
+  cursor: pointer;
+  color: #f2f0f7;
+  text-align: left;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) translateZ(calc(var(--z) * 26px));
+  background:
+    radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--svx-v) 22%, transparent), transparent 60%),
+    linear-gradient(165deg, #191226, #0e0a16 55%, #0a0710);
+  /* El canto: sombras sólidas apiladas, del violeta a casi negro. Crece
+     cuando la pieza se acerca. */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 0 0 1px rgba(167, 139, 250, 0.14),
+    0 2px 0 #3a1f5c,
+    0 4px 0 #2e184a,
+    0 6px 0 #241239,
+    0 8px 0 #1a0d29,
+    0 calc(10px + var(--z) * 6px) 0 #12091c,
+    0 calc(30px + var(--z) * 24px) calc(50px + var(--z) * 20px) -18px color-mix(in srgb, var(--svx-v) 60%, transparent),
+    0 50px 80px -40px #000;
+  transition: box-shadow 0.5s;
+}
+
+/* El haz que recorre el borde */
+.svx-pieza::after {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--haz-giro), transparent 0deg 200deg,
+    color-mix(in srgb, var(--svx-v) 90%, transparent) 270deg, var(--svx-m) 322deg, #fff1fb 344deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  transform: translateZ(1px);
+}
+
+/* El foil: un brillo que sigue al puntero */
+.svx-foil {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: calc(0.25 + var(--z) * 0.75);
+  background:
+    radial-gradient(42% 36% at var(--mx) var(--my), rgba(255, 255, 255, 0.11), transparent 70%),
+    radial-gradient(70% 60% at var(--mx) var(--my), color-mix(in srgb, var(--svx-m) 16%, transparent), transparent 70%);
+  transition: opacity 0.4s;
+}
+
+/* El piso: una grilla en perspectiva que corre hacia el fondo */
+.svx-piso {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46%;
+  border-radius: 0 0 26px 26px;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(to top, #000 10%, transparent);
+  mask: linear-gradient(to top, #000 10%, transparent);
+}
+.svx-piso::before {
+  content: "";
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  top: 0;
+  bottom: -60%;
+  transform: perspective(260px) rotateX(62deg);
+  transform-origin: 50% 0;
+  background:
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--svx-v) 40%, transparent) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--svx-v) 30%, transparent) 0 1px, transparent 1px 44px);
+  opacity: 0.55;
+}
+
+/* El número de fondo, grabado y lejos */
+.svx-fondo {
+  position: absolute;
+  right: clamp(18px, 2vw, 28px);
+  bottom: -4px;
+  font-family: var(--font-display);
+  font-size: clamp(6rem, 9vw, 8.5rem);
+  font-weight: 900;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--svx-l) 14%, transparent);
+  transform: translateZ(8px);
+  pointer-events: none;
+}
+
+/* ── Capas de contenido, cada una a su altura ── */
+.svx-cab {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  transform: translateZ(34px);
+  /* Contenedor: la cifra mide su tamaño contra el ancho real de la pieza */
+  container-type: inline-size;
+}
+.svx-num {
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--svx-l);
+  border: 1px solid color-mix(in srgb, var(--svx-l) 30%, transparent);
+  background: rgba(124, 58, 237, 0.1);
+}
+
+/* La cifra: holográfica, extruida en capas. El destello que la cruza es una
+   capa más de su propio fondo, así queda recortado a las letras.
+   Su tamaño se ajusta al largo (`--n`, caracteres) contra el ancho que deja
+   el número de la pieza: "16 px" va grande, "PDF + fuentes" achica para no
+   salirse. Por debajo del piso, parte en dos líneas antes que desbordar. */
+.svx-cifra {
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: max(1.2rem, min(clamp(2.2rem, 3.4vw, 3rem), calc((100cqi - 80px) / (var(--n, 4) * 0.72))));
+  font-weight: 900;
+  line-height: 1.05;
+  text-align: right;
+  text-wrap: balance;
+  background:
+    linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.95) 50%, transparent 65%) -200% 0 / 250% 100% no-repeat,
+    linear-gradient(180deg, #ffffff 10%, #e1c8ff 45%, var(--svx-m));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 #6d28d9) drop-shadow(0 2px 0 #4c1d95) drop-shadow(0 3px 0 #2e1065)
+    drop-shadow(0 10px 18px color-mix(in srgb, var(--svx-m) 45%, transparent));
+}
+
+.svx-titulo {
+  margin: auto 0 0;
+  padding-top: 44px;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 1.9vw, 1.65rem);
+  font-weight: 800;
+  line-height: 1.12;
+  color: #fff;
+  transform: translateZ(52px);
+  text-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+.svx-desc {
+  margin: 14px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #b9b1cc;
+  transform: translateZ(28px);
+}
+
+.svx-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  transform: translateZ(40px);
+}
+.svx-tags li {
+  padding: 5px 11px;
+  border-radius: 99px;
+  font-size: 0.74rem;
+  color: #f6c7e3;
+  border: 1px solid color-mix(in srgb, var(--svx-m) 38%, transparent);
+  background: color-mix(in srgb, var(--svx-m) 9%, transparent);
+}
+
+/* Ver detalle: el botón de flujo (components/ui/boton-flujo.css) */
+.svx-ver {
+  align-self: flex-start;
+  margin-top: 24px;
+  transform: translateZ(46px);
+}
+.svx-ver:focus-visible { outline: 2px solid var(--svx-l); outline-offset: 6px; }
+/* El botón se eleva sin perder su capa en el espacio de la pieza */
+.svx-pieza:hover .svx-ver.boton-flujo,
+.svx-pieza:focus-visible .svx-ver.boton-flujo,
+.svx-ver.boton-flujo:focus-visible { transform: translateZ(46px) translateY(-2px); }
+
+/* ── Movimiento ── */
+@media (prefers-reduced-motion: no-preference) {
+  .svx-pieza::after { animation: svx-haz 4.2s linear infinite; animation-delay: var(--haz-delay, 0s); }
+  .svx-piso::before { animation: svx-piso 3.2s linear infinite; }
+  .svx-cifra { animation: svx-barrido 5s ease-in-out infinite; animation-delay: var(--haz-delay, 0s); }
+  .svx-pieza.is-dormida::after,
+  .svx-pieza.is-dormida .svx-piso::before,
+  .svx-pieza.is-dormida .svx-cifra { animation-play-state: paused; }
+}
+
+/* globals.css deja la sección de servicios sin padding lateral en el
+   teléfono (era para las filas a todo el ancho): las piezas lo recuperan. */
+@media (max-width: 768px) {
+  .svx-lista { padding: 0 20px; }
+}
+
+@media (max-width: 700px) {
+  .svx-pieza { min-height: 0; }
+  .svx-titulo { padding-top: 34px; }
+  .svx-fondo { font-size: 6rem; }
+}

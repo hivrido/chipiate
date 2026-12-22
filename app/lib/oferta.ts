@@ -1,0 +1,1320 @@
+/**
+ * Agentes Chipiate: la oferta completa —agentes de IA, paquetes, servicios del
+ * equipo, productos digitales y rubros— en español y en inglés.
+ *
+ * Fuente única de la portada (/ y /en/) y de sus páginas por rubro
+ * (/<rubro>/ y /en/<rubro>/). Los componentes solo arman: precios, textos,
+ * estados y números se cambian acá.
+ *
+ * - `status: "proximamente"` muestra una etiqueta discreta y quita el botón
+ *   de compra o consulta.
+ * - Un número de WhatsApp vacío oculta los botones que dependen de él.
+ * - `testimonials` vacío oculta la sección; no se cargan testimonios que no
+ *   existan.
+ * - El ahorro de un paquete combinado se calcula con `ahorro()`, nunca a mano.
+ */
+
+import { WHATSAPP_NUMERO } from "./contacto";
+
+export type Lang = "es" | "en";
+export type L = Record<Lang, string>;
+export type Status = "disponible" | "proximamente";
+
+/* ── Configuración general ─────────────────────────────────────────────── */
+
+/** WhatsApp comercial: consultas, cotizaciones y paquetes. */
+export const whatsappNumber: string = WHATSAPP_NUMERO;
+/** WhatsApp de la demo de recepción. Vacío: el botón «Probá la recepción» no se muestra. */
+export const demoWhatsappNumber: string = "";
+
+/** Oferta fundadores. `spotsLeft` solo se muestra si es un número cargado a mano. */
+export const foundersOffer: { active: boolean; spotsLeft: number | null } = {
+  active: false,
+  spotsLeft: null,
+};
+
+export type Testimonio = { nombre: string; negocio: string; texto: L };
+/** Vacío a propósito: la sección se oculta hasta que haya testimonios reales. */
+export const testimonials: Testimonio[] = [];
+
+/** Prefijo de cada idioma: el español vive en la raíz y el inglés en /en. */
+export const RUTA: Record<Lang, string> = { es: "", en: "/en" };
+
+/* ── Agentes de IA ─────────────────────────────────────────────────────── */
+
+export type Agente = { id: string; nombre: L; texto: L; status: Status };
+export type Area = { id: string; nombre: L; agentes: Agente[] };
+
+export const AREAS: Area[] = [
+  {
+    id: "ventas",
+    nombre: { es: "Atención y ventas", en: "Customer service & sales" },
+    agentes: [
+      {
+        id: "recepcion",
+        nombre: { es: "Recepción 24/7", en: "24/7 Reception" },
+        texto: {
+          es: "Responde WhatsApp y el chat de la web en inglés y español con la información de tu negocio, toma los datos y te avisa. Siempre aclara que es un asistente de IA.",
+          en: "Answers WhatsApp and your website chat in English and Spanish with your business information, takes down the details and lets you know. It always says it is an AI assistant.",
+        },
+        status: "disponible",
+      },
+      {
+        id: "agenda",
+        nombre: { es: "Agenda y turnos", en: "Bookings & appointments" },
+        texto: {
+          es: "El cliente reserva, se carga en el calendario del negocio y recibe confirmación y recordatorio.",
+          en: "Customers book, it goes straight into your calendar, and they get a confirmation and a reminder.",
+        },
+        status: "disponible",
+      },
+      {
+        id: "seguimiento",
+        nombre: { es: "Seguimiento de prospectos", en: "Lead follow-up" },
+        texto: {
+          es: "Vuelve a contactar a quien consultó y no respondió.",
+          en: "Gets back in touch with people who asked and never replied.",
+        },
+        status: "disponible",
+      },
+      {
+        id: "telefono",
+        nombre: { es: "Atención telefónica", en: "Phone answering" },
+        texto: { es: "Atiende llamadas.", en: "Answers phone calls." },
+        status: "proximamente",
+      },
+    ],
+  },
+  {
+    id: "creatividad",
+    nombre: { es: "Creatividad", en: "Creative" },
+    agentes: [
+      {
+        id: "diseno",
+        nombre: { es: "Diseño", en: "Design" },
+        texto: {
+          es: "Piezas gráficas y carruseles con la identidad de tu marca.",
+          en: "Graphics and carousels in your brand's look.",
+        },
+        status: "disponible",
+      },
+      {
+        id: "video",
+        nombre: { es: "Video", en: "Video" },
+        texto: {
+          es: "Guiones y edición de videos cortos con tu material. Videos con avatar solo con consentimiento y con avatares y voces con licencia.",
+          en: "Scripts and editing of short videos with your own footage. Avatar videos only with consent, using licensed avatars and voices.",
+        },
+        status: "disponible",
+      },
+      {
+        id: "textos",
+        nombre: { es: "Textos", en: "Copywriting" },
+        texto: {
+          es: "Textos para cada red, artículos para la web y newsletters.",
+          en: "Copy for each network, website articles and newsletters.",
+        },
+        status: "disponible",
+      },
+    ],
+  },
+  {
+    id: "redes",
+    nombre: { es: "Redes y pauta", en: "Social media & ads" },
+    agentes: [
+      {
+        id: "publicacion",
+        nombre: { es: "Publicación", en: "Publishing" },
+        texto: {
+          es: "Calendario mensual y publicación de historias, reels y posts en Instagram, Facebook, TikTok, LinkedIn, YouTube, X y Pinterest.",
+          en: "Monthly calendar and publishing of stories, reels and posts on Instagram, Facebook, TikTok, LinkedIn, YouTube, X and Pinterest.",
+        },
+        status: "disponible",
+      },
+      {
+        id: "pauta",
+        nombre: { es: "Pauta", en: "Ads" },
+        texto: {
+          es: "Campañas en Meta, Google y TikTok con tope de presupuesto y reporte semanal.",
+          en: "Campaigns on Meta, Google and TikTok with a budget cap and a weekly report.",
+        },
+        status: "disponible",
+      },
+      {
+        id: "comunidad",
+        nombre: { es: "Comunidad", en: "Community" },
+        texto: {
+          es: "Responde comentarios y mensajes con el tono de tu marca, con tu aprobación.",
+          en: "Replies to comments and messages in your brand's voice, with your approval.",
+        },
+        status: "disponible",
+      },
+    ],
+  },
+  {
+    id: "administracion",
+    nombre: { es: "Administración", en: "Admin" },
+    agentes: [
+      {
+        id: "correo",
+        nombre: { es: "Secretaria de correo", en: "Inbox assistant" },
+        texto: {
+          es: "Prioriza lo urgente, resume el día y prepara borradores para que apruebes.",
+          en: "Flags what's urgent, sums up your day and drafts replies for you to approve.",
+        },
+        status: "disponible",
+      },
+      {
+        id: "cobranzas",
+        nombre: { es: "Cobranzas", en: "Collections" },
+        texto: {
+          es: "Recordatorios antes y después de cada vencimiento.",
+          en: "Reminders before and after every due date.",
+        },
+        status: "disponible",
+      },
+      {
+        id: "resenas",
+        nombre: { es: "Reseñas", en: "Reviews" },
+        texto: {
+          es: "Pide reseñas en Google a los clientes satisfechos.",
+          en: "Asks happy customers for Google reviews.",
+        },
+        status: "disponible",
+      },
+      {
+        id: "documentos",
+        nombre: { es: "Documentos y tareas", en: "Documents & tasks" },
+        texto: {
+          es: "Ordena archivos, tareas y registros en el CRM.",
+          en: "Keeps files, tasks and records organized in the CRM.",
+        },
+        status: "disponible",
+      },
+    ],
+  },
+  {
+    id: "inteligencia",
+    nombre: { es: "Inteligencia de negocio", en: "Business intelligence" },
+    agentes: [
+      {
+        id: "monitores",
+        nombre: { es: "Monitores", en: "Monitors" },
+        texto: {
+          es: "Competencia, precios, novedades del rubro y oportunidades, con informes y fuentes en el horario que elijas.",
+          en: "Competitors, prices, industry news and opportunities, with sourced reports on the schedule you choose.",
+        },
+        status: "disponible",
+      },
+      {
+        id: "a-medida",
+        nombre: { es: "Agentes a medida", en: "Custom agents" },
+        texto: {
+          es: "Describís una tarea en palabras y armamos el agente.",
+          en: "Describe a task in plain words and we build the agent.",
+        },
+        status: "disponible",
+      },
+    ],
+  },
+];
+
+/* ── Paquetes de agentes (USD) ─────────────────────────────────────────── */
+
+export type Paquete = {
+  id: string;
+  nombre: L;
+  incluye: L;
+  /** USD por mes. */
+  mes: number;
+  /** USD, pago único de instalación. */
+  instalacion: number;
+  destacado?: boolean;
+  /** Paquetes que agrupa: el ahorro sale de comparar con su suma. */
+  combina?: string[];
+  status: Status;
+};
+
+export const PAQUETES: Paquete[] = [
+  {
+    id: "reception",
+    nombre: { es: "Recepción 24/7", en: "24/7 Reception" },
+    incluye: {
+      es: "Recepción, agenda y seguimiento por WhatsApp y web, en dos idiomas. Hasta 300 conversaciones por mes.",
+      en: "Reception, bookings and follow-up on WhatsApp and your website, in two languages. Up to 300 conversations a month.",
+    },
+    mes: 29,
+    instalacion: 0,
+    status: "disponible",
+  },
+  {
+    id: "content-essential",
+    nombre: { es: "Contenido Esencial", en: "Content Essentials" },
+    incluye: {
+      es: "2 redes; 12 posts o carruseles, 4 reels e historias 3 veces por semana; textos en dos idiomas; calendario aprobado por vos.",
+      en: "2 networks; 12 posts or carousels, 4 reels and stories 3 times a week; copy in two languages; a calendar you approve.",
+    },
+    mes: 99,
+    instalacion: 0,
+    status: "disponible",
+  },
+  {
+    id: "content-pro",
+    nombre: { es: "Contenido Pro", en: "Content Pro" },
+    incluye: {
+      es: "4 redes; 20 posts o carruseles, 8 reels, historias diarias, 2 artículos para la web y un newsletter mensual.",
+      en: "4 networks; 20 posts or carousels, 8 reels, daily stories, 2 website articles and a monthly newsletter.",
+    },
+    mes: 199,
+    instalacion: 0,
+    status: "disponible",
+  },
+  {
+    id: "ads",
+    nombre: { es: "Pauta", en: "Ads" },
+    incluye: {
+      es: "Campañas en Meta, Google y TikTok, seguimiento de cada consulta y reporte semanal. La inversión publicitaria la pagás directo a la plataforma.",
+      en: "Campaigns on Meta, Google and TikTok, tracking of every inquiry and a weekly report. You pay the ad spend directly to the platform.",
+    },
+    mes: 99,
+    instalacion: 0,
+    status: "disponible",
+  },
+  {
+    id: "admin",
+    nombre: { es: "Administración", en: "Admin" },
+    incluye: {
+      es: "Correo, cobranzas, reseñas y orden de tareas y documentos.",
+      en: "Email, collections, reviews, and organized tasks and documents.",
+    },
+    mes: 19,
+    instalacion: 0,
+    status: "disponible",
+  },
+  {
+    id: "full",
+    nombre: { es: "Negocio Completo", en: "Complete Business" },
+    incluye: {
+      es: "Recepción 24/7 + Contenido Esencial + Pauta + Administración.",
+      en: "24/7 Reception + Content Essentials + Ads + Admin.",
+    },
+    mes: 199,
+    instalacion: 0,
+    destacado: true,
+    combina: ["reception", "content-essential", "ads", "admin"],
+    status: "disponible",
+  },
+];
+
+/** Ahorro de un paquete combinado frente a contratar sus partes por separado. */
+export function ahorro(p: Paquete): { mes: number; instalacion: number } | null {
+  if (!p.combina?.length) return null;
+  const partes = p.combina.map((id) => PAQUETES.find((x) => x.id === id)).filter((x): x is Paquete => !!x);
+  const mes = partes.reduce((s, x) => s + x.mes, 0) - p.mes;
+  const instalacion = partes.reduce((s, x) => s + x.instalacion, 0) - p.instalacion;
+  return mes > 0 || instalacion > 0 ? { mes: Math.max(0, mes), instalacion: Math.max(0, instalacion) } : null;
+}
+
+/* ── Planes de agentes (las monedas de «Armá tu colmena») ──────────────────
+   Cuatro planes por cantidad de agentes: 19, 29, 99 y 199 USD por mes, los
+   únicos precios que se ven de entrada (el uso se cobra aparte y no se
+   anuncia acá). El anual son diez meses —dos de regalo— y se muestra como
+   precio por mes, para que nunca aparezca un número mayor. `agentes` son ids
+   de AREAS; "todos" incluye también los que se sumen. El plan Gratis no está
+   acá: vive con el cuestionario (app/lib/arma-colmena.ts). */
+
+export type Metal = "plata" | "oro" | "diamante" | "black";
+export type Plan = { id: string; metal: Metal; nombre: L; texto: L; mes: number; agentes: string[] | "todos"; destacado?: boolean };
+
+/** Meses que se pagan en el plan anual. */
+export const MESES_ANUAL = 10;
+
+export const PLANES: Plan[] = [
+  {
+    id: "plata",
+    metal: "plata",
+    nombre: { es: "Plata", en: "Silver" },
+    texto: { es: "Para arrancar: atención, agenda, cobros y comunidad.", en: "To get started: reception, bookings, collections and community." },
+    mes: 19,
+    agentes: ["recepcion", "correo", "agenda", "seguimiento", "cobranzas", "comunidad"],
+  },
+  {
+    id: "oro",
+    metal: "oro",
+    nombre: { es: "Oro", en: "Gold" },
+    texto: { es: "El equipo completo para crecer: ventas, contenido, pauta y administración.", en: "The full team to grow: sales, content, ads and admin." },
+    mes: 29,
+    agentes: [
+      "recepcion", "agenda", "seguimiento", "diseno", "video", "textos", "publicacion", "pauta",
+      "comunidad", "correo", "cobranzas", "resenas", "documentos", "monitores", "telefono",
+    ],
+    destacado: true,
+  },
+  {
+    id: "diamante",
+    metal: "diamante",
+    nombre: { es: "Diamante", en: "Diamond" },
+    texto: { es: "Todos los agentes del catálogo, trabajando juntos.", en: "Every agent in the catalog, working together." },
+    mes: 99,
+    agentes: "todos",
+  },
+  {
+    id: "black",
+    metal: "black",
+    nombre: { es: "Black", en: "Black" },
+    texto: {
+      es: "Todo lo de Diamante, más agentes armados a medida para tu negocio y atención prioritaria.",
+      en: "Everything in Diamond, plus agents built for your business and priority support.",
+    },
+    mes: 199,
+    agentes: "todos",
+  },
+];
+
+/* ── Servicios del equipo Chipiate (a cotizar) ──────────────────────────── */
+
+export type Servicio = { id: string; nombre: L; incluye: L; status: Status };
+
+export const SERVICIOS: Servicio[] = [
+  {
+    id: "audiovisual",
+    nombre: { es: "Producción audiovisual", en: "Video production" },
+    incluye: {
+      es: "Videos institucionales y comerciales, reels producidos, videoclips, cobertura de eventos y fotografía profesional.",
+      en: "Corporate and commercial videos, produced reels, music videos, event coverage and professional photography.",
+    },
+    status: "disponible",
+  },
+  {
+    id: "edicion",
+    nombre: { es: "Edición y postproducción", en: "Editing & post-production" },
+    incluye: {
+      es: "Edición de tu material, color, subtítulos en dos idiomas, gráficos animados y adaptación a cada red.",
+      en: "Editing of your footage, color grading, subtitles in two languages, motion graphics and versions for each network.",
+    },
+    status: "disponible",
+  },
+  {
+    id: "series",
+    nombre: { es: "Contenido de marca y series", en: "Branded content & series" },
+    incluye: {
+      es: "Miniseries verticales y contenido de marca con distribución en redes.",
+      en: "Vertical mini-series and branded content distributed on social media.",
+    },
+    status: "disponible",
+  },
+  {
+    id: "locucion",
+    nombre: { es: "Locución profesional en español", en: "Professional Spanish voice-over" },
+    incluye: {
+      es: "Voz para anuncios, videos institucionales, contestadores y presentaciones.",
+      en: "Voice for ads, corporate videos, phone greetings and presentations.",
+    },
+    status: "disponible",
+  },
+  {
+    id: "branding",
+    nombre: { es: "Branding e identidad visual", en: "Branding & visual identity" },
+    incluye: {
+      es: "Logo, paleta, tipografías, manual de marca, papelería y plantillas para redes.",
+      en: "Logo, color palette, typography, brand guidelines, stationery and social media templates.",
+    },
+    status: "disponible",
+  },
+  {
+    id: "redes",
+    nombre: { es: "Gestión de redes", en: "Social media management" },
+    incluye: {
+      es: "Estrategia, calendario, diseño, publicación, comunidad y reporte, hecho por el equipo.",
+      en: "Strategy, calendar, design, publishing, community and reporting, done by our team.",
+    },
+    status: "disponible",
+  },
+  {
+    id: "influencers",
+    nombre: { es: "Campañas con influencers y creadores", en: "Influencer & creator campaigns" },
+    incluye: {
+      es: "Selección, guion, coordinación y medición con la red de creadores de Chipiate.",
+      en: "Selection, scripting, coordination and measurement with Chipiate's creator network.",
+    },
+    status: "disponible",
+  },
+  {
+    id: "publicidad",
+    nombre: { es: "Publicidad digital", en: "Digital advertising" },
+    incluye: {
+      es: "Campañas en Google Ads, Meta y TikTok gestionadas por el equipo.",
+      en: "Google Ads, Meta and TikTok campaigns managed by our team.",
+    },
+    status: "disponible",
+  },
+  {
+    id: "web",
+    nombre: { es: "Sitios web y landing pages", en: "Websites & landing pages" },
+    incluye: {
+      es: "Sitios, páginas de venta y tiendas online en dos idiomas, con SEO básico y mantenimiento opcional.",
+      en: "Websites, sales pages and online stores in two languages, with basic SEO and optional maintenance.",
+    },
+    status: "disponible",
+  },
+  {
+    id: "crm",
+    nombre: { es: "Implementación de CRM", en: "CRM setup" },
+    incluye: {
+      es: "Puesta en marcha del CRM con WhatsApp y formularios, y capacitación a tu equipo.",
+      en: "CRM setup with WhatsApp and forms, plus training for your team.",
+    },
+    status: "disponible",
+  },
+  {
+    id: "imagen",
+    nombre: { es: "Asesoría de imagen", en: "Image consulting" },
+    incluye: {
+      es: "Imagen personal y profesional, preparación para cámara y prensa.",
+      en: "Personal and professional image, on-camera and press preparation.",
+    },
+    status: "disponible",
+  },
+  {
+    id: "artistas",
+    nombre: { es: "Desarrollo artístico y management", en: "Artist development & management" },
+    incluye: {
+      es: "Estrategia de carrera, imagen, contenido y lanzamientos para artistas.",
+      en: "Career strategy, image, content and releases for artists.",
+    },
+    status: "disponible",
+  },
+  {
+    id: "charlas",
+    nombre: { es: "Capacitaciones y charlas", en: "Training & talks" },
+    incluye: {
+      es: "Talleres de marketing digital, redes, imagen y ventas para equipos y eventos.",
+      en: "Workshops on digital marketing, social media, image and sales for teams and events.",
+    },
+    status: "disponible",
+  },
+];
+
+/* ── Productos digitales ───────────────────────────────────────────────── */
+
+/** `precio` en USD; `null` muestra «Consultar». Todos arrancan en «próximamente». */
+export type Producto = { id: string; nombre: L; texto: L; precio: number | null; status: Status };
+
+export const PRODUCTOS: Producto[] = [
+  {
+    id: "plantillas",
+    nombre: { es: "Packs de plantillas para redes por rubro", en: "Social media template packs by industry" },
+    texto: { es: "Plantillas editables pensadas para tu rubro.", en: "Editable templates designed for your industry." },
+    precio: null,
+    status: "proximamente",
+  },
+  {
+    id: "kit-google",
+    nombre: { es: "Kit de campañas de Google Ads por rubro", en: "Google Ads campaign kit by industry" },
+    texto: { es: "Estructura, palabras clave y anuncios listos para cargar.", en: "Structure, keywords and ads ready to upload." },
+    precio: null,
+    status: "proximamente",
+  },
+  {
+    id: "landing",
+    nombre: { es: "Landing page lista para usar", en: "Ready-to-use landing page" },
+    texto: { es: "Una página de venta lista para cargar tu información.", en: "A sales page ready for your information." },
+    precio: null,
+    status: "proximamente",
+  },
+  {
+    id: "tienda",
+    nombre: { es: "Tienda online lista", en: "Ready-made online store" },
+    texto: { es: "Una tienda lista para cargar tus productos.", en: "A store ready for your products." },
+    precio: null,
+    status: "proximamente",
+  },
+  {
+    id: "identidad",
+    nombre: { es: "Identidad express", en: "Express identity" },
+    texto: { es: "Logo, paleta y tipografías para arrancar.", en: "Logo, palette and typography to get started." },
+    precio: null,
+    status: "proximamente",
+  },
+  {
+    id: "curso-latinos",
+    nombre: { es: "Curso: marketing para negocios latinos en EE. UU.", en: "Course: marketing for Latino businesses in the US" },
+    texto: { es: "Curso grabado.", en: "Recorded course." },
+    precio: null,
+    status: "proximamente",
+  },
+  {
+    id: "curso-redes",
+    nombre: { es: "Curso: redes para profesionales", en: "Course: social media for professionals" },
+    texto: { es: "Curso grabado.", en: "Recorded course." },
+    precio: null,
+    status: "proximamente",
+  },
+  {
+    id: "curso-imagen",
+    nombre: { es: "Curso: imagen personal", en: "Course: personal image" },
+    texto: { es: "Curso grabado.", en: "Recorded course." },
+    precio: null,
+    status: "proximamente",
+  },
+  {
+    id: "curso-locucion",
+    nombre: { es: "Curso: locución", en: "Course: voice-over" },
+    texto: { es: "Curso grabado.", en: "Recorded course." },
+    precio: null,
+    status: "proximamente",
+  },
+  {
+    id: "guias",
+    nombre: { es: "Guías descargables", en: "Downloadable guides" },
+    texto: { es: "Guías prácticas para aplicar en tu negocio.", en: "Practical guides to use in your business." },
+    precio: null,
+    status: "proximamente",
+  },
+];
+
+/* ── Integraciones ─────────────────────────────────────────────────────── */
+
+export const INTEGRACIONES: { nombre: string; status: Status }[] = [
+  "WhatsApp Business", "Instagram", "Facebook", "TikTok", "LinkedIn", "YouTube", "X", "Pinterest",
+  "Google Calendar", "Calendly", "Gmail / Outlook", "HubSpot", "Pipedrive", "Mailchimp", "Shopify",
+  "WooCommerce", "WordPress", "Notion", "Airtable", "Trello", "Slack", "Stripe", "Zapier", "Make",
+].map((nombre) => ({ nombre, status: "disponible" as Status }));
+
+/* ── Preguntas frecuentes generales ────────────────────────────────────── */
+
+export type Pregunta = { p: L; r: L };
+
+export const FAQ: Pregunta[] = [
+  {
+    p: { es: "No entiendo de tecnología, ¿lo puedo usar?", en: "I'm not good with technology. Can I use it?" },
+    r: {
+      es: "Si sabés mandar un audio de WhatsApp, ya sabés usarlo.",
+      en: "If you can send a WhatsApp voice note, you already know how to use it.",
+    },
+  },
+  {
+    p: { es: "¿Y si publica algo que no me gusta?", en: "What if it posts something I don't like?" },
+    r: {
+      es: "No sale nada sin que digas que sí. Podés pedir cambios con otro audio.",
+      en: "Nothing goes out until you say yes. You can ask for changes with another voice note.",
+    },
+  },
+  {
+    p: { es: "Yo ya lo hago sola, ¿para qué lo quiero?", en: "I already do it myself. Why would I want this?" },
+    r: {
+      es: "Para que sigas decidiendo vos, pero sin pasar las noches diseñando y contestando.",
+      en: "So you keep making the decisions, without spending your nights designing and replying.",
+    },
+  },
+  {
+    p: { es: "¿La IA habla con mis clientes?", en: "Does the AI talk to my customers?" },
+    r: {
+      es: "Sí, en la recepción y la comunidad, con la información de tu negocio y el tono que definas. Siempre aclara que es un asistente de IA y te pasa la conversación cuando hace falta.",
+      en: "Yes, for reception and community, using your business information and the tone you set. It always says it is an AI assistant and hands the conversation to you when needed.",
+    },
+  },
+  {
+    p: { es: "¿Tengo que grabar videos?", en: "Do I have to record videos?" },
+    r: {
+      es: "No necesariamente. Los agentes trabajan con el material que tengas, y si hace falta filmar, el equipo de Chipiate lo produce como servicio aparte.",
+      en: "Not necessarily. The agents work with the material you already have, and if something needs to be filmed, Chipiate's team can produce it as a separate service.",
+    },
+  },
+  {
+    p: { es: "¿Hay contrato anual?", en: "Is there an annual contract?" },
+    r: {
+      es: "No. Es mes a mes, con 30 días de aviso para darlo de baja.",
+      en: "No. It's month to month, with 30 days' notice to cancel.",
+    },
+  },
+  {
+    p: { es: "¿La inversión en publicidad está incluida?", en: "Is ad spend included?" },
+    r: {
+      es: "No. La inversión publicitaria la pagás directo a cada plataforma; el paquete cubre la gestión de las campañas.",
+      en: "No. You pay ad spend directly to each platform; the package covers managing the campaigns.",
+    },
+  },
+  {
+    p: { es: "¿Atienden llamadas?", en: "Do you answer phone calls?" },
+    r: {
+      es: "Próximamente. Hoy la recepción atiende WhatsApp y el chat de la web.",
+      en: "Coming soon. Today, reception covers WhatsApp and your website chat.",
+    },
+  },
+  {
+    p: { es: "¿Puedo contratar solo al equipo humano?", en: "Can I hire only the human team?" },
+    r: {
+      es: "Sí. En la pestaña Servicios está todo lo que hace el equipo de Chipiate sin agentes.",
+      en: "Yes. The Services tab lists everything Chipiate's team does without agents.",
+    },
+  },
+];
+
+/* ── Rubros ────────────────────────────────────────────────────────────── */
+
+export type Rubro = {
+  slug: string;
+  nombre: L;
+  titulo: L;
+  subtitulo: L;
+  problemas: [L, L, L];
+  ejemplos: [L, L, L];
+  /** Aclaración obligatoria del rubro, si la hay. */
+  nota?: L;
+  recomendado: string;
+  faq: Pregunta[];
+  seo: L;
+};
+
+export const RUBROS: Rubro[] = [
+  {
+    slug: "abogados",
+    nombre: { es: "Estudios de abogados", en: "Law firms" },
+    titulo: { es: "Agentes de IA para estudios de abogados", en: "AI agents for law firms" },
+    subtitulo: {
+      es: "Consultas atendidas a toda hora, la agenda ordenada y contenido que explica el derecho simple. Vos revisás y decidís antes de que salga algo.",
+      en: "Inquiries answered around the clock, an organized calendar and content that explains the law in plain words. You review and decide before anything goes out.",
+    },
+    problemas: [
+      { es: "Consultas que llegan fuera de horario y se pierden.", en: "Inquiries that come in after hours and get lost." },
+      { es: "Poco tiempo para publicar contenido de forma constante.", en: "Little time to post content consistently." },
+      { es: "Seguimiento a mano de cada posible cliente.", en: "Following up with every prospect by hand." },
+    ],
+    ejemplos: [
+      { es: "Recepción 24/7 que pide solo los datos necesarios para agendar la consulta.", en: "24/7 reception that asks only for the details needed to book a consultation." },
+      { es: "Contenido legal explicado simple, listo para tu revisión.", en: "Legal content explained simply, ready for your review." },
+      { es: "Recordatorios de consulta y pedido de reseñas en Google.", en: "Consultation reminders and Google review requests." },
+    ],
+    nota: {
+      es: "El asistente aclara que no es abogado y no da consejo legal. Por chat se piden solo los datos necesarios para agendar. Las piezas quedan listas para presentarse a revisión del Florida Bar cuando corresponde, y la decisión es siempre del abogado.",
+      en: "The assistant makes clear it is not a lawyer and does not give legal advice. Only the details needed to book are requested by chat. Materials are prepared for Florida Bar review when required, and the final decision is always the attorney's.",
+    },
+    recomendado: "reception",
+    faq: [
+      {
+        p: { es: "¿El asistente da consejo legal?", en: "Does the assistant give legal advice?" },
+        r: {
+          es: "No. Aclara que es un asistente de IA, que no es abogado, y se limita a tomar los datos para agendar la consulta.",
+          en: "No. It says it is an AI assistant and not a lawyer, and only takes the details needed to book the consultation.",
+        },
+      },
+      {
+        p: { es: "¿La publicidad cumple con las reglas del colegio?", en: "Does the advertising follow bar rules?" },
+        r: {
+          es: "Las piezas quedan listas para presentarse a revisión del Florida Bar cuando corresponde. La decisión de publicar es tuya.",
+          en: "Materials are prepared for Florida Bar review when required. The decision to publish is yours.",
+        },
+      },
+    ],
+    seo: {
+      es: "Agentes de IA para estudios de abogados en Miami | Chipiate",
+      en: "AI agents for law firms in Miami | Chipiate",
+    },
+  },
+  {
+    slug: "inmobiliarias",
+    nombre: { es: "Inmobiliarias", en: "Real estate" },
+    titulo: { es: "Agentes de IA para inmobiliarias", en: "AI agents for real estate" },
+    subtitulo: {
+      es: "Cada propiedad con su ficha y su video, pauta por zona y seguimiento de cada interesado, con tu aprobación desde WhatsApp.",
+      en: "Every listing with its own sheet and video, ads by area and follow-up with every lead, approved by you on WhatsApp.",
+    },
+    problemas: [
+      { es: "Muchas consultas por propiedad y poco tiempo para responder todas.", en: "Many inquiries per listing and little time to answer them all." },
+      { es: "Interesados que preguntan una vez y no vuelven.", en: "Leads who ask once and never come back." },
+      { es: "Fichas y videos de propiedades que tardan en salir.", en: "Listing sheets and videos that take too long to publish." },
+    ],
+    ejemplos: [
+      { es: "Fichas y videos de propiedades.", en: "Listing sheets and property videos." },
+      { es: "Pauta por zona.", en: "Ads targeted by area." },
+      { es: "Seguimiento de interesados.", en: "Lead follow-up." },
+    ],
+    nota: {
+      es: "Los anuncios se arman respetando las reglas de vivienda justa.",
+      en: "Ads are built in line with fair housing rules.",
+    },
+    recomendado: "full",
+    faq: [
+      {
+        p: { es: "¿Los agentes muestran propiedades o agendan visitas?", en: "Can the agents share listings or book showings?" },
+        r: {
+          es: "Sí: responden con la información que cargues de cada propiedad y agendan la visita en tu calendario.",
+          en: "Yes: they answer with the information you load for each listing and book the showing in your calendar.",
+        },
+      },
+    ],
+    seo: {
+      es: "Agentes de IA para inmobiliarias en Miami | Chipiate",
+      en: "AI agents for real estate in Miami | Chipiate",
+    },
+  },
+  {
+    slug: "contratistas",
+    nombre: { es: "Contratistas", en: "Contractors" },
+    titulo: { es: "Agentes de IA para contratistas", en: "AI agents for contractors" },
+    subtitulo: {
+      es: "Que ningún pedido de presupuesto quede sin respuesta mientras estás en obra, y que tus trabajos terminados se vean.",
+      en: "No estimate request left unanswered while you're on site, and your finished work in front of more people.",
+    },
+    problemas: [
+      { es: "Llamadas y mensajes que no podés atender mientras trabajás.", en: "Calls and messages you can't take while you work." },
+      { es: "Pedidos de presupuesto que se enfrían.", en: "Estimate requests that go cold." },
+      { es: "Trabajos terminados que nunca se muestran.", en: "Finished jobs that never get shown." },
+    ],
+    ejemplos: [
+      { es: "Recepción que toma el pedido, las fotos y la dirección, y te avisa.", en: "Reception that takes the request, photos and address, and lets you know." },
+      { es: "Publicaciones con los trabajos terminados.", en: "Posts featuring your finished jobs." },
+      { es: "Pedido de reseñas al cerrar cada trabajo.", en: "Review requests when each job is done." },
+    ],
+    recomendado: "reception",
+    faq: [
+      {
+        p: { es: "¿El agente pasa presupuestos?", en: "Does the agent send estimates?" },
+        r: {
+          es: "Toma los datos del trabajo y te los manda ordenados. El precio lo definís vos.",
+          en: "It collects the job details and sends them to you organized. You set the price.",
+        },
+      },
+    ],
+    seo: {
+      es: "Agentes de IA para contratistas en Miami | Chipiate",
+      en: "AI agents for contractors in Miami | Chipiate",
+    },
+  },
+  {
+    slug: "salud-estetica",
+    nombre: { es: "Salud y estética", en: "Health & aesthetics" },
+    titulo: { es: "Agentes de IA para salud y estética", en: "AI agents for health & aesthetics" },
+    subtitulo: {
+      es: "Turnos, recordatorios y contenido general para tu consultorio o centro, sin tocar información médica.",
+      en: "Bookings, reminders and general content for your practice or clinic, without handling medical information.",
+    },
+    problemas: [
+      { es: "Turnos que se pierden por falta de recordatorio.", en: "Missed appointments for lack of a reminder." },
+      { es: "Mensajes para reservar que se acumulan.", en: "Booking messages piling up." },
+      { es: "Poco tiempo para educar a tus pacientes en redes.", en: "Little time to educate patients on social media." },
+    ],
+    ejemplos: [
+      { es: "Turnos y recordatorios.", en: "Bookings and reminders." },
+      { es: "Contenido educativo general.", en: "General educational content." },
+      { es: "Pedido de reseñas.", en: "Review requests." },
+    ],
+    nota: {
+      es: "No se maneja información médica: solo turnos y contenido general.",
+      en: "No medical information is handled: only bookings and general content.",
+    },
+    recomendado: "reception",
+    faq: [
+      {
+        p: { es: "¿El asistente responde consultas médicas?", en: "Does the assistant answer medical questions?" },
+        r: {
+          es: "No. Gestiona turnos y comparte información general del centro; las consultas médicas las responde el profesional.",
+          en: "No. It handles bookings and shares general information about the practice; medical questions are answered by the professional.",
+        },
+      },
+    ],
+    seo: {
+      es: "Agentes de IA para salud y estética en Miami | Chipiate",
+      en: "AI agents for health & aesthetics in Miami | Chipiate",
+    },
+  },
+  {
+    slug: "restaurantes",
+    nombre: { es: "Restaurantes", en: "Restaurants" },
+    titulo: { es: "Agentes de IA para restaurantes", en: "AI agents for restaurants" },
+    subtitulo: {
+      es: "Reservas atendidas, redes activas con tus platos y reseñas de quienes ya te visitaron.",
+      en: "Reservations answered, social media active with your dishes and reviews from guests who already visited.",
+    },
+    problemas: [
+      { es: "Mensajes de reservas en plena hora pico.", en: "Reservation messages at peak hours." },
+      { es: "Redes que se actualizan poco.", en: "Social media that rarely gets updated." },
+      { es: "Clientes contentos que nunca dejan reseña.", en: "Happy guests who never leave a review." },
+    ],
+    ejemplos: [
+      { es: "Reservas por WhatsApp con confirmación y recordatorio.", en: "WhatsApp reservations with confirmation and reminder." },
+      { es: "Publicación de platos, promociones y eventos.", en: "Posts with dishes, promotions and events." },
+      { es: "Pedido de reseñas en Google.", en: "Google review requests." },
+    ],
+    recomendado: "content-essential",
+    faq: [
+      {
+        p: { es: "¿Pueden fotografiar los platos?", en: "Can you photograph the dishes?" },
+        r: {
+          es: "Sí, el equipo de Chipiate lo hace como servicio de producción. Los agentes también trabajan con las fotos que ya tengas.",
+          en: "Yes, Chipiate's team does it as a production service. The agents can also work with photos you already have.",
+        },
+      },
+    ],
+    seo: {
+      es: "Agentes de IA para restaurantes en Miami | Chipiate",
+      en: "AI agents for restaurants in Miami | Chipiate",
+    },
+  },
+  {
+    slug: "comercios",
+    nombre: { es: "Comercios y e-commerce", en: "Retail & e-commerce" },
+    titulo: { es: "Agentes de IA para comercios y e-commerce", en: "AI agents for retail & e-commerce" },
+    subtitulo: {
+      es: "Tu catálogo en redes, promociones que salen a tiempo y cada pedido con su seguimiento.",
+      en: "Your catalog on social media, promotions that go out on time and every order followed up.",
+    },
+    problemas: [
+      { es: "Preguntas repetidas sobre stock, precios y envíos.", en: "The same questions about stock, prices and shipping." },
+      { es: "Promociones que se arman a último momento.", en: "Promotions put together at the last minute." },
+      { es: "Clientes que preguntan por su pedido.", en: "Customers asking about their order." },
+    ],
+    ejemplos: [
+      { es: "Catálogo en redes.", en: "Catalog on social media." },
+      { es: "Promociones.", en: "Promotions." },
+      { es: "Seguimiento de pedidos.", en: "Order follow-up." },
+    ],
+    recomendado: "full",
+    faq: [
+      {
+        p: { es: "¿Se conecta con mi tienda?", en: "Does it connect to my store?" },
+        r: {
+          es: "Sí, con Shopify, WooCommerce y otras plataformas. La configuración la hacemos nosotros.",
+          en: "Yes, with Shopify, WooCommerce and other platforms. We handle the setup.",
+        },
+      },
+    ],
+    seo: {
+      es: "Agentes de IA para comercios y e-commerce en Miami | Chipiate",
+      en: "AI agents for retail & e-commerce in Miami | Chipiate",
+    },
+  },
+  {
+    slug: "profesionales",
+    nombre: { es: "Servicios profesionales", en: "Professional services" },
+    titulo: { es: "Agentes de IA para servicios profesionales", en: "AI agents for professional services" },
+    subtitulo: {
+      es: "Agenda, cobranzas y contenido de autoridad para contadores, consultores, coaches y estudios.",
+      en: "Scheduling, collections and thought-leadership content for accountants, consultants, coaches and firms.",
+    },
+    problemas: [
+      { es: "La agenda se arma a fuerza de mensajes.", en: "Scheduling takes endless back-and-forth." },
+      { es: "Cobros que hay que recordar uno por uno.", en: "Payments you have to chase one by one." },
+      { es: "Poco tiempo para mostrar lo que sabés.", en: "Little time to show what you know." },
+    ],
+    ejemplos: [
+      { es: "Agenda.", en: "Scheduling." },
+      { es: "Cobranzas.", en: "Collections." },
+      { es: "Contenido de autoridad.", en: "Thought-leadership content." },
+    ],
+    recomendado: "admin",
+    faq: [
+      {
+        p: { es: "¿Los recordatorios de pago son automáticos?", en: "Are payment reminders automatic?" },
+        r: {
+          es: "Sí, antes y después de cada vencimiento, con el texto que apruebes.",
+          en: "Yes, before and after each due date, with wording you approve.",
+        },
+      },
+    ],
+    seo: {
+      es: "Agentes de IA para servicios profesionales en Miami | Chipiate",
+      en: "AI agents for professional services in Miami | Chipiate",
+    },
+  },
+];
+
+export const rubroPorSlug = (slug: string) => RUBROS.find((r) => r.slug === slug);
+
+/** Los rubros como enlaces, para el pie de cada página. */
+export const enlacesRubros = (lang: Lang) => RUBROS.map((r) => ({ label: r.nombre[lang], href: `${RUTA[lang]}/${r.slug}/` }));
+
+/* ── Textos de la interfaz ─────────────────────────────────────────────── */
+
+export const T = {
+  es: {
+    seoTitulo: "Agentes de IA y equipo creativo para tu negocio | Chipiate",
+    seoDescripcion:
+      "Agentes de IA y el equipo de Chipiate crean tu contenido, publican, hacen la pauta, atienden a tus clientes y ordenan tu administración. Vos aprobás todo desde WhatsApp.",
+    eyebrow: "Agentes Chipiate",
+    /* La línea de arriba del hero: la marca y lo que la define. */
+    heroEyebrow: ["CHIPIATE", "La unión del humano con la inteligencia artificial"],
+    heroTitulo: "Resolvé todo con tu WhatsApp.",
+    heroTexto:
+      "Agentes de IA y el equipo de Chipiate crean tu contenido, publican, hacen la pauta, atienden a tus clientes y ordenan tu administración. Vos aprobás todo desde WhatsApp.",
+    ctaDemo: "Probá la recepción por WhatsApp",
+    ctaAgendar: "Agendar una demo",
+    prueba: ["Nada sale sin tu OK", "Español e inglés"],
+    como: {
+      kicker: "Cómo funciona",
+      titulo: "Resolvé con tu WhatsApp",
+      meta: "El CRM de Chipiate hace el resto",
+      cuerpo:
+        "Pedís por WhatsApp una pieza, una campaña o un trámite. El CRM de Chipiate crea la tarea y la asigna, y agentes y equipo la resuelven. Vos aprobás o pedís cambios desde el mismo chat: nada sale sin tu OK. Se publica o se ejecuta, y recibís el reporte.",
+      tags: ["01 Pedís", "02 El CRM asigna", "03 Lo resuelven", "04 Aprobás", "05 Reporte"],
+      cta: "Quiero mi equipo",
+    },
+    demo: {
+      escenas: ["Pedido", "Aprobación", "Reporte"],
+      online: "En línea",
+      pedido: "Necesito un reel para la promo del finde",
+      respuesta: "Listo. Armo la tarea y te paso la propuesta para aprobar.",
+      tarea: "Tarea #128",
+      tareaEstados: ["Nueva", "Asignada"],
+      tareaQue: "Reel · Promo del fin de semana",
+      asignada: "Agentes: video y textos",
+      tareasHoy: "Tareas hoy",
+      entrega: "Entrega",
+      hoy: "Hoy",
+      escribir: "Escribí un mensaje…",
+      aprobacion: "Aprobación",
+      pieza: "Reel · Promo del finde",
+      pregunta: "¿Lo publico el sábado a las 18:00?",
+      aprobEstados: ["Pendiente", "Aprobado"],
+      aprobar: "Aprobar",
+      cambios: "Pedir cambios",
+      programado: "Programado · Sáb 18:00",
+      reporte: "Reporte",
+      semana: "Esta semana",
+      hechos: ["Reel publicado", "3 historias", "Post en Facebook", "Comentarios respondidos"],
+      proximo: "Próximo paso",
+      proximoQue: "Campaña de pauta lista para aprobar",
+      enviado: "Reporte enviado por WhatsApp",
+      cons: {
+        vos: "Vos", pedidoV: "Pedido", crm: "CRM", tareaV: "Tarea", agentes: "Agentes", agentesV: "Video + textos",
+        equipo: "Equipo", revision: "Revisión", ok: "OK", calendario: "Calendario", sab: "Sáb 18:00",
+        publicado: "Publicado", reporteV: "Reporte",
+      },
+    },
+    planes: {
+      periodos: { mes: "Mensual", anio: "Anual" },
+      regalo: "2 meses gratis",
+      porMes: "/ mes",
+      facturado: "Facturado anual · 2 meses gratis",
+      todosIncluyen: "Todos los planes incluyen",
+      limites: ["Avisos por WhatsApp"],
+      herramientas: "Trabajamos con las mejores herramientas de IA del mercado, elegidas para cada tarea. Vos no tenés que contratar ni aprender ninguna.",
+      plan: (n: string) => `Plan ${n}`,
+    },
+    fichas: {
+      titulo: "Los agentes, por área",
+      texto: "Elegí un área para ver qué hace cada agente.",
+      unidad: "agentes",
+      rotulo: "Área",
+      ver: "Ver",
+      pie: "Se configuran con la información de tu negocio y trabajan conectados al CRM de Chipiate.",
+      cta: "Contratar",
+      pronto: "Próximamente",
+      anterior: "Área anterior",
+      siguiente: "Área siguiente",
+      cerrar: "Cerrar",
+    },
+    ofertaEyebrow: "Qué podés contratar",
+    ofertaTitulo: ["Agentes, equipo", "o las dos cosas"],
+    tabs: { agentes: "Agentes de IA", servicios: "Servicios", productos: "Productos digitales" },
+    tabSlug: { agentes: "agentes", servicios: "servicios", productos: "productos" },
+    paquetesTitulo: "Paquetes",
+    porMes: "/ mes",
+    instalacion: "Instalación",
+    sinInstalacion: "Sin costo de instalación",
+    masElegido: "Más elegido",
+    recomendado: "Recomendado para tu rubro",
+    ahorras: (mes: string, inst: string) =>
+      inst ? `Ahorrás ${mes} por mes y ${inst} de instalación frente a contratar cada uno por separado.` : `Ahorrás ${mes} por mes frente a contratar cada uno por separado.`,
+    contratar: "Lo quiero",
+    serviciosTexto: "Hecho por el equipo de Chipiate, sin agentes. Cada proyecto se cotiza a medida.",
+    aCotizar: "A cotizar",
+    pedirCotizacion: "Pedir cotización",
+    productosTexto: "Recursos listos para usar en tu negocio.",
+    consultar: "Consultar",
+    proximamente: "Próximamente",
+    rubrosEyebrow: "Por rubro",
+    rubrosTitulo: ["Un equipo para", "tu rubro"],
+    rubrosCierre: "¿Tu rubro no está? Lo armamos a medida.",
+    verRubro: "Ver cómo funciona",
+    otrosRubros: "Otros rubros",
+    problemasTitulo: "Lo que pasa hoy",
+    ejemplosTitulo: "Lo que hacen tus agentes",
+    integEyebrow: "Integraciones",
+    integTitulo: ["Se conecta con", "lo que ya usás"],
+    integTexto: "La configuración la hacemos nosotros.",
+    integUniverso: {
+      sol: "CRM Chipiate",
+      ayuda: "Pasá el puntero o tocá un planeta",
+      orbitas: ["Redes y mensajería", "Agenda, ventas y tienda", "Web, equipo y automatización"],
+      estados: { disponible: "Disponible", proximamente: "Próximamente" },
+      va: "Cada canal entra al mismo CRM",
+    },
+    confEyebrow: "Confianza y control",
+    confTitulo: ["Vos dirigís,", "ellos ejecutan"],
+    confianza: [
+      ["Nada sale sin tu aprobación", "Cada pieza, respuesta o campaña espera tu OK por WhatsApp."],
+      ["Tus datos, protegidos", "Accesos protegidos. Nunca vendemos tu información."],
+      ["Solo canales oficiales", "Trabajamos con las herramientas oficiales de cada plataforma."],
+      ["Revisión humana", "La IA puede equivocarse: por eso cada pieza tiene revisión humana."],
+    ] as [string, string][],
+    control: {
+      meta: "Cada paso queda a la vista",
+      cuerpo:
+        "Los agentes trabajan rápido, pero la última palabra es tuya.",
+      escenas: ["Revisión", "Tu OK", "Registro"],
+      revisionTitulo: "Revisión humana",
+      revisor: "Equipo",
+      pieza: "Pieza",
+      piezaNombre: "Campaña · Promo de verano",
+      checks: ["Tono de tu marca", "Datos y precios", "Ortografía", "Normas de la plataforma"],
+      lista: "Lista para tu OK",
+      online: "En línea",
+      pregunta: "Tengo la campaña lista: USD 15 por día durante 7 días. ¿La activo?",
+      respuesta: "Sí, activala",
+      campana: "Campaña · Promo de verano",
+      campanaDatos: "USD 15 por día · 7 días",
+      estados: ["Pendiente", "Aprobada"],
+      aprobado: "Aprobada por vos · 10:42",
+      escribir: "Escribí un mensaje…",
+      registroTitulo: "Registro",
+      registroSub: "CRM",
+      historial: "Historial de la pieza",
+      eventos: [
+        ["10:40", "Revisión humana", "Equipo"],
+        ["10:42", "Aprobada", "Vos"],
+        ["10:43", "Publicada", "API oficial"],
+      ] as [string, string, string][],
+      datos: "Tus datos, protegidos. Nunca vendemos tu información.",
+      oficial: "Publicada por el canal oficial de Meta",
+      cons: {
+        equipo: "Equipo", revisa: "Revisa", checklist: "Checklist", cuatro: "4 de 4",
+        vos: "Vos", ok: "OK", meta: "Meta Ads", espera: "Espera tu OK",
+        api: "API oficial", publica: "Publica", crm: "CRM", guarda: "Guarda todo",
+        datos: "Tus datos", protegidos: "Protegidos",
+      },
+    },
+    fundEyebrow: "Oferta fundadores",
+    fundTitulo: "Para los primeros clientes",
+    fundTexto:
+      "50% de descuento en la instalación y precio congelado por 12 meses, a cambio de un caso de estudio y un testimonio.",
+    fundLugares: (n: number) => `Quedan ${n} lugares.`,
+    fundCta: "Quiero ser cliente fundador",
+    testEyebrow: "Testimonios",
+    testTitulo: ["Lo que dicen", "nuestros clientes"],
+    faqEyebrow: "Preguntas frecuentes",
+    faqTitulo: ["Lo que nos", "suelen preguntar"],
+    cierreTitulo: "Tu negocio, con un equipo que no duerme y que dirigís desde WhatsApp.",
+    cierreTexto: "Contanos qué hace tu negocio y te proponemos el equipo que necesita.",
+    cierreBoton: "Hablemos por WhatsApp",
+    cierreGarantias: [
+      ["Canal", "Todo desde WhatsApp"],
+      ["Control", "Nada sale sin tu OK"],
+      ["Contrato", "Mes a mes"],
+      ["Idiomas", "Español e inglés"],
+    ] as [string, string][],
+    notaPie: "Precios en USD. La inversión publicitaria se paga aparte. Los resultados dependen de cada negocio.",
+    idioma: "English",
+    msj: {
+      general: "Hola Chipiate! Quiero saber más sobre los Agentes Chipiate.",
+      demo: "Hola! Quiero probar la recepción por WhatsApp.",
+      agendar: "Hola Chipiate! Quiero agendar una demo de los Agentes Chipiate.",
+      paquete: (n: string) => `Hola Chipiate! Me interesa el paquete ${n}.`,
+      servicio: (n: string) => `Hola Chipiate! Quiero pedir una cotización de ${n}.`,
+      producto: (n: string) => `Hola Chipiate! Me interesa el producto ${n}.`,
+      rubro: (n: string) => `Hola Chipiate! Quiero un equipo de agentes para ${n.toLowerCase()}.`,
+      fundador: "Hola Chipiate! Quiero ser cliente fundador de los Agentes Chipiate.",
+      area: (n: string) => `Hola Chipiate! Quiero contratar agentes de ${n.toLowerCase()}.`,
+    },
+  },
+  en: {
+    seoTitulo: "AI agents and a creative team for your business | Chipiate",
+    seoDescripcion:
+      "Chipiate's AI agents and creative team produce your content, post it, run your ads, answer your customers and handle your admin. You approve everything from WhatsApp.",
+    eyebrow: "Chipiate Agents",
+    heroEyebrow: ["CHIPIATE", "The union of human and artificial intelligence"],
+    heroTitulo: "Get it all done from your WhatsApp.",
+    heroTexto:
+      "Chipiate's AI agents and creative team produce your content, post it, run your ads, answer your customers and handle your admin. You approve everything from WhatsApp.",
+    ctaDemo: "Try reception on WhatsApp",
+    ctaAgendar: "Book a demo",
+    prueba: ["Nothing goes out without your OK", "English and Spanish"],
+    como: {
+      kicker: "How it works",
+      titulo: "Get it done from your WhatsApp",
+      meta: "Chipiate's CRM handles the rest",
+      cuerpo:
+        "Ask on WhatsApp for a post, a campaign or an errand. Chipiate's CRM creates the task and assigns it, and agents and team get it done. You approve or request changes in the same chat: nothing goes out without your OK. It's published or carried out, and you get the report.",
+      tags: ["01 You ask", "02 The CRM assigns", "03 It gets done", "04 You approve", "05 Report"],
+      cta: "I want my team",
+    },
+    demo: {
+      escenas: ["Request", "Approval", "Report"],
+      online: "Online",
+      pedido: "I need a reel for this weekend's promo",
+      respuesta: "Got it. I'm creating the task and I'll send you the draft to approve.",
+      tarea: "Task #128",
+      tareaEstados: ["New", "Assigned"],
+      tareaQue: "Reel · Weekend promo",
+      asignada: "Agents: video and copy",
+      tareasHoy: "Tasks today",
+      entrega: "Due",
+      hoy: "Today",
+      escribir: "Type a message…",
+      aprobacion: "Approval",
+      pieza: "Reel · Weekend promo",
+      pregunta: "Shall I post it Saturday at 6 PM?",
+      aprobEstados: ["Pending", "Approved"],
+      aprobar: "Approve",
+      cambios: "Request changes",
+      programado: "Scheduled · Sat 6 PM",
+      reporte: "Report",
+      semana: "This week",
+      hechos: ["Reel published", "3 stories", "Facebook post", "Comments answered"],
+      proximo: "Next step",
+      proximoQue: "Ad campaign ready for approval",
+      enviado: "Report sent on WhatsApp",
+      cons: {
+        vos: "You", pedidoV: "Request", crm: "CRM", tareaV: "Task", agentes: "Agents", agentesV: "Video + copy",
+        equipo: "Team", revision: "Review", ok: "OK", calendario: "Calendar", sab: "Sat 6 PM",
+        publicado: "Published", reporteV: "Report",
+      },
+    },
+    planes: {
+      periodos: { mes: "Monthly", anio: "Yearly" },
+      regalo: "2 months free",
+      porMes: "/ mo",
+      facturado: "Billed yearly · 2 months free",
+      todosIncluyen: "Every plan includes",
+      limites: ["WhatsApp alerts"],
+      herramientas: "We work with the best AI tools on the market, chosen for each task. You don't need to subscribe to or learn any of them.",
+      plan: (n: string) => `${n} plan`,
+    },
+    fichas: {
+      titulo: "The agents, by area",
+      texto: "Pick an area to see what each agent does.",
+      unidad: "agents",
+      rotulo: "Area",
+      ver: "View",
+      pie: "They're set up with your business information and work connected to Chipiate's CRM.",
+      cta: "Hire",
+      pronto: "Coming soon",
+      anterior: "Previous area",
+      siguiente: "Next area",
+      cerrar: "Close",
+    },
+    ofertaEyebrow: "What you can hire",
+    ofertaTitulo: ["Agents, team", "or both"],
+    tabs: { agentes: "AI agents", servicios: "Services", productos: "Digital products" },
+    tabSlug: { agentes: "agents", servicios: "services", productos: "products" },
+    paquetesTitulo: "Packages",
+    porMes: "/ month",
+    instalacion: "Setup",
+    sinInstalacion: "No setup fee",
+    masElegido: "Most popular",
+    recomendado: "Recommended for your industry",
+    ahorras: (mes: string, inst: string) =>
+      inst ? `You save ${mes} a month and ${inst} on setup compared with buying each one separately.` : `You save ${mes} a month compared with buying each one separately.`,
+    contratar: "I want it",
+    serviciosTexto: "Done by Chipiate's team, without agents. Every project is quoted individually.",
+    aCotizar: "Custom quote",
+    pedirCotizacion: "Request a quote",
+    productosTexto: "Ready-to-use resources for your business.",
+    consultar: "Ask us",
+    proximamente: "Coming soon",
+    rubrosEyebrow: "By industry",
+    rubrosTitulo: ["A team for", "your industry"],
+    rubrosCierre: "Don't see your industry? We'll build it for you.",
+    verRubro: "See how it works",
+    otrosRubros: "Other industries",
+    problemasTitulo: "What happens today",
+    ejemplosTitulo: "What your agents do",
+    integEyebrow: "Integrations",
+    integTitulo: ["Works with the tools", "you already use"],
+    integTexto: "We handle the setup.",
+    integUniverso: {
+      sol: "Chipiate CRM",
+      ayuda: "Hover or tap a planet",
+      orbitas: ["Social and messaging", "Scheduling, sales and store", "Web, team and automation"],
+      estados: { disponible: "Available", proximamente: "Coming soon" },
+      va: "Every channel flows into the same CRM",
+    },
+    confEyebrow: "Trust and control",
+    confTitulo: ["You lead,", "they execute"],
+    confianza: [
+      ["Nothing goes out without your approval", "Every post, reply or campaign waits for your OK on WhatsApp."],
+      ["Your data, protected", "Protected access. We never sell your information."],
+      ["Official channels only", "We use each platform's official tools."],
+      ["Human review", "AI can make mistakes: that's why every piece gets human review."],
+    ] as [string, string][],
+    control: {
+      meta: "Every step in plain sight",
+      cuerpo:
+        "The agents work fast, but you have the final say.",
+      escenas: ["Review", "Your OK", "Log"],
+      revisionTitulo: "Human review",
+      revisor: "Team",
+      pieza: "Piece",
+      piezaNombre: "Campaign · Summer promo",
+      checks: ["Your brand's voice", "Facts and prices", "Spelling", "Platform rules"],
+      lista: "Ready for your OK",
+      online: "Online",
+      pregunta: "The campaign is ready: USD 15 a day for 7 days. Shall I turn it on?",
+      respuesta: "Yes, go ahead",
+      campana: "Campaign · Summer promo",
+      campanaDatos: "USD 15 a day · 7 days",
+      estados: ["Pending", "Approved"],
+      aprobado: "Approved by you · 10:42",
+      escribir: "Type a message…",
+      registroTitulo: "Log",
+      registroSub: "CRM",
+      historial: "Piece history",
+      eventos: [
+        ["10:40", "Human review", "Team"],
+        ["10:42", "Approved", "You"],
+        ["10:43", "Published", "Official API"],
+      ] as [string, string, string][],
+      datos: "Your data, protected. We never sell your information.",
+      oficial: "Published through Meta's official channel",
+      cons: {
+        equipo: "Team", revisa: "Reviews", checklist: "Checklist", cuatro: "4 of 4",
+        vos: "You", ok: "OK", meta: "Meta Ads", espera: "Waits for OK",
+        api: "Official API", publica: "Publishes", crm: "CRM", guarda: "Logs it all",
+        datos: "Your data", protegidos: "Protected",
+      },
+    },
+    fundEyebrow: "Founders offer",
+    fundTitulo: "For our first clients",
+    fundTexto: "50% off setup and your price locked for 12 months, in exchange for a case study and a testimonial.",
+    fundLugares: (n: number) => `${n} spots left.`,
+    fundCta: "I want to be a founding client",
+    testEyebrow: "Testimonials",
+    testTitulo: ["What our", "clients say"],
+    faqEyebrow: "FAQ",
+    faqTitulo: ["Questions we", "often get"],
+    cierreTitulo: "Your business, with a team that never sleeps and that you run from WhatsApp.",
+    cierreTexto: "Tell us what your business does and we'll suggest the team it needs.",
+    cierreBoton: "Let's talk on WhatsApp",
+    cierreGarantias: [
+      ["Channel", "Everything from WhatsApp"],
+      ["Control", "Nothing goes out without your OK"],
+      ["Contract", "Month to month"],
+      ["Languages", "English and Spanish"],
+    ] as [string, string][],
+    notaPie: "Prices in USD. Ad spend is paid separately. Results depend on each business.",
+    idioma: "Español",
+    msj: {
+      general: "Hi Chipiate! I'd like to know more about Chipiate Agents.",
+      demo: "Hi! I'd like to try the WhatsApp reception.",
+      agendar: "Hi Chipiate! I'd like to book a demo of Chipiate Agents.",
+      paquete: (n: string) => `Hi Chipiate! I'm interested in the ${n} package.`,
+      servicio: (n: string) => `Hi Chipiate! I'd like a quote for ${n}.`,
+      producto: (n: string) => `Hi Chipiate! I'm interested in ${n}.`,
+      rubro: (n: string) => `Hi Chipiate! I'd like an agent team for ${n.toLowerCase()}.`,
+      fundador: "Hi Chipiate! I'd like to be a founding client of Chipiate Agents.",
+      area: (n: string) => `Hi Chipiate! I'd like to hire ${n.toLowerCase()} agents.`,
+    },
+  },
+} as const;
+
+export type Textos = (typeof T)[Lang];
+
+/** Enlace de WhatsApp, o `null` si el número está vacío: el botón no se muestra. */
+export function wa(numero: string, mensaje: string): string | null {
+  const n = numero.replace(/\D/g, "");
+  return n ? `https://wa.me/${n}?text=${encodeURIComponent(mensaje)}` : null;
+}
+
+/** USD con separador según idioma: «USD 1.297» / «USD 1,297». */
+export const usd = (n: number, lang: Lang) => `USD ${n.toLocaleString(lang === "es" ? "es-AR" : "en-US")}`;

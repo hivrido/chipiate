@@ -1,0 +1,278 @@
+/* ── Agentes explicado (Explicado.tsx, ChatDemo.tsx, Calculadora.tsx) ──────
+   Usa las variables de .ofx (oferta.css) y los botones de la casa. */
+
+/* ── Así se usa ── */
+.ofx-uso-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
+  gap: clamp(36px, 6vw, 96px);
+  align-items: center;
+}
+/* El título es largo: más chico que el de otras secciones, para que entre en dos o tres renglones. */
+.ofx-uso .epic-heading { font-size: clamp(2.1rem, 4.2vw, 3.6rem); }
+.ofx-uso-eje { margin: 28px 0 0; max-width: 34em; font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.6; color: #fff; }
+.ofx-uso-nota { margin: 14px 0 32px; max-width: 34em; font-size: 0.86rem; line-height: 1.6; color: var(--ofx-tenue); }
+@media (max-width: 900px) {
+  .ofx-uso-grid { grid-template-columns: minmax(0, 1fr); }
+  /* En una columna el chat no se estira: queda del tamaño de un celular. */
+  .ofx-uso-grid .ofx-chat { justify-self: center; width: 100%; max-width: 500px; }
+}
+
+/* El chat: una ventana de WhatsApp en la paleta de la casa. */
+.ofx-chat {
+  --wa-yo: #1f5c4a;
+  --wa-ella: rgba(255, 255, 255, 0.07);
+  margin: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 60% at 100% 0%, rgba(124, 58, 237, 0.16), transparent 60%),
+    #0d0a14;
+  box-shadow: inset 0 0 0 1px rgba(195, 139, 255, 0.16), 0 40px 90px -40px rgba(124, 58, 237, 0.5), 0 30px 60px -40px #000;
+}
+.ofx-chat-cab {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.ofx-chat-avatar {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  font-family: var(--font-display); font-weight: 800; font-size: 0.9rem; color: #fff;
+  background: var(--ofx-grad);
+}
+.ofx-chat-cab b { display: block; font-size: 0.92rem; color: #fff; }
+.ofx-chat-cab small { font-size: 0.72rem; color: #34d399; }
+.ofx-chat-ejemplo {
+  margin-left: auto; padding: 3px 10px; border-radius: 99px;
+  font-style: normal; font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ofx-tenue); border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.ofx-chat-hilo { display: grid; gap: 10px; padding: 18px 16px 20px; }
+.ofx-chat-pie { padding: 0 18px 16px; font-size: 0.72rem; color: var(--ofx-tenue); }
+
+.ofx-burbuja {
+  justify-self: start;
+  max-width: 86%;
+  padding: 10px 12px;
+  border-radius: 4px 16px 16px 16px;
+  background: var(--wa-ella);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #f2eefa;
+}
+/* La regla global de <p> (13 px, gris) no corre dentro del chat. */
+.ofx-burbuja p { margin: 0; padding: 0; font-size: inherit; line-height: inherit; color: inherit; }
+.ofx-burbuja.is-yo { justify-self: end; border-radius: 16px 4px 16px 16px; background: var(--wa-yo); }
+.ofx-burbuja.is-aviso { box-shadow: inset 3px 0 0 #34d399; background: rgba(52, 211, 153, 0.08); }
+/* El cobro todavía espera el pago: en oro, no en verde */
+.ofx-burbuja.is-cobro { box-shadow: inset 3px 0 0 var(--ofx-oro, #e8c97a); background: rgba(232, 201, 122, 0.08); }
+
+/* El audio: play, onda y duración; debajo, la transcripción. */
+.ofx-audio { display: flex; align-items: center; gap: 10px; min-width: 210px; }
+.ofx-audio-play {
+  flex: none; width: 30px; height: 30px; border-radius: 50%; position: relative;
+  background: rgba(255, 255, 255, 0.14);
+}
+.ofx-audio-play::after {
+  content: ""; position: absolute; left: 11px; top: 8px;
+  border: 7px solid transparent; border-left: 10px solid #fff; border-right: 0;
+}
+.ofx-audio-onda { display: flex; align-items: center; gap: 2px; flex: 1; }
+.ofx-audio-onda i { width: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.55); }
+.ofx-audio-dur { font-size: 0.72rem; color: rgba(255, 255, 255, 0.7); font-variant-numeric: tabular-nums; }
+.ofx-audio-tx { line-height: 1.5 !important; margin-top: 8px !important; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.82rem; font-style: italic; color: rgba(255, 255, 255, 0.86); }
+.ofx-audio-tx small { display: block; margin-bottom: 2px; font-style: normal; font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
+
+/* La pieza de ejemplo, dibujada con CSS. */
+.ofx-pieza {
+  position: relative;
+  display: grid;
+  align-content: end;
+  gap: 6px;
+  aspect-ratio: 4 / 3;
+  margin: 10px 0;
+  padding: 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 70% at 85% 15%, rgba(255, 255, 255, 0.28), transparent 60%),
+    radial-gradient(80% 80% at 0% 100%, rgba(255, 27, 141, 0.65), transparent 70%),
+    linear-gradient(145deg, #7c3aed, #4c1d95);
+}
+.ofx-pieza::before {
+  content: ""; position: absolute; right: -20%; top: -30%; width: 70%; aspect-ratio: 1; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 0 18px rgba(255, 255, 255, 0.04), 0 0 0 36px rgba(255, 255, 255, 0.03);
+}
+.ofx-pieza-marca {
+  position: absolute; left: 16px; top: 14px;
+  font-family: var(--font-display); font-size: 0.58rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}
+.ofx-pieza b { position: relative; font-family: var(--font-display); font-size: clamp(1.05rem, 1.6vw, 1.3rem); font-weight: 800; line-height: 1.15; color: #fff; text-wrap: balance; }
+.ofx-pieza-det {
+  position: relative; justify-self: start; padding: 3px 10px; border-radius: 99px;
+  font-size: 0.72rem; font-weight: 600; color: #4c1d95; background: #fff;
+}
+/* La pieza real, como una foto de WhatsApp: la burbuja toma el ancho de la
+   imagen y el posteo corre debajo, a esa misma medida. El fondo tiñe el lugar
+   reservado mientras el archivo llega. */
+.ofx-burbuja.is-foto { width: min(86%, 300px); }
+.ofx-pieza-img {
+  display: block; width: 100%; height: auto; margin: 10px 0;
+  border-radius: 10px; background: rgba(255, 255, 255, 0.06);
+}
+.ofx-burbuja .ofx-posteo { font-size: 0.82rem; color: rgba(255, 255, 255, 0.78); }
+
+/* Escribiendo…: alto cero, se dibuja encima del lugar ya reservado para la
+   burbuja que viene. Así aparecer y desaparecer no mueve nada. */
+.ofx-escribe { position: relative; height: 0; opacity: 0; pointer-events: none; }
+.ofx-escribe::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 58px; height: 28px;
+  border-radius: 4px 16px 16px 16px; background: rgba(255, 255, 255, 0.1);
+}
+.ofx-escribe i { position: absolute; top: 11px; width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.65); }
+.ofx-escribe i:nth-child(1) { left: 14px; }
+.ofx-escribe i:nth-child(2) { left: 26px; }
+.ofx-escribe i:nth-child(3) { left: 38px; }
+
+.ofx-chat-sep { display: flex; justify-content: center; margin: 6px 0 0; padding: 0; line-height: 1; }
+.ofx-chat-sep span {
+  padding: 3px 12px; border-radius: 99px; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ofx-tenue); background: rgba(255, 255, 255, 0.05);
+}
+
+/* La reproducción. Sin script o con movimiento reducido no entra acá: todo
+   queda a la vista. `is-listo` oculta, `is-vivo` reproduce en cascada. */
+@media (prefers-reduced-motion: no-preference) {
+  .ofx-chat.is-listo .ofx-burbuja,
+  .ofx-chat.is-listo .ofx-chat-sep { opacity: 0; transform: translateY(10px) scale(0.98); }
+  .ofx-chat.is-vivo .ofx-burbuja,
+  .ofx-chat.is-vivo .ofx-chat-sep {
+    animation: ofx-chat-entra 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--d) * 1s);
+  }
+  .ofx-burbuja.is-yo { transform-origin: right top; }
+  .ofx-burbuja { transform-origin: left top; }
+
+  .ofx-chat.is-vivo .ofx-escribe {
+    animation: ofx-chat-escribe 1s ease both;
+    animation-delay: calc(var(--d) * 1s);
+  }
+  .ofx-chat.is-vivo .ofx-escribe i { animation: ofx-chat-punto 0.9s ease-in-out infinite; }
+  .ofx-chat.is-vivo .ofx-escribe i:nth-child(2) { animation-delay: 0.15s; }
+  .ofx-chat.is-vivo .ofx-escribe i:nth-child(3) { animation-delay: 0.3s; }
+}
+@keyframes ofx-chat-entra { to { opacity: 1; transform: none; } }
+@keyframes ofx-chat-escribe { 0%, 100% { opacity: 0; } 15%, 85% { opacity: 1; } }
+@keyframes ofx-chat-punto { 0%, 100% { opacity: 0.35; transform: none; } 50% { opacity: 1; transform: translateY(-2px); } }
+
+/* ── Tu semana, antes y después ──
+   En escritorio, las dos columnas comparten las filas (subgrid): cada «hoy»
+   queda a la altura de su «con Chipiate» aunque uno ocupe más renglones. En
+   celular van una debajo de la otra. */
+.ofx-sem {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto repeat(var(--filas), auto);
+  column-gap: 20px;
+  margin-top: 48px;
+}
+.ofx-sem-col {
+  display: grid;
+  grid-row: span calc(var(--filas) + 1);
+  grid-template-rows: subgrid;
+  padding: 26px 26px 10px;
+  border-radius: 24px;
+  border: 1px solid var(--ofx-linea);
+  background: rgba(255, 255, 255, 0.02);
+}
+.ofx-sem-col ul { display: contents; }
+.ofx-sem-col h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ofx-tenue);
+}
+.ofx-sem-col li {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 0;
+  border-top: 1px solid var(--ofx-linea);
+  font-size: 0.98rem; line-height: 1.45;
+}
+.ofx-sem-ic { flex: none; width: 22px; height: 22px; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.ofx-sem-col.is-hoy li { color: var(--ofx-tenue); }
+.ofx-sem-col.is-hoy .ofx-sem-ic { stroke: rgba(255, 255, 255, 0.4); }
+.ofx-sem-col.is-con {
+  border-color: rgba(195, 139, 255, 0.35);
+  background:
+    radial-gradient(90% 60% at 100% 0%, rgba(124, 58, 237, 0.18), transparent 70%),
+    rgba(124, 58, 237, 0.05);
+  box-shadow: 0 30px 70px -40px rgba(124, 58, 237, 0.6);
+}
+.ofx-sem-col.is-con h3 { color: var(--violet-light); }
+.ofx-sem-col.is-con li { color: #fff; }
+.ofx-sem-col.is-con .ofx-sem-ic { stroke: #c38bff; }
+.ofx-sem-cierre {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px;
+  margin-top: 40px;
+}
+.ofx-sem-cierre p { margin: 0; font-family: var(--font-display); font-size: clamp(1.1rem, 2vw, 1.5rem); font-weight: 700; line-height: 1.3; color: #fff; text-wrap: balance; }
+@media (max-width: 760px) {
+  .ofx-sem { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 16px; }
+  .ofx-sem-col { grid-row: auto; grid-template-rows: none; padding: 22px 20px 6px; }
+  .ofx-sem-col li { font-size: 0.92rem; padding: 14px 0; }
+}
+
+/* ── La calculadora ── */
+.ofx-calc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  margin-top: 48px;
+}
+.ofx-calc-campos,
+.ofx-calc-res {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  padding: clamp(22px, 3vw, 34px);
+  border-radius: 24px;
+  border: 1px solid var(--ofx-linea);
+  background: rgba(255, 255, 255, 0.02);
+}
+.ofx-calc-res {
+  border-color: rgba(195, 139, 255, 0.35);
+  background:
+    radial-gradient(90% 60% at 100% 0%, rgba(124, 58, 237, 0.2), transparent 70%),
+    rgba(124, 58, 237, 0.05);
+}
+.ofx-campo { display: grid; gap: 8px; }
+.ofx-campo span { font-size: 0.86rem; line-height: 1.45; color: var(--ofx-texto); }
+.ofx-campo input,
+.ofx-campo select {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  background: rgba(10, 7, 17, 0.8);
+  font: 600 1.05rem/1.2 var(--font-body);
+  color: #fff;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.ofx-campo select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c38bff' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 18px; padding-right: 44px; }
+.ofx-campo select option { color: #111; }
+.ofx-campo input:focus-visible,
+.ofx-campo select:focus-visible { outline: none; border-color: #c38bff; box-shadow: 0 0 0 3px rgba(195, 139, 255, 0.25); }
+.ofx-calc-linea { margin: 0; font-size: clamp(1.1rem, 1.8vw, 1.4rem); line-height: 1.4; color: var(--ofx-texto); }
+.ofx-calc-linea b { font-family: var(--font-display); font-weight: 800; color: #fff; }
+.ofx-calc-linea.is-vacia { font-size: 1rem; color: var(--ofx-tenue); }
+.ofx-calc-nota { margin: 0; font-size: 0.8rem; line-height: 1.5; color: var(--ofx-tenue); }
+.ofx-calc-res .dw-hero-btn { justify-self: start; margin-top: 6px; }
+@media (max-width: 760px) {
+  .ofx-calc { grid-template-columns: minmax(0, 1fr); }
+}
