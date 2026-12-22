@@ -16,20 +16,22 @@ inglés, con una página por rubro. Respondé siempre en español.
   dibuja los trazos de las 8 letras (sacados del original) y **termina en
   blanco**, a pedido; el cromado (`public/images/logo/chipiate.png`) queda
   para la imagen al compartir y los datos estructurados.
-- **Valor agregado: VPN incluida.** Los planes pagos traen una VPN para
-  navegar seguro dondequiera que estés (`VPN` en `app/lib/oferta.ts`). Una
-  VPN no da internet: protege la conexión que el cliente ya tiene (Wi-Fi o
-  datos). **Nunca prometer «internet gratis»**: así se publicó un día y se
-  corrigió el 22/12/2026, al saber que se entrega con una VPN. El lema del
-  hero, del loader y de la imagen al compartir dice «Te damos VPN para navegar
-  seguro en todas partes» («We give you a VPN to browse securely everywhere»).
-  La VPN va además en la cinta, el universo de canales, la barra de estado
-  de los celulares animados, «Armá tu colmena» (bajo el precio del plan pago,
-  el final del armado y el mensaje de WhatsApp; con Gratis se apaga), el pie,
-  la descripción y la pregunta frecuente «¿Qué es la
-  VPN incluida?». No inventar proveedor, países ni límites. En el plan va bajo
-  el precio y no en una línea propia: con una línea más, el Black anual no
-  entra en el celular. Su ícono es un escudo, no un globo.
+- **Valor agregado: internet gratis + VPN.** Los planes pagos incluyen datos
+  móviles —internet dondequiera que estés, aunque no haya Wi-Fi— y una VPN
+  (`INTERNET` y `VPN` en `app/lib/oferta.ts`). El 22/12/2026 el sitio dijo
+  solo «VPN incluida», porque una VPN sola no da internet; desde que Chipiate
+  contrata los datos vuelve a decir «Internet gratis dondequiera que estés».
+  A pedido, el sitio no dice cómo se entregan los datos ni quién los provee.
+  Vienen en paquetes con tope: **nunca decir «ilimitado»**, y la pregunta
+  frecuente aclara que funciona en celulares compatibles. El internet, con
+  ícono de globo, va en el lema del hero, del loader y de la imagen al
+  compartir, la cinta, el universo de canales, «Armá tu colmena» (bajo el
+  precio del plan pago, el final del armado y el mensaje de WhatsApp; con
+  Gratis se apaga), el pie y la descripción. La VPN, con escudo, va en la
+  cinta, la barra de estado de los celulares animados, el mensaje de
+  WhatsApp, el pie y su pregunta frecuente. En el plan, «Internet gratis» va
+  bajo el precio y sin «+ VPN»: con una línea propia o un texto más largo, el
+  Black anual no entra en el celular.
 - Encabezado: el botón violeta a fucsia cambia de idioma (a la misma página
   en la otra lengua). La píldora dorada es «Empezar» dentro del celular de
   «Armá tu colmena».

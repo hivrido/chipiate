@@ -41,19 +41,29 @@ export const testimonials: Testimonio[] = [];
 export const RUTA: Record<Lang, string> = { es: "", en: "/en" };
 
 /**
- * El valor agregado de Chipiate: los planes pagos traen una VPN para navegar
- * seguro dondequiera que estés. Una VPN no da internet —protege la conexión
- * que el cliente ya tiene, su Wi-Fi o sus datos—: nunca prometer «internet
- * gratis». La repiten el lema del hero y del loader, la cinta, el universo de
- * canales, la barra de estado de los celulares animados, el plan pago de
- * «Armá tu colmena» —con su armado y su mensaje de WhatsApp—, el pie y una
- * pregunta frecuente. Gratis no la incluye: se apaga con el resto.
+ * El valor agregado de Chipiate: los planes pagos traen internet gratis —datos
+ * móviles incluidos, para tener internet dondequiera que estés aunque no haya
+ * Wi-Fi— y una VPN para navegar seguro. A pedido, el sitio no dice cómo se
+ * entregan los datos ni quién los provee. Vienen en paquetes con tope: nunca
+ * decir «ilimitado». El internet lo repiten el lema del hero y del loader, la
+ * cinta, el universo de canales, el plan pago de «Armá tu colmena» —con su
+ * armado y su mensaje de WhatsApp—, el pie y una pregunta frecuente. Gratis no
+ * lo incluye: se apaga con el resto.
+ */
+export const INTERNET = {
+  lema: { es: "Internet gratis dondequiera que estés", en: "Free internet wherever you are" },
+  corto: { es: "Internet gratis en todo el mundo", en: "Free internet worldwide" },
+  /** Bajo el precio del plan pago: con «+ VPN», el Black anual no entra en el celular. */
+  plan: { es: "Internet gratis", en: "Free internet" },
+} satisfies Record<string, L>;
+
+/**
+ * La VPN de los planes pagos: protege la conexión, no la reemplaza. Va en la
+ * cinta, la barra de estado de los celulares animados, el mensaje de
+ * WhatsApp, el pie y su pregunta frecuente. Gratis tampoco la incluye.
  */
 export const VPN = {
-  lema: { es: "Te damos VPN para navegar seguro en todas partes", en: "We give you a VPN to browse securely everywhere" },
   corto: { es: "VPN incluida en todo el mundo", en: "VPN included worldwide" },
-  /** Bajo el precio del plan pago. */
-  plan: { es: "VPN incluida", en: "VPN included" },
   /** La barra de estado de los celulares, a la izquierda de la isla, como en un celular real. */
   barra: { es: "VPN", en: "VPN" },
 } satisfies Record<string, L>;
@@ -654,6 +664,13 @@ export const FAQ: Pregunta[] = [
     },
   },
   {
+    p: { es: "¿Cómo funciona el internet gratis?", en: "How does the free internet work?" },
+    r: {
+      es: "Los planes pagos incluyen datos móviles para que tengas internet dondequiera que estés, aunque no haya Wi-Fi. Funciona en celulares compatibles: consultanos por WhatsApp por el tuyo.",
+      en: "Paid plans include mobile data so you have internet wherever you are, even without Wi-Fi. It works on compatible phones: ask us on WhatsApp about yours.",
+    },
+  },
+  {
     p: { es: "¿Qué es la VPN incluida?", en: "What is the included VPN?" },
     r: {
       es: "Los planes pagos traen una VPN para que navegues seguro dondequiera que estés. Funciona con tu Wi-Fi o tus datos móviles: protege tu conexión, no la reemplaza.",
@@ -956,10 +973,10 @@ export const T = {
   es: {
     seoTitulo: "Agentes de IA y equipo creativo para tu negocio | Chipiate",
     seoDescripcion:
-      "Agentes de IA y el equipo de Chipiate crean tu contenido, publican y atienden a tus clientes. Vos aprobás todo desde WhatsApp, con VPN incluida para navegar seguro dondequiera que estés.",
+      "Agentes de IA y el equipo de Chipiate crean tu contenido, publican y atienden a tus clientes. Vos aprobás todo desde WhatsApp, con internet gratis y VPN dondequiera que estés.",
     eyebrow: "Agentes Chipiate",
     /* La línea de arriba del hero: la marca y su valor agregado. */
-    heroEyebrow: ["CHIPIATE", VPN.lema.es],
+    heroEyebrow: ["CHIPIATE", INTERNET.lema.es],
     heroTitulo: "Resolvé todo con un audio de WhatsApp.",
     heroTexto:
       "Agentes de IA y el equipo de Chipiate crean tu contenido, publican, hacen la pauta, atienden a tus clientes y ordenan tu administración. Vos aprobás todo desde WhatsApp.",
@@ -1144,9 +1161,9 @@ export const T = {
   en: {
     seoTitulo: "AI agents and a creative team for your business | Chipiate",
     seoDescripcion:
-      "Chipiate's AI agents and creative team produce your content, post it and answer your customers. You approve everything from WhatsApp, with a VPN included to browse securely wherever you are.",
+      "Chipiate's AI agents and creative team produce your content, post it and answer your customers. You approve everything from WhatsApp, with free internet and a VPN wherever you are.",
     eyebrow: "Chipiate Agents",
-    heroEyebrow: ["CHIPIATE", VPN.lema.en],
+    heroEyebrow: ["CHIPIATE", INTERNET.lema.en],
     heroTitulo: "Get it all done with a WhatsApp voice note.",
     heroTexto:
       "Chipiate's AI agents and creative team produce your content, post it, run your ads, answer your customers and handle your admin. You approve everything from WhatsApp.",

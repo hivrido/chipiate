@@ -35,6 +35,7 @@ import Medicion from "./Medicion";
 import {
   AREAS,
   FAQ,
+  INTERNET,
   PAQUETES,
   PRODUCTOS,
   RUBROS,
@@ -116,20 +117,22 @@ function Hero({ lang, t, titulo, texto, pagina }: P & { titulo: string; texto: s
   );
 }
 
-/* La cinta de agentes. La VPN se cuela dos veces por vuelta, en dorado y con
-   su escudo: al arrancar y a la mitad. */
+/* La cinta de agentes. El valor agregado se cuela dos veces por vuelta, en
+   dorado: al arrancar, el internet gratis con su globo; a la mitad, la VPN con
+   su escudo. */
 function Cinta({ lang }: { lang: Lang }) {
   const agentes = AREAS.flatMap((a) => a.agentes.filter((g) => g.status === "disponible").map((g) => g.nombre[lang]));
   const mitad = Math.ceil(agentes.length / 2);
+  const internet = INTERNET.corto[lang];
   const vpn = VPN.corto[lang];
-  const items = [vpn, ...agentes.slice(0, mitad), vpn, ...agentes.slice(mitad)];
+  const items = [internet, ...agentes.slice(0, mitad), vpn, ...agentes.slice(mitad)];
   return (
     <div className="web-ticker" aria-hidden>
       <div className="web-ticker-track">
         {[0, 1].map((c) => (
           <div className="web-ticker-run" key={c}>
             {items.map((x, i) => (
-              <span className={`web-ticker-item${x === vpn ? " is-vpn" : ""}`} key={i}>{x}<i className="web-ticker-dot" /></span>
+              <span className={`web-ticker-item${x === internet ? " is-internet" : x === vpn ? " is-vpn" : ""}`} key={i}>{x}<i className="web-ticker-dot" /></span>
             ))}
           </div>
         ))}
