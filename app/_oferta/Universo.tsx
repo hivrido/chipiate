@@ -1,10 +1,10 @@
 "use client";
 
 /**
- * «Se conecta con lo que ya usás» como un sistema solar: el CRM de Chipiate es
+ * «Se conecta con lo que ya usás» como un sistema solar: Chipiate es
  * el sol y cada canal un planeta que orbita en una de tres órbitas inclinadas.
- * De los planetas salen pulsos de datos hacia el centro: todo entra al mismo
- * CRM.
+ * De los planetas salen pulsos de datos hacia el centro: todo entra a
+ * Chipiate.
  *
  * Los planetas son botones reales dentro de una lista: se leen con lector de
  * pantalla y se recorren con Tab. El canvas dibuja solo el fondo (estrellas,
@@ -187,7 +187,6 @@ export default function Universo({ lang }: { lang: Lang }) {
       <div className="ofx-uni-sol" aria-hidden="true">
         <span className="ofx-uni-corona" />
         <b>CHIPIATE</b>
-        <small>{u.sol}</small>
       </div>
       <ul className="ofx-uni-planetas" aria-label={u.va}>
         {PLANETAS.map((p, i) => (

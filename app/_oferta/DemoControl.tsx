@@ -1,7 +1,7 @@
 /**
  * El celular de «Vos dirigís, ellos ejecutan»: el mismo dibujo y ciclo que
  * el de «Resolvé con tu WhatsApp» (DemoAgentes.tsx), con tres escenas que
- * cuentan el control —la revisión humana, tu OK y el registro en el CRM con
+ * cuentan el control —la revisión humana, tu OK y el registro en Chipiate con
  * la publicación por el canal oficial—. Los textos salen de oferta.ts.
  *
  * Es una ilustración: horarios y montos son de muestra.
@@ -66,7 +66,7 @@ export default function DemoControl({ lang, href }: { lang: Lang; href: string }
             <div className="hh-app-input"><span>{d.escribir}</span><i>{enviar}</i></div>
           </div>
 
-          {/* 3 · Registro: el historial en el CRM, el canal oficial y tus datos */}
+          {/* 3 · Registro: el historial en Chipiate, el canal oficial y tus datos */}
           <div className="hh-app-esc" style={v({ "--e": 2 })}>
             <Cabecera icono={lista} titulo={d.registroTitulo} estado={d.registroSub} />
             <div className="hh-app-card ofx-c-historial">

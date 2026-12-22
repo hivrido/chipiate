@@ -29,7 +29,7 @@ export default function DemoAgentes({ lang, href }: { lang: Lang; href: string }
     <DemoCaja href={href} escenas={[...d.escenas]}>
       <div className="hh-app-tel">
         <div className="hh-app-pant">
-          {/* 1 · Pedido: el chat, la tarea que crea el CRM y a quién se asigna */}
+          {/* 1 · Pedido: el chat, la tarea que crea Chipiate y a quién se asigna */}
           <div className="hh-app-esc" style={v({ "--e": 0 })}>
             <Cabecera titulo="Chipiate" online={d.online} />
             <div className="hh-app-chat">

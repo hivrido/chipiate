@@ -186,8 +186,8 @@ export const AREAS: Area[] = [
         id: "documentos",
         nombre: { es: "Documentos y tareas", en: "Documents & tasks" },
         texto: {
-          es: "Ordena archivos, tareas y registros en el CRM.",
-          en: "Keeps files, tasks and records organized in the CRM.",
+          es: "Ordena archivos, tareas y registros en Chipiate.",
+          en: "Keeps files, tasks and records organized in Chipiate.",
         },
         status: "disponible",
       },
@@ -944,10 +944,10 @@ export const T = {
     como: {
       kicker: "Cómo funciona",
       titulo: "Resolvé con tu WhatsApp",
-      meta: "El CRM de Chipiate hace el resto",
+      meta: "Chipiate hace el resto",
       cuerpo:
-        "Pedís por WhatsApp una pieza, una campaña o un trámite. El CRM de Chipiate crea la tarea y la asigna, y agentes y equipo la resuelven. Vos aprobás o pedís cambios desde el mismo chat: nada sale sin tu OK. Se publica o se ejecuta, y recibís el reporte.",
-      tags: ["01 Pedís", "02 El CRM asigna", "03 Lo resuelven", "04 Aprobás", "05 Reporte"],
+        "Pedís por WhatsApp una pieza, una campaña o un trámite. Chipiate crea la tarea y la asigna, y agentes y equipo la resuelven. Vos aprobás o pedís cambios desde el mismo chat: nada sale sin tu OK. Se publica o se ejecuta, y recibís el reporte.",
+      tags: ["01 Pedís", "02 Chipiate asigna", "03 Lo resuelven", "04 Aprobás", "05 Reporte"],
       cta: "Quiero mi equipo",
     },
     demo: {
@@ -977,7 +977,7 @@ export const T = {
       proximoQue: "Campaña de pauta lista para aprobar",
       enviado: "Reporte enviado por WhatsApp",
       cons: {
-        vos: "Vos", pedidoV: "Pedido", crm: "CRM", tareaV: "Tarea", agentes: "Agentes", agentesV: "Video + textos",
+        vos: "Vos", pedidoV: "Pedido", crm: "Chipiate", tareaV: "Tarea", agentes: "Agentes", agentesV: "Video + textos",
         equipo: "Equipo", revision: "Revisión", ok: "OK", calendario: "Calendario", sab: "Sáb 18:00",
         publicado: "Publicado", reporteV: "Reporte",
       },
@@ -998,7 +998,7 @@ export const T = {
       unidad: "agentes",
       rotulo: "Área",
       ver: "Ver",
-      pie: "Se configuran con la información de tu negocio y trabajan conectados al CRM de Chipiate.",
+      pie: "Se configuran con la información de tu negocio y trabajan conectados a Chipiate.",
       cta: "Contratar",
       pronto: "Próximamente",
       anterior: "Área anterior",
@@ -1035,11 +1035,10 @@ export const T = {
     integTitulo: ["Se conecta con", "lo que ya usás"],
     integTexto: "La configuración la hacemos nosotros.",
     integUniverso: {
-      sol: "CRM Chipiate",
       ayuda: "Pasá el puntero o tocá un planeta",
       orbitas: ["Redes y mensajería", "Agenda, ventas y tienda", "Web, equipo y automatización"],
       estados: { disponible: "Disponible", proximamente: "Próximamente" },
-      va: "Cada canal entra al mismo CRM",
+      va: "Cada canal entra a Chipiate",
     },
     confEyebrow: "Confianza y control",
     confTitulo: ["Vos dirigís,", "ellos ejecutan"],
@@ -1069,7 +1068,7 @@ export const T = {
       aprobado: "Aprobada por vos · 10:42",
       escribir: "Escribí un mensaje…",
       registroTitulo: "Registro",
-      registroSub: "CRM",
+      registroSub: "Chipiate",
       historial: "Historial de la pieza",
       eventos: [
         ["10:40", "Revisión humana", "Equipo"],
@@ -1081,7 +1080,7 @@ export const T = {
       cons: {
         equipo: "Equipo", revisa: "Revisa", checklist: "Checklist", cuatro: "4 de 4",
         vos: "Vos", ok: "OK", meta: "Meta Ads", espera: "Espera tu OK",
-        api: "API oficial", publica: "Publica", crm: "CRM", guarda: "Guarda todo",
+        api: "API oficial", publica: "Publica", crm: "Chipiate", guarda: "Guarda todo",
         datos: "Tus datos", protegidos: "Protegidos",
       },
     },
@@ -1133,10 +1132,10 @@ export const T = {
     como: {
       kicker: "How it works",
       titulo: "Get it done from your WhatsApp",
-      meta: "Chipiate's CRM handles the rest",
+      meta: "Chipiate handles the rest",
       cuerpo:
-        "Ask on WhatsApp for a post, a campaign or an errand. Chipiate's CRM creates the task and assigns it, and agents and team get it done. You approve or request changes in the same chat: nothing goes out without your OK. It's published or carried out, and you get the report.",
-      tags: ["01 You ask", "02 The CRM assigns", "03 It gets done", "04 You approve", "05 Report"],
+        "Ask on WhatsApp for a post, a campaign or an errand. Chipiate creates the task and assigns it, and agents and team get it done. You approve or request changes in the same chat: nothing goes out without your OK. It's published or carried out, and you get the report.",
+      tags: ["01 You ask", "02 Chipiate assigns", "03 It gets done", "04 You approve", "05 Report"],
       cta: "I want my team",
     },
     demo: {
@@ -1166,7 +1165,7 @@ export const T = {
       proximoQue: "Ad campaign ready for approval",
       enviado: "Report sent on WhatsApp",
       cons: {
-        vos: "You", pedidoV: "Request", crm: "CRM", tareaV: "Task", agentes: "Agents", agentesV: "Video + copy",
+        vos: "You", pedidoV: "Request", crm: "Chipiate", tareaV: "Task", agentes: "Agents", agentesV: "Video + copy",
         equipo: "Team", revision: "Review", ok: "OK", calendario: "Calendar", sab: "Sat 6 PM",
         publicado: "Published", reporteV: "Report",
       },
@@ -1187,7 +1186,7 @@ export const T = {
       unidad: "agents",
       rotulo: "Area",
       ver: "View",
-      pie: "They're set up with your business information and work connected to Chipiate's CRM.",
+      pie: "They're set up with your business information and work connected to Chipiate.",
       cta: "Hire",
       pronto: "Coming soon",
       anterior: "Previous area",
@@ -1224,11 +1223,10 @@ export const T = {
     integTitulo: ["Works with the tools", "you already use"],
     integTexto: "We handle the setup.",
     integUniverso: {
-      sol: "Chipiate CRM",
       ayuda: "Hover or tap a planet",
       orbitas: ["Social and messaging", "Scheduling, sales and store", "Web, team and automation"],
       estados: { disponible: "Available", proximamente: "Coming soon" },
-      va: "Every channel flows into the same CRM",
+      va: "Every channel flows into Chipiate",
     },
     confEyebrow: "Trust and control",
     confTitulo: ["You lead,", "they execute"],
@@ -1258,7 +1256,7 @@ export const T = {
       aprobado: "Approved by you · 10:42",
       escribir: "Type a message…",
       registroTitulo: "Log",
-      registroSub: "CRM",
+      registroSub: "Chipiate",
       historial: "Piece history",
       eventos: [
         ["10:40", "Human review", "Team"],
@@ -1270,7 +1268,7 @@ export const T = {
       cons: {
         equipo: "Team", revisa: "Reviews", checklist: "Checklist", cuatro: "4 of 4",
         vos: "You", ok: "OK", meta: "Meta Ads", espera: "Waits for OK",
-        api: "Official API", publica: "Publishes", crm: "CRM", guarda: "Logs it all",
+        api: "Official API", publica: "Publishes", crm: "Chipiate", guarda: "Logs it all",
         datos: "Your data", protegidos: "Protected",
       },
     },

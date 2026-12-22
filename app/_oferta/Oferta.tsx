@@ -333,7 +333,7 @@ function Rubros({ lang, t, excepto }: P & { excepto?: string }) {
 /* ── Integraciones, confianza, fundadores, testimonios, FAQ ── */
 
 /* «Se conecta con lo que ya usás»: los canales como planetas alrededor del
-   CRM de Chipiate (Universo.tsx). */
+   Chipiate (Universo.tsx). */
 function Integraciones({ lang, t }: P) {
   return (
     <section className="ofx-sec ofx-sec--alt ofx-integ-sec" aria-label={t.integEyebrow}>
