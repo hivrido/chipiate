@@ -47,7 +47,7 @@ import {
   type PreguntaHB,
   type Respuestas,
 } from "../lib/arma-colmena";
-import { INTERNET, MESES_ANUAL, PLANES, T, usd, wa, whatsappNumber, type Lang } from "../lib/oferta";
+import { MESES_ANUAL, PLANES, T, usd, VPN, wa, whatsappNumber, type Lang } from "../lib/oferta";
 import { medir } from "../lib/medir";
 import PunyIntro from "./PunyIntro";
 import "../components/ui/boton-flujo.css";
@@ -558,11 +558,11 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
                         <b>{tp.plan(plan.nombre[lang])}</b>
                         {anual ? <small>{tp.facturado}</small> : null}
                       </p>
-                      {/* El internet gratis va bajo el precio, a la altura de «facturado
+                      {/* La VPN va bajo el precio, a la altura de «facturado
                           anual»: en una línea propia, el Black anual no entra en el celular */}
                       <p className="ac-plan-precio">
                         <span>{precioDe(plan.mes)}</span>
-                        <small className="ac-plan-internet"><i aria-hidden="true" />{INTERNET.barra[lang]}</small>
+                        <small className="ac-plan-vpn"><i aria-hidden="true" />{VPN.plan[lang]}</small>
                       </p>
                     </div>
                     <p className="ac-ok">{tx.pagoOk}</p>
@@ -943,11 +943,11 @@ function Armando({
         <div className="ac-arma-listo">
           <p className="ac-arma-listo-t">{tx.listoCorto}</p>
           <p className="ac-arma-listo-s">{cierre}</p>
-          {gratis ? null : <p className="ac-arma-internet">{INTERNET.corto[lang]}</p>}
+          {gratis ? null : <p className="ac-arma-vpn">{VPN.corto[lang]}</p>}
         </div>
       </div>
       <p className="ac-oculto" role="status">
-        {listo ? `${tx.listoCorto} ${cierre}${gratis ? "" : `. ${INTERNET.corto[lang]}.`}` : ""}
+        {listo ? `${tx.listoCorto} ${cierre}${gratis ? "" : `. ${VPN.corto[lang]}.`}` : ""}
       </p>
     </div>
   );

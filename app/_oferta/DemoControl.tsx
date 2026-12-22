@@ -7,7 +7,7 @@
  * Es una ilustración: horarios y montos son de muestra.
  */
 import { BarraEstado, Conector, DemoCaja, Entra, Pasos, v } from "../components/demo/demo-base";
-import { INTERNET, T, type Lang } from "../lib/oferta";
+import { T, VPN, type Lang } from "../lib/oferta";
 
 const escudo = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6l-7-3Zm-3 9 2.2 2.2L15.5 10" /></svg>;
 const chat = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H9l-5 4V6Z" /></svg>;
@@ -83,7 +83,7 @@ export default function DemoControl({ lang, href }: { lang: Lang; href: string }
               <span className="ofx-c-seguro-tx">{d.datos}</span>
             </Entra>
           </div>
-          <BarraEstado red={INTERNET.barra[lang]} />
+          <BarraEstado red={VPN.barra[lang]} />
         </div>
 
         <div className="hh-app-cons" style={v({ "--e": 0 })}>

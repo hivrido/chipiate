@@ -16,15 +16,18 @@ inglés, con una página por rubro. Respondé siempre en español.
   dibuja los trazos de las 8 letras (sacados del original) y **termina en
   blanco**, a pedido; el cromado (`public/images/logo/chipiate.png`) queda
   para la imagen al compartir y los datos estructurados.
-- **Valor agregado: internet gratis.** Quien contrata un plan pago tiene
-  internet gratis dondequiera que esté, en todo el mundo (`INTERNET` en
-  `app/lib/oferta.ts`). Va en el lema del hero y del loader, la cinta, el
-  universo de canales, la barra de estado de los celulares animados, «Armá
-  tu colmena» (bajo el precio del plan pago, el final del armado y el
-  mensaje de WhatsApp; con Gratis se apaga), el pie, la descripción y la
-  imagen al compartir. No inventar cómo se entrega ni sus límites. En el
-  plan va bajo el precio y no en una línea propia: con una línea más, el
-  Black anual no entra en el celular.
+- **Valor agregado: VPN incluida.** Los planes pagos traen una VPN para
+  navegar seguro dondequiera que estés (`VPN` en `app/lib/oferta.ts`). Una
+  VPN no da internet: protege la conexión que el cliente ya tiene (Wi-Fi o
+  datos). **Nunca prometer «internet gratis»**: así se publicó un día y se
+  corrigió el 22/12/2026, al saber que se entrega con una VPN. Va en el lema
+  del hero y del loader, la cinta, el universo de canales, la barra de estado
+  de los celulares animados, «Armá tu colmena» (bajo el precio del plan pago,
+  el final del armado y el mensaje de WhatsApp; con Gratis se apaga), el pie,
+  la descripción, la imagen al compartir y la pregunta frecuente «¿Qué es la
+  VPN incluida?». No inventar proveedor, países ni límites. En el plan va bajo
+  el precio y no en una línea propia: con una línea más, el Black anual no
+  entra en el celular. Su ícono es un escudo, no un globo.
 - Encabezado: el botón violeta a fucsia cambia de idioma (a la misma página
   en la otra lengua). La píldora dorada es «Empezar» dentro del celular de
   «Armá tu colmena».

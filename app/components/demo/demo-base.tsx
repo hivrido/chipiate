@@ -36,8 +36,8 @@ export function Pasos({ valores, t, cada = 1.5, className = "" }: { valores: str
 }
 
 /**
- * La barra de estado del celular: a la izquierda de la isla, la red —el
- * internet gratis de Chipiate—; a la derecha, señal y batería. Va última
+ * La barra de estado del celular: a la izquierda de la isla, la VPN de
+ * Chipiate encendida; a la derecha, señal y batería. Va última
  * dentro de `.hh-app-pant`: el modo sin movimiento muestra la escena que es
  * `:first-child`.
  */

@@ -799,8 +799,8 @@ button.ac-nodo:focus-visible { outline: 2px solid var(--violet-light); outline-o
   text-shadow: 0 0 24px rgba(255, 27, 141, 0.6), 0 3px 0 rgba(60, 16, 83, 0.65);
 }
 .ac .ac-arma-listo-s { max-width: 30ch; font-size: 0.76rem; line-height: 1.42; color: var(--ofx-tenue, rgba(255, 255, 255, 0.62)); }
-/* Con plan pago, el armado termina encendiendo el internet gratis. */
-.ac .ac-arma-internet {
+/* Con plan pago, el armado termina encendiendo la VPN. */
+.ac .ac-arma-vpn {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -815,16 +815,16 @@ button.ac-nodo:focus-visible { outline: 2px solid var(--violet-light); outline-o
   text-transform: uppercase;
   color: #f6dfa0;
 }
-.ac-arma-internet::before {
+.ac-arma-vpn::before {
   content: "";
   flex: none;
   width: 14px;
   height: 14px;
   background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9s1.3-6.5 3.9-9Z'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9s1.3-6.5 3.9-9Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.8 4.6 5.6v5.9c0 4.6 3.1 8.4 7.4 9.7 4.3-1.3 7.4-5.1 7.4-9.7V5.6L12 2.8Z'/%3E%3Cpath d='m8.7 12.1 2.3 2.3 4.4-4.6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.8 4.6 5.6v5.9c0 4.6 3.1 8.4 7.4 9.7 4.3-1.3 7.4-5.1 7.4-9.7V5.6L12 2.8Z'/%3E%3Cpath d='m8.7 12.1 2.3 2.3 4.4-4.6'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-@keyframes ac-arma-internet { from { opacity: 0; scale: 0.85; } }
+@keyframes ac-arma-vpn { from { opacity: 0; scale: 0.85; } }
 .ac-arma.is-listo .ac-arma-carga { opacity: 0; translate: 0 -10px; }
 .ac-arma.is-listo .ac-arma-listo { opacity: 1; translate: none; }
 
@@ -908,19 +908,19 @@ button.ac-nodo:focus-visible { outline: 2px solid var(--violet-light); outline-o
 .ac-plan-cab b { font-family: var(--font-display); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: color-mix(in srgb, var(--m2) 65%, #fff); }
 .ac-plan-cab small { font-size: 0.66rem; color: var(--ofx-oro, #e8c97a); }
 .ac-plan-cab span { font-family: var(--font-display); font-size: 0.95rem; font-weight: 800; white-space: nowrap; }
-/* Bajo el precio, el internet gratis del plan pago: la segunda fila de la
+/* Bajo el precio, la VPN del plan pago: la segunda fila de la
    cabecera, a la par de «facturado anual», para no sumarle altura a la caja. */
 .ac-plan-cab .ac-plan-precio { justify-items: end; gap: 2px; text-align: right; }
 .ac-plan-precio span { line-height: 1.15; }
-.ac-plan-cab .ac-plan-internet {
+.ac-plan-cab .ac-plan-vpn {
   display: inline-flex; align-items: center; gap: 5px;
   font-weight: 700; line-height: 1.2; white-space: nowrap;
   color: #f6dfa0; text-shadow: 0 0 10px rgba(232, 201, 122, 0.45);
 }
-.ac-plan-internet i {
+.ac-plan-vpn i {
   flex: none; width: 11px; height: 11px; background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9s1.3-6.5 3.9-9Z'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9s1.3-6.5 3.9-9Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.8 4.6 5.6v5.9c0 4.6 3.1 8.4 7.4 9.7 4.3-1.3 7.4-5.1 7.4-9.7V5.6L12 2.8Z'/%3E%3Cpath d='m8.7 12.1 2.3 2.3 4.4-4.6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.8 4.6 5.6v5.9c0 4.6 3.1 8.4 7.4 9.7 4.3-1.3 7.4-5.1 7.4-9.7V5.6L12 2.8Z'/%3E%3Cpath d='m8.7 12.1 2.3 2.3 4.4-4.6'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .ac-incluye { margin-top: 8px; padding-top: 7px; border-top: 1px solid rgba(255, 255, 255, 0.07); font-size: 0.66rem; line-height: 1.45; color: rgba(255, 255, 255, 0.6); }
 .ac-incluye b { font-weight: 600; color: color-mix(in srgb, var(--m2) 70%, #fff); }
@@ -1179,7 +1179,7 @@ button.ac-nodo:focus-visible { outline: 2px solid var(--violet-light); outline-o
   .ac-arma.is-listo .ac-nodo.is-centro.is-hecho { animation: ac-arma-corona 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); }
   .ac-arma.is-listo .ac-arma-tilde { transition: stroke-dashoffset 0.45s 0.2s ease-out, opacity 0.2s; }
   .ac-arma-ondas i { animation: ac-arma-onda 1.6s ease-out infinite; }
-  .ac-arma.is-listo .ac-arma-internet { animation: ac-arma-internet 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s backwards; }
+  .ac-arma.is-listo .ac-arma-vpn { animation: ac-arma-vpn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s backwards; }
   .ac-arma-ondas i:nth-child(2) { animation-delay: 0.45s; }
   .ac-arma-ondas i:nth-child(3) { animation-delay: 0.9s; }
   .ac-arma-giro svg { animation: ac-arma-gira 1.2s linear infinite; }
@@ -1220,7 +1220,7 @@ button.ac-nodo:focus-visible { outline: 2px solid var(--violet-light); outline-o
 /* Menos de 350 px (320, el primer iPhone SE): el texto se parte más y los
    640 px de alto ya no alcanzan para el plan Black anual ni para los datos
    con errores. El celular gana 40 px de alto; la cabecera del plan pasa a
-   una columna —nombre, precio, facturación, internet— en lugar de partir el
+   una columna —nombre, precio, facturación, VPN— en lugar de partir el
    nombre en dos renglones, y los nombres de las monedas se juntan menos para
    que DIAMANTE no pise a BLACK. */
 @media (max-width: 349px) {
@@ -1231,6 +1231,6 @@ button.ac-nodo:focus-visible { outline: 2px solid var(--violet-light); outline-o
   .ac-plan-cab .ac-plan-precio { text-align: left; }
   .ac-plan-precio span { order: 2; }
   .ac-plan-cab p:first-child small { order: 3; }
-  .ac-plan-cab .ac-plan-internet { order: 4; }
+  .ac-plan-cab .ac-plan-vpn { order: 4; }
   .ofx-moneda-nombre { font-size: 0.46rem; letter-spacing: 0.04em; }
 }

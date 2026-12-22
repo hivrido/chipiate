@@ -22,7 +22,7 @@ type Enlace = { label: string; href: string };
 const TEXTOS = {
   es: {
     inicio: "/",
-    lema: "Agentes de IA que trabajan para tu negocio. Vos aprobás todo desde WhatsApp, con internet gratis dondequiera que estés.",
+    lema: "Agentes de IA que trabajan para tu negocio. Vos aprobás todo desde WhatsApp, con VPN incluida para navegar seguro dondequiera que estés.",
     marca: "Chipiate",
     rubros: "Por rubro",
     contacto: "Contacto",
@@ -38,7 +38,7 @@ const TEXTOS = {
   },
   en: {
     inicio: "/en/",
-    lema: "AI agents working for your business. You approve everything from WhatsApp, with free internet wherever you are.",
+    lema: "AI agents working for your business. You approve everything from WhatsApp, with a VPN included to browse securely wherever you are.",
     marca: "Chipiate",
     rubros: "By industry",
     contacto: "Contact",
