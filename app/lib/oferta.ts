@@ -973,13 +973,13 @@ export const T = {
   es: {
     seoTitulo: "Agentes de IA y equipo creativo para tu negocio | Chipiate",
     seoDescripcion:
-      "Agentes de IA y el equipo de Chipiate crean tu contenido, publican y atienden a tus clientes. Vos aprobás todo desde WhatsApp, con internet gratis y VPN dondequiera que estés.",
+      "Agentes de IA del equipo de Chipiate crean tu contenido, publican y atienden a tus clientes. Vos aprobás todo desde WhatsApp, con internet gratis y VPN dondequiera que estés.",
     eyebrow: "Agentes Chipiate",
     /* La línea de arriba del hero: la marca y su valor agregado. */
     heroEyebrow: ["CHIPIATE", INTERNET.lema.es],
     heroTitulo: "Resolvé todo con un audio de WhatsApp.",
     heroTexto:
-      "Agentes de IA y el equipo de Chipiate crean tu contenido, publican, hacen la pauta, atienden a tus clientes y ordenan tu administración. Vos aprobás todo desde WhatsApp.",
+      "Agentes de IA del equipo de Chipiate crean tu contenido, publican, hacen la pauta, atienden a tus clientes y ordenan tu administración. Vos aprobás todo desde WhatsApp.",
     ctaDemo: "Probá la recepción por WhatsApp",
     ctaAgendar: "Agendar una demo",
     prueba: ["Nada sale sin tu OK", "Español e inglés"],
