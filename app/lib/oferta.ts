@@ -652,8 +652,8 @@ export const FAQ: Pregunta[] = [
   {
     p: { es: "¿Hay contrato anual?", en: "Is there an annual contract?" },
     r: {
-      es: "No. Es mes a mes, con 30 días de aviso para darlo de baja.",
-      en: "No. It's month to month, with 30 days' notice to cancel.",
+      es: "Sí, si lo elegís. Podés pagar mes a mes, con 30 días de aviso para darlo de baja, o contratar el plan anual: pagás 10 meses y tenés 12.",
+      en: "Yes, if you choose it. You can pay month to month, with 30 days' notice to cancel, or sign up for the annual plan: you pay for 10 months and get 12.",
     },
   },
   {
