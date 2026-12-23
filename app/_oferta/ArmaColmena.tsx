@@ -1044,7 +1044,16 @@ function Fundadores({ lang }: { lang: Lang }) {
         <span className="ac-promo-barra"><i style={{ "--p": PROMO.usuarios / PROMO.cupo } as CSSProperties} /></span>
       </div>
       <Regresiva lang={lang} />
-      <p className="ac-promo-hasta" aria-hidden="true">{tx.promoHasta(fecha, PROMO.cupo)}</p>
+      <div className="ac-promo-pie">
+        <p className="ac-promo-hasta" aria-hidden="true">{tx.promoHasta(fecha, PROMO.cupo)}</p>
+        <p className="ac-garantia" role="img" aria-label={tx.garAria}>
+          <span className="ac-garantia-sello" aria-hidden="true">
+            <b>{tx.garDias}</b>
+            <span>{tx.garTit}</span>
+            <small>{tx.garSub}</small>
+          </span>
+        </p>
+      </div>
     </div>
   );
 }
