@@ -507,6 +507,8 @@
 }
 .ac-campo.is-error input { border-color: #ff6f91; box-shadow: 0 0 0 3px rgba(255, 70, 120, 0.18); }
 .ac-error { font-size: 0.74rem; color: #ff8fa8; }
+/* La línea de ayuda de un campo: el cupón descuenta el primer mes. */
+.ac-campo-ayuda { font-size: 0.72rem; line-height: 1.4; color: var(--ofx-oro, #e8c97a); }
 .ac-privado { margin-top: 2px; font-size: 0.72rem; line-height: 1.45; color: rgba(255, 255, 255, 0.5); }
 
 /* ── La colmena: el panal con el director al centro ── */

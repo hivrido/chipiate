@@ -638,6 +638,7 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
                 label={tx.codigo}
                 value={datos.codigo}
                 ejemplo={tx.codigoEjemplo}
+                ayuda={tx.codigoAyuda}
                 auto="off"
                 onChange={(v) => setDatos((d) => ({ ...d, codigo: limpiarCodigo(v) }))}
                 onEnter={confirmar}
@@ -1016,12 +1017,14 @@ function Moneda({
 /* ── Un campo de los datos ── */
 
 function Campo({
-  id, label, value, ejemplo, auto, tipo = "text", error = null, onChange, onEnter,
+  id, label, value, ejemplo, ayuda, auto, tipo = "text", error = null, onChange, onEnter,
 }: {
   id: string;
   label: string;
   value: string;
   ejemplo?: string;
+  /** Una línea chica debajo del campo. */
+  ayuda?: string;
   auto: string;
   tipo?: "text" | "email";
   error?: string | null;
@@ -1040,7 +1043,7 @@ function Campo({
         placeholder={ejemplo}
         maxLength={80}
         aria-invalid={error ? true : undefined}
-        aria-describedby={error ? `${id}-error` : undefined}
+        aria-describedby={[error ? `${id}-error` : "", ayuda ? `${id}-ayuda` : ""].filter(Boolean).join(" ") || undefined}
         enterKeyHint="send"
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => {
@@ -1050,6 +1053,7 @@ function Campo({
           }
         }}
       />
+      {ayuda ? <span className="ac-campo-ayuda" id={`${id}-ayuda`}>{ayuda}</span> : null}
       {error ? <span className="ac-error" id={`${id}-error`}>{error}</span> : null}
     </div>
   );

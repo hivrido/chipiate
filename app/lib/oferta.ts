@@ -747,6 +747,13 @@ export const FAQ: Pregunta[] = [
     },
   },
   {
+    p: { es: "Tengo un cupón de descuento, ¿cómo lo uso?", en: "I have a discount coupon. How do I use it?" },
+    r: {
+      es: "Cargalo en el último paso de «Armá tu colmena», en «Código». El descuento del cupón vale para tu primer mes; desde el segundo pagás el precio del plan. Si te recomendó alguien, ahí mismo va su código de referido.",
+      en: "Enter it in the last step of “Build your hive”, under “Code”. The coupon discount applies to your first month; from the second month on you pay the plan price. If someone referred you, their referral code goes in the same field.",
+    },
+  },
+  {
     p: { es: "¿La inversión en publicidad está incluida?", en: "Is ad spend included?" },
     r: {
       es: "No. La inversión publicitaria la pagás directo a cada plataforma; el paquete cubre la gestión de las campañas.",
