@@ -16,6 +16,9 @@ inglés, con una página por rubro. Respondé siempre en español.
   dibuja los trazos de las 8 letras (sacados del original) y **termina en
   blanco**, a pedido; el cromado (`public/images/logo/chipiate.png`) queda
   para la imagen al compartir y los datos estructurados.
+  Desde el 23/12/2026 el azul no va: el trazo y el barrido de la animación
+  y el favicon son amarillos (`#FFC21A` / `#FFEAA0`), con el magenta del
+  favicon intacto. El PNG cromado sigue en celeste hasta rehacerlo.
 - **Valor agregado: internet gratis + VPN.** Los planes pagos incluyen datos
   móviles —internet dondequiera que estés, aunque no haya Wi-Fi— y una VPN
   (`INTERNET` y `VPN` en `app/lib/oferta.ts`). El 22/12/2026 el sitio dijo

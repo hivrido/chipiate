@@ -26,7 +26,7 @@ const PATHS = [
 const CAJA = { x: 36, y: 126, w: 1164, h: 266 };
 
 /**
- * El logotipo, que se dibuja solo: trazo letra a letra en celeste, un barrido
+ * El logotipo, que se dibuja solo: trazo letra a letra en amarillo, un barrido
  * de luz y el relleno, y termina en blanco (a pedido: el cromado queda para la
  * imagen al compartir y los datos estructurados).
  *
@@ -39,10 +39,10 @@ export default function Logo({
   // Espera al preloader. Si la página no lo tiene, hay que bajarlo.
   delay = 2200,
   height = 44,
-  /** Trazo y barrido: el celeste del relieve del logo. */
-  accent = "#1FB6FF",
+  /** Trazo y barrido: amarillo (a pedido, en lugar del celeste original). */
+  accent = "#FFC21A",
   /** El centro del barrido, un punto más claro que los extremos. */
-  accentBright = "#9BE7FF",
+  accentBright = "#FFEAA0",
   /**
    * Arranca al entrar en pantalla en lugar de por reloj. Para el logo del pie:
    * con un retardo fijo se dibujaría mientras nadie lo está mirando.
