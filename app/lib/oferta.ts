@@ -274,16 +274,16 @@ export const AREAS: Area[] = [
     agentes: [
       {
         id: "diseno",
-        nombre: { es: "Diseño", en: "Design" },
+        nombre: { es: "Desarrollo de apps", en: "App development" },
         texto: {
-          es: "Piezas gráficas y carruseles con la identidad de tu marca.",
-          en: "Graphics and carousels in your brand's look.",
+          es: "Apps y herramientas a medida para tu negocio, conectadas a lo que ya usás.",
+          en: "Custom apps and tools for your business, connected to what you already use.",
         },
         status: "disponible",
       },
       {
         id: "video",
-        nombre: { es: "Video", en: "Video" },
+        nombre: { es: "Edición de video", en: "Video editing" },
         texto: {
           es: "Guiones y edición de videos cortos con tu material. Videos con avatar solo con consentimiento y con avatares y voces con licencia.",
           en: "Scripts and editing of short videos with your own footage. Avatar videos only with consent, using licensed avatars and voices.",
@@ -292,7 +292,7 @@ export const AREAS: Area[] = [
       },
       {
         id: "textos",
-        nombre: { es: "Textos", en: "Copywriting" },
+        nombre: { es: "Copys para publicaciones", en: "Post copy" },
         texto: {
           es: "Textos para cada red, artículos para la web y newsletters.",
           en: "Copy for each network, website articles and newsletters.",
@@ -413,7 +413,7 @@ export const AREAS: Area[] = [
     agentes: [
       {
         id: "monitores",
-        nombre: { es: "Monitores", en: "Monitors" },
+        nombre: { es: "Investigación de mercado", en: "Market research" },
         texto: {
           es: "Competencia, precios, novedades del rubro y oportunidades, con informes y fuentes en el horario que elijas.",
           en: "Competitors, prices, industry news and opportunities, with sourced reports on the schedule you choose.",
@@ -1271,7 +1271,7 @@ export const T = {
       ["Contrato", "Mes a mes"],
       ["Idiomas", "Español e inglés"],
     ] as [string, string][],
-    notaPie: "Precios en USD. La inversión publicitaria se paga aparte. Los resultados dependen de cada negocio.",
+    notaPie: "Precios en USD. La inversión publicitaria se paga aparte.",
     msj: {
       general: "Hola Chipiate! Quiero saber más sobre los Agentes Chipiate.",
       asistente: "Hola Chipiate! Quiero usarte como asistente.",
@@ -1459,7 +1459,7 @@ export const T = {
       ["Contract", "Month to month"],
       ["Languages", "English and Spanish"],
     ] as [string, string][],
-    notaPie: "Prices in USD. Ad spend is paid separately. Results depend on each business.",
+    notaPie: "Prices in USD. Ad spend is paid separately.",
     msj: {
       general: "Hi Chipiate! I'd like to know more about Chipiate Agents.",
       asistente: "Hi Chipiate! I'd like to use you as my assistant.",

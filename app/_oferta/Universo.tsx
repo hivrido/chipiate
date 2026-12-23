@@ -15,6 +15,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { INTEGRACIONES, INTERNET, T, type Lang } from "../lib/oferta";
+import Logo from "../components/ui/Logo";
 
 const ORBITAS = 3;
 /* Radio de cada órbita (fracción del semiancho) y segundos por vuelta. */
@@ -208,7 +209,7 @@ export default function Universo({ lang }: { lang: Lang }) {
       <canvas ref={lienzo} className="ofx-uni-cielo" aria-hidden="true" />
       <div className="ofx-uni-sol" aria-hidden="true">
         <span className="ofx-uni-corona" />
-        <b>CHIPIATE</b>
+        <Logo animate={false} height={22} />
       </div>
       <ul className="ofx-uni-planetas" aria-label={u.va}>
         {PLANETAS.map((p, i) => (

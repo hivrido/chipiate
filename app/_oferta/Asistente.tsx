@@ -9,10 +9,9 @@
 import SectionTitle from "../components/ui/SectionTitle";
 import AsistenteVivo from "./AsistenteVivo";
 import Capacidades from "./Capacidades";
+import Logo from "../components/ui/Logo";
 import { FUNCIONES, GRUPOS_FUNCIONES, wa, whatsappNumber, type Lang, type Textos } from "../lib/oferta";
 import "./asistente.css";
-
-const MARCA = "Chipiate";
 
 const ICONOS: Record<string, React.ReactNode> = {
   preguntas: (
@@ -150,7 +149,7 @@ export default function Asistente({ lang, t }: { lang: Lang; t: Textos }) {
                 <span className="asis-nucleo-onda" />
                 <span className="asis-nucleo-onda" />
                 <span className="asis-nucleo-aro" />
-                <b>{MARCA}</b>
+                <Logo animate={false} height={24} />
               </div>
               {FUNCIONES.map((f, i) => (
                 <button

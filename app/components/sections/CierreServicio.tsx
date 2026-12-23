@@ -96,7 +96,7 @@ export default function CierreServicio({ garantias, title, text, href, boton = "
         <div className="cx-llamado">
           <p className="cx-eyebrow">
             <span className="cx-eyebrow-punto" aria-hidden />
-            Hablemos hoy
+            Hablemos ahora
           </p>
           <h2 className="cx-titulo" id="cx-titulo">
             {palabras.map((p, i) => (
