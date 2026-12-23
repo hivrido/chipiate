@@ -37,6 +37,7 @@ import {
   TEXTOS_HB,
   UNIVERSALES,
   componerColmena,
+  limpiarCodigo,
   mensajeColmena,
   planRecomendado,
   preguntasDe,
@@ -112,7 +113,7 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
   const [dir, setDir] = useState<1 | -1>(1);
   const [planId, setPlanId] = useState<string | null>(null);
   const [anual, setAnual] = useState(false);
-  const [datos, setDatos] = useState<Datos>({ nombre: "", negocio: "", email: "" });
+  const [datos, setDatos] = useState<Datos>({ nombre: "", negocio: "", email: "", codigo: "" });
   const [intento, setIntento] = useState(false);
   /* El agente encendido en la colmena (0 es el director) y si el panal sigue
      presentándose solo: deja de hacerlo apenas la persona toca uno. */
@@ -179,6 +180,13 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
     if (movido.current) titulo.current?.focus({ preventScroll: true });
   }, [paso]);
   useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  /* Un link de referido (?ref=, ?codigo= o ?cupon=) deja el código ya cargado. */
+  useEffect(() => {
+    const q = new URLSearchParams(location.search);
+    const desdeLink = q.get("ref") ?? q.get("codigo") ?? q.get("cupon");
+    if (desdeLink) setDatos((d) => (d.codigo ? d : { ...d, codigo: limpiarCodigo(desdeLink) }));
+  }, []);
 
   /* La rueda sobre el celular. El cuerpo tiene su propio scroll, y Lenis —el
      scroll suave del sitio— lo deja moverse solo mientras le quede recorrido
@@ -625,6 +633,15 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
                 onChange={(v) => setDatos((d) => ({ ...d, email: v }))}
                 onEnter={confirmar}
               />
+              <Campo
+                id="ac-codigo"
+                label={tx.codigo}
+                value={datos.codigo}
+                ejemplo={tx.codigoEjemplo}
+                auto="off"
+                onChange={(v) => setDatos((d) => ({ ...d, codigo: limpiarCodigo(v) }))}
+                onEnter={confirmar}
+              />
               <p className="ac-privado">{tx.privacidad}</p>
             </div>
           ) : null}
@@ -999,11 +1016,12 @@ function Moneda({
 /* ── Un campo de los datos ── */
 
 function Campo({
-  id, label, value, auto, tipo = "text", error = null, onChange, onEnter,
+  id, label, value, ejemplo, auto, tipo = "text", error = null, onChange, onEnter,
 }: {
   id: string;
   label: string;
   value: string;
+  ejemplo?: string;
   auto: string;
   tipo?: "text" | "email";
   error?: string | null;
@@ -1019,6 +1037,7 @@ function Campo({
         inputMode={tipo === "email" ? "email" : undefined}
         autoComplete={auto}
         value={value}
+        placeholder={ejemplo}
         maxLength={80}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
