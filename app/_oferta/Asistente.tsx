@@ -9,6 +9,7 @@
 
 import SectionTitle from "../components/ui/SectionTitle";
 import AsistenteVivo from "./AsistenteVivo";
+import FondoFicha, { type TipoFondo } from "../components/ui/FondoFicha";
 import { FUNCIONES, wa, whatsappNumber, type Lang, type Textos } from "../lib/oferta";
 import "./asistente.css";
 
@@ -101,6 +102,26 @@ const ICONOS: Record<string, React.ReactNode> = {
   monitoreo: <path d="M22 12h-4l-3 9L9 3l-3 9H2" />,
 };
 
+/* El dibujo animado de fondo de cada tarjeta (FondoFicha), elegido por lo que
+   cuenta la función y para que dos vecinas no repitan. */
+const FONDO: Record<string, TipoFondo> = {
+  preguntas: "ondas",
+  tareas: "columnas",
+  navegar: "red",
+  compras: "panal",
+  vuelos: "orbita",
+  ofertas: "grafico",
+  "seguro-auto": "trazos",
+  "seguro-medico": "ondas",
+  "obra-social": "columnas",
+  imagenes: "trazos",
+  documentos: "panal",
+  conectores: "red",
+  recordatorios: "ondas",
+  objetivos: "orbita",
+  monitoreo: "grafico",
+};
+
 function Trazo({ id, size = 24 }: { id: string; size?: number }) {
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="url(#asis-grad)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -170,6 +191,8 @@ export default function Asistente({ lang, t }: { lang: Lang; t: Textos }) {
               <li key={f.id} className="asis-item" style={{ "--i": i } as React.CSSProperties}>
                 <button type="button" className={`asis-carta${f.fondo ? " is-fondo" : ""}`} data-carta={i} data-lumen="off" aria-pressed="false">
                   <span className="asis-cara asis-frente">
+                    <FondoFicha tipo={FONDO[f.id] ?? "orbita"} className="asis-ff" />
+                    <span className="asis-luz" aria-hidden="true" />
                     <span className="asis-icono"><Trazo id={f.id} /></span>
                     <span className="asis-titulo">{f.nombre[lang]}</span>
                     <span className="asis-texto">{f.texto[lang]}</span>

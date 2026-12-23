@@ -37,6 +37,10 @@ export default function AsistenteVivo({ children }: { children: React.ReactNode 
     const grilla = el.querySelector<HTMLElement>("[data-grilla]");
     const cartas = Array.from(el.querySelectorAll<HTMLButtonElement>("[data-carta]"));
     if (grilla) {
+      /* Fuera de pantalla, los fondos y la luz de los bordes se pausan. */
+      const dormir = new IntersectionObserver(([e]) => grilla.classList.toggle("is-dormida", !e.isIntersecting));
+      dormir.observe(grilla);
+      limpiar.push(() => dormir.disconnect());
       if (quieto) grilla.classList.add("is-dentro");
       else {
         const io = new IntersectionObserver(

@@ -276,6 +276,48 @@
   box-shadow: 0 30px 60px -18px rgba(0, 0, 0, 0.85), 0 0 40px -6px rgba(124, 58, 237, 0.45);
 }
 
+/* El dibujo animado de fondo (FondoFicha): plano, detrás del texto, sin la
+   profundidad que trae de las piezas. */
+/* El contenido va por encima del fondo y de la luz, que están posicionados. */
+.asis-frente > :not(.asis-ff, .asis-luz) { position: relative; }
+.asis .asis-ff { transform: none; opacity: 0.34; transition: opacity 0.5s ease; }
+.asis-carta:hover .asis-ff,
+.asis-carta.is-tilt .asis-ff { opacity: 0.6; }
+
+/* La luz que recorre el borde: un degradé cónico que gira dentro de un marco
+   de 1,5 px (la máscara deja ver solo el borde). Cada tarjeta arranca en otro
+   punto de la vuelta, así no giran todas juntas. */
+.asis-luz {
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0.75;
+  transition: opacity 0.4s ease;
+}
+.asis-luz::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 160%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: conic-gradient(from 0deg, transparent 0 62%, rgba(124, 58, 237, 0.9) 74%, #ff1b8d 84%, #fff 88%, #c4b5fd 91%, transparent 96%);
+  animation: asis-luz 5.5s linear infinite;
+  animation-delay: calc(var(--i, 0) * -0.73s);
+}
+@keyframes asis-luz { to { rotate: 1turn; } }
+.asis-carta:hover .asis-luz,
+.asis-carta.is-tilt .asis-luz { opacity: 1; }
+.asis-carta:hover .asis-luz::before { animation-duration: 2.6s; }
+.is-dormida .asis-luz::before { animation-play-state: paused; }
+
 /* Capas a distinta profundidad: el ícono flota sobre la tarjeta. */
 .asis-icono {
   display: grid;
@@ -459,10 +501,12 @@
   .asis-cara { padding: 22px 20px; }
   .asis-frente { display: grid; grid-template-columns: 46px 1fr; align-content: center; column-gap: 16px; row-gap: 8px; }
   .asis-burbuja { font-size: 0.8rem; padding: 9px 12px; }
+  /* En el celular el dibujo va chico, en la esquina, lejos del texto. */
+  .asis .asis-ff svg { width: 44%; right: -8%; top: -14%; }
   .asis-dorso { padding: 16px; gap: 8px; }
   .asis-volver { margin-top: 0; }
   .asis-frente .asis-icono { grid-row: span 3; width: 46px; height: 46px; border-radius: 14px; margin: 0; }
-  .asis-frente > :not(.asis-icono) { grid-column: 2; }
+  .asis-frente > :not(.asis-icono, .asis-ff, .asis-luz) { grid-column: 2; }
   .asis-mas { padding: 28px 20px; }
   .asis-mas .dw-hero-btn { align-self: stretch; justify-content: center; }
 }
@@ -472,7 +516,8 @@
   .asis-nucleo,
   .asis-nucleo-aro,
   .asis-nucleo-onda,
-  .asis-fondo i { animation: none; }
+  .asis-fondo i,
+  .asis-luz::before { animation: none; }
   .asis-nucleo-onda { display: none; }
   .asis-carta { transition-duration: 0.01s; }
 }
