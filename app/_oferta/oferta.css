@@ -26,8 +26,6 @@
 /* ── Hero ── */
 .ofx-hero .section-container { position: relative; z-index: 1; }
 .ofx-hero .dw-hero-title { max-width: 17ch; font-size: clamp(2rem, 5.4vw, 4.2rem); text-wrap: balance; }
-.ofx-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
-.ofx-hero-top .dw-hero-eyebrow { margin: 0; }
 /* CHIPIATE en blanco y su lema detrás de un rombo de luz. En angostas la
    marca va arriba y el lema abajo, sin el rombo. */
 .ofx-hero-marca { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; line-height: 1.7; }
@@ -616,6 +614,9 @@
 .ofx-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: clamp(32px, 5vw, 72px); align-items: center; }
 .ofx-hero-grid .dw-hero-title { font-size: clamp(2.4rem, 5.4vw, 4.6rem); }
 .ofx-hero-grid .dw-hero-actions { margin-bottom: 36px; }
+.ofx-hero-copy { align-self: stretch; display: flex; flex-direction: column; }
+.ofx-hero-copy .ofx-hero-marca { margin: 0; }
+.ofx-hero-cuerpo { margin-block: auto; padding-top: 26px; }
 @media (max-width: 1024px) {
   .ofx-hero-grid { grid-template-columns: minmax(0, 1fr); }
 }

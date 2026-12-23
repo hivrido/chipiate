@@ -1213,7 +1213,6 @@ button.ac-nodo:focus-visible { outline: 2px solid var(--violet-light); outline-o
 }
 .ac-promo-barra { display: block; height: 4px; border-radius: 99px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
 .ac-promo-barra i { display: block; width: calc(var(--p) * 100%); height: 100%; border-radius: inherit; background: linear-gradient(90deg, #e8c97a, #ff1b8d); }
-.ac-promo .ac-promo-hasta { grid-column: 1 / -1; font-size: 0.66rem; line-height: 1.35; color: rgba(255, 255, 255, 0.66); }
 /* Cuenta regresiva 3D: la pieza de RYTMOS (y de f2incorporate) en dorado y
    magenta. El volumen sale de las sombras apiladas del canto, no de la
    perspectiva, que pixela los números; la pose es fija y el cursor la gira. */
@@ -1421,12 +1420,10 @@ button.ac-nodo:focus-visible { outline: 2px solid var(--violet-light); outline-o
   .ofx-moneda-nombre { font-size: 0.46rem; letter-spacing: 0.04em; }
 }
 
-/* Pie del contador: la vigencia y, en el hueco de la derecha, la cucarda de
-   garantía, que sube sobre la esquina del panel como un sello pegado. Su
-   volumen es el del panel: canto de sombras apiladas, sin perspectiva. */
-.ac-promo-pie { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px; }
-.ac-promo .ac-promo-pie .ac-promo-hasta { grid-column: auto; }
-.ac-promo .ac-garantia { position: relative; z-index: 2; margin: -14px -2px 0 0; }
+/* La cucarda de garantía, al lado de Puny en el inicio: un sello dorado de
+   borde dentado con el volumen del panel (canto de sombras apiladas). */
+.ac-intro-cabeza { position: relative; display: grid; justify-items: center; width: 100%; }
+.ac-intro .ac-garantia { position: absolute; top: 50%; left: calc(50% + 80px); margin: 0; translate: 0 -54%; }
 .ac-garantia-sello {
   position: relative;
   display: grid;
@@ -1461,7 +1458,7 @@ button.ac-nodo:focus-visible { outline: 2px solid var(--violet-light); outline-o
 }
 @keyframes ac-garantia { 0%, 100% { transform: rotate(-9deg) scale(1); } 50% { transform: rotate(-4deg) scale(1.05); } }
 @media (max-width: 480px) {
-  .ac-promo .ac-garantia { margin-top: -10px; }
+  .ac-intro .ac-garantia { left: auto; right: -6px; }
   .ac-promo .ac-cd-bar { letter-spacing: 0.1em; white-space: nowrap; }
   .ac-garantia-sello { width: 74px; }
   .ac-garantia-sello b { font-size: 0.86rem; }

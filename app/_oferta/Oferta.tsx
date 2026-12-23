@@ -85,27 +85,28 @@ function Hero({ lang, t, titulo, texto, pagina }: P & { titulo: string; texto: s
     <section className="dw-hero dw-hero--agente ofx-hero">
       <Hive />
       <div className="section-container">
-        <div className="ofx-hero-top">
-          <p className="dw-hero-eyebrow ofx-hero-marca">
-            <b>{t.heroEyebrow[0]}</b>
-            <span>{t.heroEyebrow[1]}</span>
-          </p>
-        </div>
         <div className="ofx-hero-grid">
           <div className="ofx-hero-copy">
-            <h1 className="dw-hero-title">{titulo}</h1>
-            <p className="dw-hero-text">{texto}</p>
-            <div className="dw-hero-actions">
-              <BotonWa href={demo} className="dw-hero-btn" medida="demo_click" nombre="recepcion">
-                {t.ctaDemo} <Flecha />
-              </BotonWa>
-              <BotonWa href={agendar} className={demo ? "dw-hero-link" : "dw-hero-btn"} medida="demo_click" nombre="agendar">
-                {t.ctaAgendar} {demo ? null : <Flecha />}
-              </BotonWa>
+            {/* El lema va a la altura del borde de arriba del celular; el resto del texto, centrado. */}
+            <p className="dw-hero-eyebrow ofx-hero-marca">
+              <b>{t.heroEyebrow[0]}</b>
+              <span>{t.heroEyebrow[1]}</span>
+            </p>
+            <div className="ofx-hero-cuerpo">
+              <h1 className="dw-hero-title">{titulo}</h1>
+              <p className="dw-hero-text">{texto}</p>
+              <div className="dw-hero-actions">
+                <BotonWa href={demo} className="dw-hero-btn" medida="demo_click" nombre="recepcion">
+                  {t.ctaDemo} <Flecha />
+                </BotonWa>
+                <BotonWa href={agendar} className={demo ? "dw-hero-link" : "dw-hero-btn"} medida="demo_click" nombre="agendar">
+                  {t.ctaAgendar} {demo ? null : <Flecha />}
+                </BotonWa>
+              </div>
+              <ul className="dw-hero-proof">
+                {t.prueba.map((x) => <li key={x}>{x}</li>)}
+              </ul>
             </div>
-            <ul className="dw-hero-proof">
-              {t.prueba.map((x) => <li key={x}>{x}</li>)}
-            </ul>
           </div>
           {/* El celular que arma la colmena del negocio y la manda por WhatsApp */}
           <ArmaColmena lang={lang} pagina={pagina} />
