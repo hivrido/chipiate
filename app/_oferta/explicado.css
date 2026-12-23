@@ -89,6 +89,15 @@
 .ofx-burbuja.is-aviso { box-shadow: inset 3px 0 0 #34d399; background: rgba(52, 211, 153, 0.08); }
 /* El cobro todavía espera el pago: en oro, no en verde */
 .ofx-burbuja.is-cobro { box-shadow: inset 3px 0 0 var(--ofx-oro, #e8c97a); background: rgba(232, 201, 122, 0.08); }
+/* La hora, abajo a la derecha como en WhatsApp; lo que manda el dueño lleva
+   el doble tilde azul de leído. En el «dale» va en la misma línea. */
+.ofx-hora {
+  display: block; margin-top: 3px; text-align: right;
+  font-size: 0.64rem; line-height: 1; font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.5);
+}
+.ofx-burbuja.is-yo .ofx-hora::after { content: " \2713\2713"; letter-spacing: -0.25em; color: #53bdeb; }
+.ofx-burbuja.is-corta .ofx-hora { display: inline; margin: 0 0 0 10px; padding-right: 3px; }
 
 /* El audio: play, onda y duración; debajo, la transcripción. */
 .ofx-audio { display: flex; align-items: center; gap: 10px; min-width: 210px; }

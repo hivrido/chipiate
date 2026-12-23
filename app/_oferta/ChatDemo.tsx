@@ -20,6 +20,11 @@ import { v } from "../components/demo/demo-base";
 
 const ondas = [5, 9, 14, 8, 12, 18, 11, 7, 15, 10, 6, 13, 17, 9, 12, 7, 10, 14, 8, 5];
 
+/* La hora de cada burbuja, como en WhatsApp: de pedir a publicar pasan
+   minutos; el turno llega horas después y el cobro sale enseguida. */
+const HORA = { audio: "10:02", pieza: "10:03", dale: "10:05", publicado: "10:06", aviso: "16:41", cobro: "16:42" };
+const Hora = ({ h }: { h: string }) => <time className="ofx-hora">{h}</time>;
+
 export default function ChatDemo({ lang, chat, rubro }: { lang: Lang; chat: Conversacion; rubro: string }) {
   const u = TEXTOS_EXPLICADO[lang].uso;
   const { pieza } = chat;
@@ -69,6 +74,7 @@ export default function ChatDemo({ lang, chat, rubro }: { lang: Lang; chat: Conv
             <span className="ofx-audio-dur">{chat.duracion}</span>
           </div>
           <p className="ofx-audio-tx"><small>{u.transcripcion}</small>{chat.audio[lang]}</p>
+          <Hora h={HORA.audio} />
         </div>
 
         <div className="ofx-escribe" style={v({ "--d": 1.3 })} aria-hidden="true"><i /><i /><i /></div>
@@ -88,25 +94,26 @@ export default function ChatDemo({ lang, chat, rubro }: { lang: Lang; chat: Conv
             </div>
           )}
           <p className="ofx-posteo">{chat.posteo[lang]}</p>
+          <Hora h={HORA.pieza} />
         </div>
 
         {/* 3 · El OK */}
-        <div className="ofx-burbuja is-yo is-corta" style={v({ "--d": 4.3 })}><p><span className="sr-only">{u.vos}: </span>{u.dale}</p></div>
+        <div className="ofx-burbuja is-yo is-corta" style={v({ "--d": 4.3 })}><p><span className="sr-only">{u.vos}: </span>{u.dale}<Hora h={HORA.dale} /></p></div>
 
         <div className="ofx-escribe" style={v({ "--d": 5 })} aria-hidden="true"><i /><i /><i /></div>
 
         {/* 4 · Publicado */}
-        <div className="ofx-burbuja" style={v({ "--d": 5.9 })}><p className="ofx-remite"><b>{u.agente}</b><i>{u.ia}</i></p><p>{chat.publicado[lang]}</p></div>
+        <div className="ofx-burbuja" style={v({ "--d": 5.9 })}><p className="ofx-remite"><b>{u.agente}</b><i>{u.ia}</i></p><p>{chat.publicado[lang]}</p><Hora h={HORA.publicado} /></div>
 
         {/* 5 · Más tarde, el aviso */}
         <p className="ofx-chat-sep" style={v({ "--d": 7.1 })}><span>{u.masTarde}</span></p>
-        <div className="ofx-burbuja is-aviso" style={v({ "--d": 7.6 })}><p className="ofx-remite"><b>{u.agente}</b><i>{u.ia}</i></p><p>{chat.aviso[lang]}</p></div>
+        <div className="ofx-burbuja is-aviso" style={v({ "--d": 7.6 })}><p className="ofx-remite"><b>{u.agente}</b><i>{u.ia}</i></p><p>{chat.aviso[lang]}</p><Hora h={HORA.aviso} /></div>
 
         {/* 6 · El cobro, ya en marcha */}
         {chat.cobro ? (
           <>
             <div className="ofx-escribe" style={v({ "--d": 8.5 })} aria-hidden="true"><i /><i /><i /></div>
-            <div className="ofx-burbuja is-aviso is-cobro" style={v({ "--d": 9.4 })}><p>{chat.cobro[lang]}</p></div>
+            <div className="ofx-burbuja is-aviso is-cobro" style={v({ "--d": 9.4 })}><p>{chat.cobro[lang]}</p><Hora h={HORA.cobro} /></div>
           </>
         ) : null}
       </div>
