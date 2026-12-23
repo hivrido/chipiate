@@ -645,8 +645,8 @@ export function planRecomendado(resp: Respuestas): string {
 
 /* ── El mensaje de WhatsApp ──────────────────────────────────────────── */
 
-/** `codigo`: el de descuento o de referido, si la persona tiene uno. */
-export type Datos = { nombre: string; negocio: string; email: string; codigo: string };
+/** `codigo`: el de descuento o de referido, si llegó por un link que lo trae. */
+export type Datos = { nombre: string; email: string; codigo: string };
 
 /** El código se manda siempre en mayúsculas y sin espacios. */
 export const limpiarCodigo = (v: string) => v.toUpperCase().replace(/\s+/g, "").slice(0, 30);
@@ -674,7 +674,6 @@ export function mensajeColmena(
     "",
     `👤 *${t.datos.toUpperCase()}*`,
     campo(t.nombre, d.datos.nombre.trim()),
-    d.datos.negocio.trim() ? campo(t.negocio, d.datos.negocio.trim()) : null,
     d.datos.email.trim() ? campo("Email", d.datos.email.trim()) : null,
     "",
     `🏢 *${t.miNegocio.toUpperCase()}*`,
@@ -744,15 +743,9 @@ export const TEXTOS_HB = {
     armadoTexto: (n: number) => `${n} agentes + 1 director, a la medida de tu negocio`,
     armadoGratis: (b: string) => `${b}. El resto queda apagado con Gratis.`,
     datosTitulo: "¿A quién se la mandamos?",
-    datosTexto: "Te llega por WhatsApp con tu colmena armada y el plan elegido.",
     nombre: "Tu nombre",
-    negocio: "Nombre del negocio",
     email: "Email (opcional)",
-    codigo: "Código (opcional)",
-    codigoEjemplo: "Cupón o referido",
-    codigoAyuda: "El descuento del cupón vale para tu primer mes.",
     enviar: "Enviar por WhatsApp",
-    privacidad: "Usamos tus datos solo para responderte. Sin compromiso.",
     errNombre: "Escribí tu nombre",
     errEmail: "Revisá el email",
     listoTitulo: (n: string) => `¡Listo, ${n}!`,
@@ -764,7 +757,6 @@ export const TEXTOS_HB = {
       bajada: "La construí en la web y quiero ponerla a trabajar.",
       datos: "Mis datos",
       nombre: "Nombre",
-      negocio: "Negocio",
       miNegocio: "Mi negocio",
       codigo: "Código",
       codigoNota: "si es cupón, descuento en el primer mes",
@@ -814,15 +806,9 @@ export const TEXTOS_HB = {
     armadoTexto: (n: number) => `${n} agents + 1 director, tailored to your business`,
     armadoGratis: (b: string) => `${b}. Everything else stays off with Free.`,
     datosTitulo: "Where should we send it?",
-    datosTexto: "You'll get it on WhatsApp with your hive and the plan you chose.",
     nombre: "Your name",
-    negocio: "Business name",
     email: "Email (optional)",
-    codigo: "Code (optional)",
-    codigoEjemplo: "Coupon or referral",
-    codigoAyuda: "The coupon discount applies to your first month.",
     enviar: "Send on WhatsApp",
-    privacidad: "We only use your details to reply to you. No commitment.",
     errNombre: "Enter your name",
     errEmail: "Check the email",
     listoTitulo: (n: string) => `Done, ${n}!`,
@@ -834,7 +820,6 @@ export const TEXTOS_HB = {
       bajada: "I put it together on your website and I want it working.",
       datos: "My details",
       nombre: "Name",
-      negocio: "Business",
       miNegocio: "My business",
       codigo: "Code",
       codigoNota: "if it's a coupon, discount on the first month",

@@ -113,7 +113,7 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
   const [dir, setDir] = useState<1 | -1>(1);
   const [planId, setPlanId] = useState<string | null>(null);
   const [anual, setAnual] = useState(false);
-  const [datos, setDatos] = useState<Datos>({ nombre: "", negocio: "", email: "", codigo: "" });
+  const [datos, setDatos] = useState<Datos>({ nombre: "", email: "", codigo: "" });
   const [intento, setIntento] = useState(false);
   /* El agente encendido en la colmena (0 es el director) y si el panal sigue
      presentándose solo: deja de hacerlo apenas la persona toca uno. */
@@ -181,7 +181,8 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
   }, [paso]);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  /* Un link de referido (?ref=, ?codigo= o ?cupon=) deja el código ya cargado. */
+  /* Un link de referido (?ref=, ?codigo= o ?cupon=) carga el código: no hay campo
+     para escribirlo, viaja solo en el mensaje de WhatsApp. */
   useEffect(() => {
     const q = new URLSearchParams(location.search);
     const desdeLink = q.get("ref") ?? q.get("codigo") ?? q.get("cupon");
@@ -600,7 +601,6 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
           {pant.id === "datos" && rubro ? (
             <div className="ac-datos">
               <h3 className="ac-h" ref={titulo} tabIndex={-1}>{tx.datosTitulo}</h3>
-              <p className="ac-texto">{tx.datosTexto}</p>
               <p className="ac-resumen">
                 <span>{rubro.nombre[lang]}</span>
                 <span>{tx.conteo(colmena.length)}</span>
@@ -616,14 +616,6 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
                 onEnter={confirmar}
               />
               <Campo
-                id="ac-negocio"
-                label={tx.negocio}
-                value={datos.negocio}
-                auto="organization"
-                onChange={(v) => setDatos((d) => ({ ...d, negocio: v }))}
-                onEnter={confirmar}
-              />
-              <Campo
                 id="ac-email"
                 label={tx.email}
                 value={datos.email}
@@ -633,17 +625,6 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
                 onChange={(v) => setDatos((d) => ({ ...d, email: v }))}
                 onEnter={confirmar}
               />
-              <Campo
-                id="ac-codigo"
-                label={tx.codigo}
-                value={datos.codigo}
-                ejemplo={tx.codigoEjemplo}
-                ayuda={tx.codigoAyuda}
-                auto="off"
-                onChange={(v) => setDatos((d) => ({ ...d, codigo: limpiarCodigo(v) }))}
-                onEnter={confirmar}
-              />
-              <p className="ac-privado">{tx.privacidad}</p>
             </div>
           ) : null}
 
@@ -1017,14 +998,11 @@ function Moneda({
 /* ── Un campo de los datos ── */
 
 function Campo({
-  id, label, value, ejemplo, ayuda, auto, tipo = "text", error = null, onChange, onEnter,
+  id, label, value, auto, tipo = "text", error = null, onChange, onEnter,
 }: {
   id: string;
   label: string;
   value: string;
-  ejemplo?: string;
-  /** Una línea chica debajo del campo. */
-  ayuda?: string;
   auto: string;
   tipo?: "text" | "email";
   error?: string | null;
@@ -1040,10 +1018,9 @@ function Campo({
         inputMode={tipo === "email" ? "email" : undefined}
         autoComplete={auto}
         value={value}
-        placeholder={ejemplo}
         maxLength={80}
         aria-invalid={error ? true : undefined}
-        aria-describedby={[error ? `${id}-error` : "", ayuda ? `${id}-ayuda` : ""].filter(Boolean).join(" ") || undefined}
+        aria-describedby={error ? `${id}-error` : undefined}
         enterKeyHint="send"
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => {
@@ -1053,7 +1030,6 @@ function Campo({
           }
         }}
       />
-      {ayuda ? <span className="ac-campo-ayuda" id={`${id}-ayuda`}>{ayuda}</span> : null}
       {error ? <span className="ac-error" id={`${id}-error`}>{error}</span> : null}
     </div>
   );

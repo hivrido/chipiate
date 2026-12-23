@@ -780,8 +780,8 @@ export const FAQ: Pregunta[] = [
   {
     p: { es: "Tengo un cupón de descuento, ¿cómo lo uso?", en: "I have a discount coupon. How do I use it?" },
     r: {
-      es: "Cargalo en el último paso de «Armá tu colmena», en «Código». El descuento del cupón vale para tu primer mes; desde el segundo pagás el precio del plan. Si te recomendó alguien, ahí mismo va su código de referido.",
-      en: "Enter it in the last step of “Build your hive”, under “Code”. The coupon discount applies to your first month; from the second month on you pay the plan price. If someone referred you, their referral code goes in the same field.",
+      es: "Armá tu colmena y, en el mensaje de WhatsApp que se abre al final, escribí el código antes de enviarlo. El descuento del cupón vale para tu primer mes; desde el segundo pagás el precio del plan. Si te recomendó alguien, sumá su código de referido de la misma forma.",
+      en: "Build your hive and, in the WhatsApp message that opens at the end, type the code before you send it. The coupon discount applies to your first month; from the second month on you pay the plan price. If someone referred you, add their referral code the same way.",
     },
   },
   {
