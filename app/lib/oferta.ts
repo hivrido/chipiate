@@ -1,5 +1,5 @@
 /**
- * Agentes Chipiate: la oferta completa —agentes de IA, paquetes, servicios del
+ * Agentes Chipiate: la oferta completa —agentes de IA, planes, servicios del
  * equipo, productos digitales y rubros— en español y en inglés.
  *
  * Fuente única de la portada (/ y /en/) y de sus páginas por rubro
@@ -11,7 +11,6 @@
  * - Un número de WhatsApp vacío oculta los botones que dependen de él.
  * - `testimonials` vacío oculta la sección; no se cargan testimonios que no
  *   existan.
- * - El ahorro de un paquete combinado se calcula con `ahorro()`, nunca a mano.
  */
 
 import { WHATSAPP_NUMERO } from "./contacto";
@@ -22,7 +21,7 @@ export type Status = "disponible" | "proximamente";
 
 /* ── Configuración general ─────────────────────────────────────────────── */
 
-/** WhatsApp comercial: consultas, cotizaciones y paquetes. */
+/** WhatsApp comercial: consultas, cotizaciones y planes. */
 export const whatsappNumber: string = WHATSAPP_NUMERO;
 /** WhatsApp de la demo de recepción. Vacío: el botón «Probá la recepción» no se muestra. */
 export const demoWhatsappNumber: string = "";
@@ -189,10 +188,39 @@ export const FUNCIONES: Funcion[] = [
   },
 ];
 
+/**
+ * Las funciones de arriba, agrupadas para las piezas de «¿Qué puede hacer…?»
+ * (Capacidades.tsx): cada grupo es una pieza que abre su modal, como las
+ * áreas de agentes que van a continuación. Toda función está en un grupo.
+ */
+export type GrupoFunciones = { id: string; nombre: L; funciones: string[] };
+
+export const GRUPOS_FUNCIONES: GrupoFunciones[] = [
+  {
+    id: "asistente",
+    nombre: { es: "Tu asistente personal", en: "Your personal assistant" },
+    funciones: ["preguntas", "tareas", "navegar", "compras", "recordatorios", "objetivos"],
+  },
+  {
+    id: "ahorro",
+    nombre: { es: "Compara y ahorra", en: "Compares and saves" },
+    funciones: ["vuelos", "ofertas", "seguro-auto", "seguro-medico", "obra-social"],
+  },
+  {
+    id: "crea",
+    nombre: { es: "Crea y se conecta", en: "Creates and connects" },
+    funciones: ["imagenes", "documentos", "conectores", "monitoreo"],
+  },
+];
+
 /* ── Agentes de IA ─────────────────────────────────────────────────────── */
 
 export type Agente = { id: string; nombre: L; texto: L; status: Status };
-export type Area = { id: string; nombre: L; agentes: Agente[] };
+/** `funciones`: lo que el área hace como conjunto (eran los paquetes). Se
+    listan con los agentes en su modal, pero no son agentes: no entran en la
+    cinta ni en los planes. */
+export type FuncionArea = { nombre: L; texto: L };
+export type Area = { id: string; nombre: L; agentes: Agente[]; funciones?: FuncionArea[] };
 
 export const AREAS: Area[] = [
   {
@@ -233,6 +261,12 @@ export const AREAS: Area[] = [
         status: "proximamente",
       },
     ],
+    funciones: [
+      {
+        nombre: { es: "Recepción, agenda y seguimiento", en: "Reception, bookings & follow-up" },
+        texto: { es: "Las tres trabajando juntas por WhatsApp y la web, en dos idiomas.", en: "All three working together on WhatsApp and your website, in two languages." },
+      },
+    ],
   },
   {
     id: "creatividad",
@@ -266,6 +300,22 @@ export const AREAS: Area[] = [
         status: "disponible",
       },
     ],
+    funciones: [
+      {
+        nombre: { es: "Contenido esencial", en: "Content essentials" },
+        texto: {
+          es: "2 redes; 12 posts o carruseles, 4 reels e historias 3 veces por semana; textos en dos idiomas; calendario aprobado por vos.",
+          en: "2 networks; 12 posts or carousels, 4 reels and stories 3 times a week; copy in two languages; a calendar you approve.",
+        },
+      },
+      {
+        nombre: { es: "Contenido pro", en: "Content pro" },
+        texto: {
+          es: "4 redes; 20 posts o carruseles, 8 reels, historias diarias, 2 artículos para la web y un newsletter mensual.",
+          en: "4 networks; 20 posts or carousels, 8 reels, daily stories, 2 website articles and a monthly newsletter.",
+        },
+      },
+    ],
   },
   {
     id: "redes",
@@ -297,6 +347,15 @@ export const AREAS: Area[] = [
           en: "Replies to comments and messages in your brand's voice, with your approval.",
         },
         status: "disponible",
+      },
+    ],
+    funciones: [
+      {
+        nombre: { es: "Campañas con seguimiento", en: "Tracked campaigns" },
+        texto: {
+          es: "Campañas en Meta, Google y TikTok, seguimiento de cada consulta y reporte semanal. La inversión publicitaria la pagás directo a la plataforma.",
+          en: "Campaigns on Meta, Google and TikTok, tracking of every inquiry and a weekly report. You pay the ad spend directly to the platform.",
+        },
       },
     ],
   },
@@ -341,6 +400,12 @@ export const AREAS: Area[] = [
         status: "disponible",
       },
     ],
+    funciones: [
+      {
+        nombre: { es: "Administración completa", en: "Complete admin" },
+        texto: { es: "Correo, cobranzas, reseñas y orden de tareas y documentos, en un solo lugar.", en: "Email, collections, reviews, and organized tasks and documents, all in one place." },
+      },
+    ],
   },
   {
     id: "inteligencia",
@@ -365,104 +430,17 @@ export const AREAS: Area[] = [
         status: "disponible",
       },
     ],
+    funciones: [
+      {
+        nombre: { es: "Negocio completo", en: "Complete business" },
+        texto: {
+          es: "Recepción, contenido, pauta y administración trabajando juntos, coordinados por el director de la colmena.",
+          en: "Reception, content, ads and admin working together, coordinated by the hive director.",
+        },
+      },
+    ],
   },
 ];
-
-/* ── Paquetes de agentes (USD) ─────────────────────────────────────────── */
-
-export type Paquete = {
-  id: string;
-  nombre: L;
-  incluye: L;
-  /** USD por mes. */
-  mes: number;
-  /** USD, pago único de instalación. */
-  instalacion: number;
-  destacado?: boolean;
-  /** Paquetes que agrupa: el ahorro sale de comparar con su suma. */
-  combina?: string[];
-  status: Status;
-};
-
-export const PAQUETES: Paquete[] = [
-  {
-    id: "reception",
-    nombre: { es: "Recepción 24/7", en: "24/7 Reception" },
-    incluye: {
-      es: "Recepción, agenda y seguimiento por WhatsApp y web, en dos idiomas. Hasta 300 conversaciones por mes.",
-      en: "Reception, bookings and follow-up on WhatsApp and your website, in two languages. Up to 300 conversations a month.",
-    },
-    mes: 29,
-    instalacion: 0,
-    status: "disponible",
-  },
-  {
-    id: "content-essential",
-    nombre: { es: "Contenido Esencial", en: "Content Essentials" },
-    incluye: {
-      es: "2 redes; 12 posts o carruseles, 4 reels e historias 3 veces por semana; textos en dos idiomas; calendario aprobado por vos.",
-      en: "2 networks; 12 posts or carousels, 4 reels and stories 3 times a week; copy in two languages; a calendar you approve.",
-    },
-    mes: 99,
-    instalacion: 0,
-    status: "disponible",
-  },
-  {
-    id: "content-pro",
-    nombre: { es: "Contenido Pro", en: "Content Pro" },
-    incluye: {
-      es: "4 redes; 20 posts o carruseles, 8 reels, historias diarias, 2 artículos para la web y un newsletter mensual.",
-      en: "4 networks; 20 posts or carousels, 8 reels, daily stories, 2 website articles and a monthly newsletter.",
-    },
-    mes: 199,
-    instalacion: 0,
-    status: "disponible",
-  },
-  {
-    id: "ads",
-    nombre: { es: "Pauta", en: "Ads" },
-    incluye: {
-      es: "Campañas en Meta, Google y TikTok, seguimiento de cada consulta y reporte semanal. La inversión publicitaria la pagás directo a la plataforma.",
-      en: "Campaigns on Meta, Google and TikTok, tracking of every inquiry and a weekly report. You pay the ad spend directly to the platform.",
-    },
-    mes: 99,
-    instalacion: 0,
-    status: "disponible",
-  },
-  {
-    id: "admin",
-    nombre: { es: "Administración", en: "Admin" },
-    incluye: {
-      es: "Correo, cobranzas, reseñas y orden de tareas y documentos.",
-      en: "Email, collections, reviews, and organized tasks and documents.",
-    },
-    mes: 19,
-    instalacion: 0,
-    status: "disponible",
-  },
-  {
-    id: "full",
-    nombre: { es: "Negocio Completo", en: "Complete Business" },
-    incluye: {
-      es: "Recepción 24/7 + Contenido Esencial + Pauta + Administración.",
-      en: "24/7 Reception + Content Essentials + Ads + Admin.",
-    },
-    mes: 199,
-    instalacion: 0,
-    destacado: true,
-    combina: ["reception", "content-essential", "ads", "admin"],
-    status: "disponible",
-  },
-];
-
-/** Ahorro de un paquete combinado frente a contratar sus partes por separado. */
-export function ahorro(p: Paquete): { mes: number; instalacion: number } | null {
-  if (!p.combina?.length) return null;
-  const partes = p.combina.map((id) => PAQUETES.find((x) => x.id === id)).filter((x): x is Paquete => !!x);
-  const mes = partes.reduce((s, x) => s + x.mes, 0) - p.mes;
-  const instalacion = partes.reduce((s, x) => s + x.instalacion, 0) - p.instalacion;
-  return mes > 0 || instalacion > 0 ? { mes: Math.max(0, mes), instalacion: Math.max(0, instalacion) } : null;
-}
 
 /* ── Planes de agentes (las monedas de «Armá tu colmena») ──────────────────
    Tres planes pagos por tipo de cliente: Oro (particular), Diamante (pymes)
@@ -813,8 +791,8 @@ export const FAQ: Pregunta[] = [
   {
     p: { es: "¿La inversión en publicidad está incluida?", en: "Is ad spend included?" },
     r: {
-      es: "No. La inversión publicitaria la pagás directo a cada plataforma; el paquete cubre la gestión de las campañas.",
-      en: "No. You pay ad spend directly to each platform; the package covers managing the campaigns.",
+      es: "No. La inversión publicitaria la pagás directo a cada plataforma; el servicio cubre la gestión de las campañas.",
+      en: "No. You pay ad spend directly to each platform; the service covers managing the campaigns.",
     },
   },
   {
@@ -858,7 +836,6 @@ export type Rubro = {
   ejemplos: [L, L, L];
   /** Aclaración obligatoria del rubro, si la hay. */
   nota?: L;
-  recomendado: string;
   faq: Pregunta[];
   seo: L;
 };
@@ -886,7 +863,6 @@ export const RUBROS: Rubro[] = [
       es: "El asistente aclara que no es abogado y no da consejo legal. Por chat se piden solo los datos necesarios para agendar. Las piezas quedan listas para presentarse a revisión del Florida Bar cuando corresponde, y la decisión es siempre del abogado.",
       en: "The assistant makes clear it is not a lawyer and does not give legal advice. Only the details needed to book are requested by chat. Materials are prepared for Florida Bar review when required, and the final decision is always the attorney's.",
     },
-    recomendado: "reception",
     faq: [
       {
         p: { es: "¿El asistente da consejo legal?", en: "Does the assistant give legal advice?" },
@@ -930,7 +906,6 @@ export const RUBROS: Rubro[] = [
       es: "Los anuncios se arman respetando las reglas de vivienda justa.",
       en: "Ads are built in line with fair housing rules.",
     },
-    recomendado: "full",
     faq: [
       {
         p: { es: "¿Los agentes muestran propiedades o agendan visitas?", en: "Can the agents share listings or book showings?" },
@@ -963,7 +938,6 @@ export const RUBROS: Rubro[] = [
       { es: "Publicaciones con los trabajos terminados.", en: "Posts featuring your finished jobs." },
       { es: "Pedido de reseñas al cerrar cada trabajo.", en: "Review requests when each job is done." },
     ],
-    recomendado: "reception",
     faq: [
       {
         p: { es: "¿El agente pasa presupuestos?", en: "Does the agent send estimates?" },
@@ -1000,7 +974,6 @@ export const RUBROS: Rubro[] = [
       es: "No se maneja información médica: solo turnos y contenido general.",
       en: "No medical information is handled: only bookings and general content.",
     },
-    recomendado: "reception",
     faq: [
       {
         p: { es: "¿El asistente responde consultas médicas?", en: "Does the assistant answer medical questions?" },
@@ -1033,7 +1006,6 @@ export const RUBROS: Rubro[] = [
       { es: "Publicación de platos, promociones y eventos.", en: "Posts with dishes, promotions and events." },
       { es: "Pedido de reseñas en Google.", en: "Google review requests." },
     ],
-    recomendado: "content-essential",
     faq: [
       {
         p: { es: "¿Pueden fotografiar los platos?", en: "Can you photograph the dishes?" },
@@ -1066,7 +1038,6 @@ export const RUBROS: Rubro[] = [
       { es: "Promociones.", en: "Promotions." },
       { es: "Seguimiento de pedidos.", en: "Order follow-up." },
     ],
-    recomendado: "full",
     faq: [
       {
         p: { es: "¿Se conecta con mi tienda?", en: "Does it connect to my store?" },
@@ -1099,7 +1070,6 @@ export const RUBROS: Rubro[] = [
       { es: "Cobranzas.", en: "Collections." },
       { es: "Contenido de autoridad.", en: "Thought-leadership content." },
     ],
-    recomendado: "admin",
     faq: [
       {
         p: { es: "¿Los recordatorios de pago son automáticos?", en: "Are payment reminders automatic?" },
@@ -1189,9 +1159,8 @@ export const T = {
       plan: (n: string) => `Plan ${n}`,
     },
     fichas: {
-      titulo: "Los agentes, por área",
-      texto: "Elegí un área para ver qué hace cada agente.",
       unidad: "agentes",
+      unidadFunciones: "funciones",
       rotulo: "Área",
       ver: "Ver",
       pie: "Se configuran con la información de tu negocio y trabajan conectados a Chipiate.",
@@ -1205,14 +1174,6 @@ export const T = {
     ofertaTitulo: ["Agentes, equipo", "o las dos cosas"],
     tabs: { agentes: "Agentes de IA", servicios: "Servicios", productos: "Productos digitales" },
     tabSlug: { agentes: "agentes", servicios: "servicios", productos: "productos" },
-    paquetesTitulo: "Paquetes",
-    porMes: "/ mes",
-    instalacion: "Instalación",
-    sinInstalacion: "Sin costo de instalación",
-    masElegido: "Más elegido",
-    recomendado: "Recomendado para tu rubro",
-    ahorras: (mes: string, inst: string) =>
-      inst ? `Ahorrás ${mes} por mes y ${inst} de instalación frente a contratar cada uno por separado.` : `Ahorrás ${mes} por mes frente a contratar cada uno por separado.`,
     contratar: "Lo quiero",
     serviciosTexto: "Hecho por el equipo de Chipiate, sin agentes. Cada proyecto se cotiza a medida.",
     aCotizar: "A cotizar",
@@ -1232,8 +1193,6 @@ export const T = {
       titulo: ["¿Qué puede hacer", "Chipiate?"],
       texto: "Chipiate responde, hace y averigua por vos, y se conecta con tus aplicaciones y servicios favoritos. Algunas cosas las hace mientras vos seguís con lo tuyo: en segundo plano.",
       fondo: "En segundo plano",
-      girar: "Tocá para ver un ejemplo",
-      volver: "Volver",
       vos: "Vos",
       orbitaAyuda: "Arrastrá para girar · tocá un ícono",
       mas: "Y mucho más",
@@ -1318,12 +1277,11 @@ export const T = {
       asistente: "Hola Chipiate! Quiero usarte como asistente.",
       demo: "Hola! Quiero probar la recepción por WhatsApp.",
       agendar: "Hola Chipiate! Quiero agendar una demo de los Agentes Chipiate.",
-      paquete: (n: string) => `Hola Chipiate! Me interesa el paquete ${n}.`,
       servicio: (n: string) => `Hola Chipiate! Quiero pedir una cotización de ${n}.`,
       producto: (n: string) => `Hola Chipiate! Me interesa el producto ${n}.`,
       rubro: (n: string) => `Hola Chipiate! Quiero un equipo de agentes para ${n.toLowerCase()}.`,
       fundador: "Hola Chipiate! Quiero ser cliente fundador de los Agentes Chipiate.",
-      area: (n: string) => `Hola Chipiate! Quiero contratar agentes de ${n.toLowerCase()}.`,
+      area: (n: string) => `Hola Chipiate! Me interesa «${n}».`,
     },
   },
   en: {
@@ -1390,9 +1348,8 @@ export const T = {
       plan: (n: string) => `${n} plan`,
     },
     fichas: {
-      titulo: "The agents, by area",
-      texto: "Pick an area to see what each agent does.",
       unidad: "agents",
+      unidadFunciones: "features",
       rotulo: "Area",
       ver: "View",
       pie: "They're set up with your business information and work connected to Chipiate.",
@@ -1406,14 +1363,6 @@ export const T = {
     ofertaTitulo: ["Agents, team", "or both"],
     tabs: { agentes: "AI agents", servicios: "Services", productos: "Digital products" },
     tabSlug: { agentes: "agents", servicios: "services", productos: "products" },
-    paquetesTitulo: "Packages",
-    porMes: "/ month",
-    instalacion: "Setup",
-    sinInstalacion: "No setup fee",
-    masElegido: "Most popular",
-    recomendado: "Recommended for your industry",
-    ahorras: (mes: string, inst: string) =>
-      inst ? `You save ${mes} a month and ${inst} on setup compared with buying each one separately.` : `You save ${mes} a month compared with buying each one separately.`,
     contratar: "I want it",
     serviciosTexto: "Done by Chipiate's team, without agents. Every project is quoted individually.",
     aCotizar: "Custom quote",
@@ -1433,8 +1382,6 @@ export const T = {
       titulo: ["What can", "Chipiate do?"],
       texto: "Chipiate answers, acts and looks things up for you, and connects to your favorite apps and services. Some of it happens while you get on with your day: in the background.",
       fondo: "In the background",
-      girar: "Tap to see an example",
-      volver: "Back",
       vos: "You",
       orbitaAyuda: "Drag to spin · tap an icon",
       mas: "And much more",
@@ -1518,12 +1465,11 @@ export const T = {
       asistente: "Hi Chipiate! I'd like to use you as my assistant.",
       demo: "Hi! I'd like to try the WhatsApp reception.",
       agendar: "Hi Chipiate! I'd like to book a demo of Chipiate Agents.",
-      paquete: (n: string) => `Hi Chipiate! I'm interested in the ${n} package.`,
       servicio: (n: string) => `Hi Chipiate! I'd like a quote for ${n}.`,
       producto: (n: string) => `Hi Chipiate! I'm interested in ${n}.`,
       rubro: (n: string) => `Hi Chipiate! I'd like an agent team for ${n.toLowerCase()}.`,
       fundador: "Hi Chipiate! I'd like to be a founding client of Chipiate Agents.",
-      area: (n: string) => `Hi Chipiate! I'd like to hire ${n.toLowerCase()} agents.`,
+      area: (n: string) => `Hi Chipiate! I'm interested in “${n}”.`,
     },
   },
 } as const;

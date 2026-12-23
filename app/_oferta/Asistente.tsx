@@ -1,16 +1,15 @@
 /**
- * «¿Qué puede hacer Chipiate?»: las funciones destacadas de Chipiate como
- * asistente, debajo de «Tu semana». Componente de servidor: todo el texto
- * llega con el HTML (FUNCIONES y T.asistente, en app/lib/oferta.ts). La vida
- * 3D —la órbita de íconos que se arrastra, la entrada de las tarjetas desde
- * el fondo, la inclinación con el puntero y el giro que muestra el ejemplo—
- * la pone AsistenteVivo. Sin JavaScript se lee igual, quieta.
+ * «¿Qué puede hacer Chipiate?»: todo lo que hace, debajo de «Tu semana». Arriba,
+ * la órbita de las funciones; debajo, el catálogo de piezas con modal
+ * (Capacidades): las funciones por grupo y las áreas de agentes. Los textos
+ * salen de app/lib/oferta.ts. La órbita la mueve AsistenteVivo; tocar un
+ * ícono abre la pieza de su grupo.
  */
 
 import SectionTitle from "../components/ui/SectionTitle";
 import AsistenteVivo from "./AsistenteVivo";
-import FondoFicha, { type TipoFondo } from "../components/ui/FondoFicha";
-import { FUNCIONES, wa, whatsappNumber, type Lang, type Textos } from "../lib/oferta";
+import Capacidades from "./Capacidades";
+import { FUNCIONES, GRUPOS_FUNCIONES, wa, whatsappNumber, type Lang, type Textos } from "../lib/oferta";
 import "./asistente.css";
 
 const MARCA = "Chipiate";
@@ -102,25 +101,10 @@ const ICONOS: Record<string, React.ReactNode> = {
   monitoreo: <path d="M22 12h-4l-3 9L9 3l-3 9H2" />,
 };
 
-/* El dibujo animado de fondo de cada tarjeta (FondoFicha), elegido por lo que
-   cuenta la función y para que dos vecinas no repitan. */
-const FONDO: Record<string, TipoFondo> = {
-  preguntas: "ondas",
-  tareas: "columnas",
-  navegar: "red",
-  compras: "panal",
-  vuelos: "orbita",
-  ofertas: "grafico",
-  "seguro-auto": "trazos",
-  "seguro-medico": "ondas",
-  "obra-social": "columnas",
-  imagenes: "trazos",
-  documentos: "panal",
-  conectores: "red",
-  recordatorios: "ondas",
-  objetivos: "orbita",
-  monitoreo: "grafico",
-};
+/* La pieza del catálogo que abre cada ícono de la órbita: la de su grupo. */
+const GRUPO: Record<string, number> = Object.fromEntries(
+  GRUPOS_FUNCIONES.flatMap((g, i) => g.funciones.map((id) => [id, i])),
+);
 
 function Trazo({ id, size = 24 }: { id: string; size?: number }) {
   return (
@@ -174,6 +158,7 @@ export default function Asistente({ lang, t }: { lang: Lang; t: Textos }) {
                   type="button"
                   className="asis-chip"
                   data-chip={i}
+                  data-grupo={GRUPO[f.id]}
                   data-nombre={f.nombre[lang]}
                   data-lumen="off"
                   aria-label={f.nombre[lang]}
@@ -186,30 +171,7 @@ export default function Asistente({ lang, t }: { lang: Lang; t: Textos }) {
             </div>
           </div>
 
-          <ul className="asis-grilla" data-grilla>
-            {FUNCIONES.map((f, i) => (
-              <li key={f.id} className="asis-item" style={{ "--i": i } as React.CSSProperties}>
-                <button type="button" className={`asis-carta${f.fondo ? " is-fondo" : ""}`} data-carta={i} data-lumen="off" aria-pressed="false">
-                  <span className="asis-cara asis-frente">
-                    <FondoFicha tipo={FONDO[f.id] ?? "orbita"} className="asis-ff" />
-                    <span className="asis-luz" aria-hidden="true" />
-                    <span className="asis-icono"><Trazo id={f.id} /></span>
-                    <span className="asis-titulo">{f.nombre[lang]}</span>
-                    <span className="asis-texto">{f.texto[lang]}</span>
-                    <span className="asis-pie">
-                      {f.fondo ? <span className="asis-fondo"><i aria-hidden="true" />{a.fondo}</span> : null}
-                      <span className="asis-girar">{a.girar}</span>
-                    </span>
-                  </span>
-                  <span className="asis-cara asis-dorso">
-                    <span className="asis-burbuja is-vos"><small>{a.vos}</small>{f.pedido[lang]}</span>
-                    <span className="asis-burbuja is-bot"><small>{MARCA}</small>{f.respuesta[lang]}</span>
-                    <span className="asis-volver">↺ {a.volver}</span>
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
+          <Capacidades lang={lang} />
 
           <div className="asis-mas">
             <div>

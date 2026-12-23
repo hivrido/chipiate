@@ -1,6 +1,6 @@
 # CLAUDE.md — Chipiate
 
-Sitio de Chipiate: la oferta de agentes de IA (agentes, paquetes, servicios,
+Sitio de Chipiate: la oferta de agentes de IA (agentes, planes, servicios,
 productos digitales, planes y «Armá tu colmena») como portada, en español e
 inglés, con una página por rubro. Respondé siempre en español.
 

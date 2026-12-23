@@ -37,6 +37,9 @@ export type TextosCatalogo = {
   anterior: string;
   siguiente: string;
   cerrar: string;
+  /** Rótulos del ejemplo de chat: quien pide y quien contesta. */
+  vos?: string;
+  marca?: string;
 };
 
 const TEXTOS: TextosCatalogo = {
@@ -60,6 +63,9 @@ const TRAZOS: Record<Icono, string> = {
   llave: "M14.5 9.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Zm-1.6 3.2L20 19.8V21h-2.5v-1.7h-1.8v-1.8h-1.8",
   capas: "M12 3 2.5 8 12 13l9.5-5L12 3ZM2.5 12.5 12 17.5l9.5-5M2.5 16.5 12 21.5l9.5-5",
   tarjeta: "M3 6.5h18v11H3v-11ZM3 10h18M6.5 14.5h4M15 14.5h2.5",
+  chat: "M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12ZM8.5 12h.01M12 12h.01M15.5 12h.01",
+  etiqueta: "M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8ZM8 6.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z",
+  enlace: "M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7",
 };
 
 function Glifo({ icono }: { icono: Icono }) {
@@ -85,6 +91,7 @@ function Pieza({ r, i, tx, onAbrir }: { r: Rubro; i: number; tx: TextosCatalogo;
       style={{ "--haz-delay": `${-i * 0.55}s` } as CSSProperties}
       onClick={(e) => onAbrir(e.currentTarget)}
       aria-haspopup="dialog"
+      data-pieza={i}
     >
       <span className="cr-foil" aria-hidden />
       {r.fondo ? <FondoFicha tipo={r.fondo} /> : <span className="cr-fondo" aria-hidden>{dos(i + 1)}</span>}
@@ -94,7 +101,7 @@ function Pieza({ r, i, tx, onAbrir }: { r: Rubro; i: number; tx: TextosCatalogo;
       <span className="cr-num">{dos(i + 1)}</span>
       <span className="cr-nombre">{r.rubro}</span>
       <span className="cr-pie">
-        <span className="cr-cuenta">{r.sistemas.length} {tx.unidad}</span>
+        <span className="cr-cuenta">{r.sistemas.length} {r.unidad ?? tx.unidad}</span>
         <span className="cr-ver boton-flujo" data-lumen="on" aria-hidden>
           {tx.ver}
           <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
@@ -165,7 +172,7 @@ function Modal({ items, tx, indice, onCerrar, onIr }: { items: Rubro[]; tx: Text
           </span>
           <div className="cr-modal-tit">
             <p className="cr-modal-eyebrow">
-              {tx.rotulo} {dos(indice + 1)} / {dos(items.length)} · {r.sistemas.length} {tx.unidad}
+              {tx.rotulo} {dos(indice + 1)} / {dos(items.length)} · {r.sistemas.length} {r.unidad ?? tx.unidad}
             </p>
             <h3 id="cr-modal-t" key={r.rubro} className="cr-modal-t">{r.rubro}</h3>
           </div>
@@ -184,11 +191,17 @@ function Modal({ items, tx, indice, onCerrar, onIr }: { items: Rubro[]; tx: Text
 
         <div className="cr-modal-cuerpo" data-lenis-prevent>
           <ul className="cr-sistemas" key={r.rubro}>
-            {r.sistemas.map(([nombre, que], k) => (
+            {r.sistemas.map(([nombre, que, chat], k) => (
               <li key={nombre} style={{ "--k": k } as CSSProperties}>
                 <span className="cr-sis-n">{dos(k + 1)}</span>
                 <b>{nombre}</b>
-                <span>{que}</span>
+                <span className="cr-sis-que">{que}</span>
+                {chat ? (
+                  <span className="cr-sis-chat">
+                    <span className="is-vos"><small>{tx.vos}</small>{chat[0]}</span>
+                    <span className="is-bot"><small>{tx.marca}</small>{chat[1]}</span>
+                  </span>
+                ) : null}
               </li>
             ))}
           </ul>

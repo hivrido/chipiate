@@ -769,8 +769,8 @@ export const TEXTOS_HB = {
   es: {
     marca: "Armá tu colmena",
     rotulo: "Armá tu colmena de agentes",
-    introEyebrow: "Diagnóstico gratis · 1 minuto",
-    introTitulo: "¿Qué agentes necesita tu negocio?",
+    introEyebrow: "Creá tu cuenta gratis",
+    introTitulo: "¿Todavía hacés todo a mano? ¿Tu equipo no consigue buenos resultados?",
     empezar: "Empezar",
     continuar: "Continuar",
     volver: "Atrás",
@@ -834,8 +834,8 @@ export const TEXTOS_HB = {
   en: {
     marca: "Build your hive",
     rotulo: "Build your agent hive",
-    introEyebrow: "Free assessment · 1 minute",
-    introTitulo: "Which agents does your business need?",
+    introEyebrow: "Create your free account",
+    introTitulo: "Still doing everything by hand? Is your team not getting good results?",
     empezar: "Start",
     continuar: "Continue",
     volver: "Back",

@@ -5,11 +5,15 @@
  */
 import type { TipoFondo } from "../ui/FondoFicha";
 
-export type Icono = "cama" | "avion" | "plato" | "reloj" | "pulso" | "llave" | "capas" | "tarjeta";
+export type Icono = "cama" | "avion" | "plato" | "reloj" | "pulso" | "llave" | "capas" | "tarjeta" | "chat" | "etiqueta" | "enlace";
 export type Rubro = {
   rubro: string;
   icono: Icono;
-  sistemas: [nombre: string, que: string][];
+  /** Nombre, qué es y, si lo tiene, un ejemplo de chat: lo que pide la
+      persona y lo que le contesta (las funciones de /agentes). */
+  sistemas: [nombre: string, que: string, chat?: [pide: string, responde: string]][];
+  /** «sistemas», «agentes», «funciones»: si falta, la de los textos. */
+  unidad?: string;
   /** Dibujo animado de fondo (FondoFicha); sin él, el número grande. */
   fondo?: TipoFondo;
 };

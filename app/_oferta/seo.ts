@@ -7,7 +7,7 @@
 
 import type { Metadata } from "next";
 import { SITE, organizacion } from "../lib/schema";
-import { FAQ, PAQUETES, RUTA, T, type Lang, type Pregunta, type Rubro } from "../lib/oferta";
+import { FAQ, PLANES, RUTA, T, type Lang, type Pregunta, type Rubro } from "../lib/oferta";
 
 /** La imagen al compartir: el logo y el lema, en el idioma de la página. */
 const imagen = (lang: Lang) => ({ url: `/images/og/chipiate-${lang}.jpg`, width: 1200, height: 630, alt: "Chipiate" });
@@ -58,10 +58,10 @@ export function ldOferta(lang: Lang, rubro?: Rubro) {
         url: ruta,
         inLanguage: lang,
         provider: { "@id": organizacion["@id"] },
-        offers: PAQUETES.filter((p) => p.status === "disponible").map((p) => ({
+        offers: PLANES.map((p) => ({
           "@type": "Offer",
-          name: p.nombre[lang],
-          description: p.incluye[lang],
+          name: `${p.nombre[lang]} · ${p.segmento[lang]}`,
+          description: p.texto[lang],
           price: p.mes,
           priceCurrency: "USD",
           priceSpecification: {

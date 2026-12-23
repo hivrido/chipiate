@@ -18,7 +18,6 @@ import DemoControl from "./DemoControl";
 import Universo from "./Universo";
 import { AsiSeUsa, CuentaTiempo, Semana } from "./Explicado";
 import { EXPLICADO_GENERAL, explicadoDe } from "../lib/oferta-explicado";
-import FichasAgentes from "./FichasAgentes";
 import ArmaColmena from "./ArmaColmena";
 import PiezasOferta, { type PiezaOferta } from "./PiezasOferta";
 import type { TipoFondo } from "../components/ui/FondoFicha";
@@ -37,14 +36,12 @@ import {
   AREAS,
   FAQ,
   INTERNET,
-  PAQUETES,
   PRODUCTOS,
   RUBROS,
   RUTA,
   SERVICIOS,
   T,
   VPN,
-  ahorro,
   demoWhatsappNumber,
   foundersOffer,
   testimonials,
@@ -180,54 +177,13 @@ function ComoFunciona({ lang, t }: P) {
 
 /* ── Paneles de la oferta ── */
 
-/* Los agentes: en español, el capítulo de la colmena viva (su texto vive en
-   lib/capitulos.ts, solo en español); después, las áreas como piezas de
-   catálogo, con Ver y Contratar. */
-function Agentes({ lang, t }: P) {
+/* La pestaña de agentes: el capítulo de la colmena viva, solo en español
+   (su texto es el de la ficha del anillo). Lo que hace cada área está en
+   «¿Qué puede hacer…?», con las funciones (Capacidades). */
+function Agentes({ t }: P) {
   return (
-    <>
-      {lang === "es" ? (
-        <div className="ofx-colmena">
-          <CapituloHome id={COLMENA_ID} demo={<ColmenaViva><Colmena /></ColmenaViva>} mensaje={t.msj.general} />
-        </div>
-      ) : null}
-      <div className="ofx-fichas">
-        <h3 className="ofx-sub">{t.fichas.titulo}</h3>
-        <p className="ofx-fichas-p">{t.fichas.texto}</p>
-        <FichasAgentes lang={lang} />
-      </div>
-    </>
-  );
-}
-
-/* Paquetes, servicios y productos: piezas 3D de la casa (PiezasOferta), de
-   la misma familia que las fichas de las áreas. */
-function Paquetes({ lang, t, recomendado }: P & { recomendado?: string }) {
-  const items: PiezaOferta[] = PAQUETES.map((p) => {
-    const esReco = recomendado ? p.id === recomendado : !!p.destacado;
-    const etiqueta = recomendado ? (esReco ? t.recomendado : undefined) : p.destacado ? t.masElegido : undefined;
-    const ah = ahorro(p);
-    const href = p.status === "disponible" ? wa(whatsappNumber, t.msj.paquete(p.nombre[lang])) : null;
-    const tags = [p.instalacion ? `${t.instalacion}: ${usd(p.instalacion, lang)}` : t.sinInstalacion];
-    if (ah) tags.push(t.ahorras(usd(ah.mes, lang), ah.instalacion ? usd(ah.instalacion, lang) : ""));
-    return {
-      id: p.id,
-      titulo: p.nombre[lang],
-      texto: p.incluye[lang],
-      cifra: usd(p.mes, lang),
-      cifraSub: t.porMes,
-      etiqueta: p.status === "proximamente" ? t.fichas.pronto : etiqueta,
-      tags,
-      destacado: esReco,
-      pronto: p.status === "proximamente",
-      fondo: "panal",
-      cta: href ? { href, label: t.contratar, medir: "quote_click", item: `paquete:${p.id}` } : null,
-    };
-  });
-  return (
-    <div className="ofx-paquetes-bloque" data-precios>
-      <h3 className="ofx-sub">{t.paquetesTitulo}</h3>
-      <PiezasOferta items={items} />
+    <div className="ofx-colmena">
+      <CapituloHome id={COLMENA_ID} demo={<ColmenaViva><Colmena /></ColmenaViva>} mensaje={t.msj.general} />
     </div>
   );
 }
@@ -282,23 +238,14 @@ function Productos({ lang, t }: P) {
   );
 }
 
-function Oferta({ lang, t, recomendado }: P & { recomendado?: string }) {
+function Oferta({ lang, t }: P) {
   return (
     <section className="ofx-sec ofx-sec--alt" id="oferta" aria-label={t.ofertaEyebrow}>
       <div className="section-container">
         <SectionTitle eyebrow={t.ofertaEyebrow} lines={[...t.ofertaTitulo]} />
         <Pestanas
           paneles={[
-            {
-              slug: t.tabSlug.agentes,
-              label: t.tabs.agentes,
-              contenido: (
-                <>
-                  <Agentes lang={lang} t={t} />
-                  <Paquetes lang={lang} t={t} recomendado={recomendado} />
-                </>
-              ),
-            },
+            ...(lang === "es" ? [{ slug: t.tabSlug.agentes, label: t.tabs.agentes, contenido: <Agentes lang={lang} t={t} /> }] : []),
             { slug: t.tabSlug.servicios, label: t.tabs.servicios, contenido: <Servicios lang={lang} t={t} /> },
             { slug: t.tabSlug.productos, label: t.tabs.productos, contenido: <Productos lang={lang} t={t} /> },
           ]}
@@ -529,7 +476,7 @@ export function PaginaRubro({ lang, rubro }: { lang: Lang; rubro: Rubro }) {
       </section>
 
       <ComoFunciona {...p} />
-      <Oferta {...p} recomendado={rubro.recomendado} />
+      <Oferta {...p} />
       <CuentaTiempo lang={lang} />
       <Integraciones {...p} />
       <Confianza {...p} />

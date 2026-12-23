@@ -4,14 +4,12 @@
  * La vida 3D de «¿Qué puede hacer…?» (Asistente.tsx). El HTML llega entero
  * del servidor; esto solo lo mueve:
  *
- * - La órbita: los íconos de las funciones giran en un anillo inclinado
- *   alrededor del núcleo, con perspectiva calculada a mano (posición, escala,
- *   brillo y orden por profundidad). El puntero la inclina, el arrastre la
- *   hace girar con inercia y tocar un ícono da vuelta su tarjeta y la trae a
- *   la vista. El ícono de adelante da nombre a lo que pasa en el centro.
- * - Las tarjetas entran desde el fondo en ola al aparecer, se inclinan con el
- *   mouse (con un brillo que sigue al puntero) y giran 180° al tocarlas para
- *   mostrar el ejemplo de chat.
+ * La órbita: los íconos de las funciones giran en un anillo inclinado
+ * alrededor del núcleo, con perspectiva calculada a mano (posición, escala,
+ * brillo y orden por profundidad). El puntero la inclina, el arrastre la hace
+ * girar con inercia y tocar un ícono abre la pieza de su grupo en el catálogo
+ * de abajo (Capacidades), con su modal. El ícono de adelante da nombre a lo
+ * que pasa en el centro.
  *
  * El cuadro corre solo mientras la órbita está en pantalla. Con «reducir
  * movimiento» no gira sola ni hay entrada: se arrastra y se toca igual.
@@ -32,73 +30,6 @@ export default function AsistenteVivo({ children }: { children: React.ReactNode 
     const quieto = window.matchMedia(REDUCIDO).matches;
     const limpiar: (() => void)[] = [];
     sec.classList.add("is-vivo");
-
-    /* ── Tarjetas ── */
-    const grilla = el.querySelector<HTMLElement>("[data-grilla]");
-    const cartas = Array.from(el.querySelectorAll<HTMLButtonElement>("[data-carta]"));
-    if (grilla) {
-      /* Fuera de pantalla, los fondos y la luz de los bordes se pausan. */
-      const dormir = new IntersectionObserver(([e]) => grilla.classList.toggle("is-dormida", !e.isIntersecting));
-      dormir.observe(grilla);
-      limpiar.push(() => dormir.disconnect());
-      if (quieto) grilla.classList.add("is-dentro");
-      else {
-        const io = new IntersectionObserver(
-          ([e]) => {
-            if (!e.isIntersecting) return;
-            grilla.classList.add("is-dentro");
-            io.disconnect();
-          },
-          { threshold: 0.08 },
-        );
-        io.observe(grilla);
-        limpiar.push(() => io.disconnect());
-      }
-    }
-
-    const girar = (c: HTMLButtonElement, a?: boolean) =>
-      c.setAttribute("aria-pressed", String(a ?? c.getAttribute("aria-pressed") !== "true"));
-
-    const alTocar = (e: MouseEvent) => {
-      const c = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-carta]");
-      if (c) girar(c);
-    };
-    /* Inclinación con el mouse: el ángulo y el brillo siguen al puntero. */
-    let pend = 0;
-    const alMover = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse" || quieto) return;
-      const c = (e.target as HTMLElement).closest<HTMLElement>("[data-carta]");
-      if (!c) return;
-      cancelAnimationFrame(pend);
-      pend = requestAnimationFrame(() => {
-        const r = c.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width;
-        const y = (e.clientY - r.top) / r.height;
-        c.classList.add("is-tilt");
-        c.style.setProperty("--rx", `${(0.5 - y) * 14}deg`);
-        c.style.setProperty("--ry", `${(x - 0.5) * 16}deg`);
-        c.style.setProperty("--mx", `${x * 100}%`);
-        c.style.setProperty("--my", `${y * 100}%`);
-      });
-    };
-    const alSalir = (e: PointerEvent) => {
-      const c = e.target as HTMLElement;
-      if (!c.matches?.("[data-carta]")) return;
-      cancelAnimationFrame(pend);
-      c.classList.remove("is-tilt");
-      c.style.removeProperty("--rx");
-      c.style.removeProperty("--ry");
-    };
-    if (grilla) {
-      grilla.addEventListener("click", alTocar);
-      grilla.addEventListener("pointermove", alMover);
-      grilla.addEventListener("pointerout", alSalir);
-      limpiar.push(() => {
-        grilla.removeEventListener("click", alTocar);
-        grilla.removeEventListener("pointermove", alMover);
-        grilla.removeEventListener("pointerout", alSalir);
-      });
-    }
 
     /* ── Órbita ── */
     const orbita = el.querySelector<HTMLElement>("[data-orbita]");
@@ -243,16 +174,12 @@ export default function AsistenteVivo({ children }: { children: React.ReactNode 
         meta = 0.36;
         metaY = 0;
       };
-      /* Tocar un ícono: su tarjeta gira y viene a la vista. */
+      /* Tocar un ícono abre la pieza de su grupo: el catálogo guarda la pieza
+         para devolverle el foco al cerrar el modal. */
       const elige = (e: MouseEvent) => {
         const chip = (e.target as HTMLElement).closest<HTMLElement>("[data-chip]");
         if (!chip) return;
-        const c = cartas[Number(chip.dataset.chip)];
-        if (!c) return;
-        cartas.forEach((x) => x !== c && girar(x as HTMLButtonElement, false));
-        girar(c, true);
-        c.scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "center" });
-        c.focus({ preventScroll: true });
+        el.querySelector<HTMLButtonElement>(`[data-pieza="${chip.dataset.grupo}"]`)?.click();
       };
       orbita.addEventListener("pointerdown", baja);
       orbita.addEventListener("pointermove", mueve);
@@ -277,7 +204,6 @@ export default function AsistenteVivo({ children }: { children: React.ReactNode 
 
     return () => {
       limpiar.forEach((f) => f());
-      cancelAnimationFrame(pend);
       sec.classList.remove("is-vivo");
     };
   }, []);
