@@ -44,6 +44,28 @@ const ICONOS: Record<string, React.ReactNode> = {
       <circle cx="8" cy="8" r="1.5" />
     </>
   ),
+  "seguro-auto": (
+    <>
+      <path d="M5 17H3v-5l2-5h14l2 5v5h-2" />
+      <path d="M3 12h18" />
+      <circle cx="7.5" cy="17" r="2" />
+      <circle cx="16.5" cy="17" r="2" />
+      <path d="M9.5 17h5" />
+    </>
+  ),
+  "seguro-medico": (
+    <>
+      <path d="M12 21s-8-3.5-8-10V5l8-3 8 3v6c0 6.5-8 10-8 10z" />
+      <path d="M12 8v6M9 11h6" />
+    </>
+  ),
+  "obra-social": (
+    <>
+      <rect x="5" y="4" width="14" height="17" rx="2" />
+      <path d="M9 4V2.8h6V4" />
+      <path d="M12 9.5v6M9 12.5h6" />
+    </>
+  ),
   imagenes: (
     <>
       <rect x="3" y="3" width="18" height="18" rx="2" />

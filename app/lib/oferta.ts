@@ -109,6 +109,21 @@ export const FUNCIONES: Funcion[] = [
     texto: { es: "Rastrea precios y te avisa cuando lo que querés está en oferta.", en: "Tracks prices and lets you know when what you want goes on sale." },
   },
   {
+    id: "seguro-auto",
+    nombre: { es: "Seguros de autos", en: "Car insurance" },
+    texto: { es: "Cotiza tu auto en varias aseguradoras y te muestra la mejor cobertura al mejor precio.", en: "Quotes your car with several insurers and shows you the best coverage at the best price." },
+  },
+  {
+    id: "seguro-medico",
+    nombre: { es: "Seguros médicos", en: "Health insurance" },
+    texto: { es: "Compara coberturas y precios y te pasa las opciones que más te convienen.", en: "Compares coverage and prices and sends you the options that suit you best." },
+  },
+  {
+    id: "obra-social",
+    nombre: { es: "Planes de obras sociales", en: "Health plans" },
+    texto: { es: "Compara planes, cartillas y cuotas, y te dice cuál te conviene.", en: "Compares plans, provider networks and monthly fees, and tells you which one fits." },
+  },
+  {
     id: "imagenes",
     nombre: { es: "Genera imágenes", en: "Creates images" },
     texto: { es: "Le describís lo que imaginás y te lo devuelve como imagen.", en: "Describe what you picture and get it back as an image." },

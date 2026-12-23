@@ -137,16 +137,22 @@
 .asis-mas p { margin: 0; color: var(--ofx-texto); }
 .asis-mas .dw-hero-btn { flex: none; }
 
+/* Son 15: en 4 y en 2 columnas la última ocupa dos lugares y cierra la fila. */
+.asis-item:last-child { grid-column: span 2; }
+
 @media (max-width: 1100px) {
   .asis-grilla { grid-template-columns: repeat(3, 1fr); }
+  .asis-item:last-child { grid-column: auto; }
 }
 @media (max-width: 820px) {
   .asis-grilla { grid-template-columns: repeat(2, 1fr); }
+  .asis-item:last-child { grid-column: span 2; }
   .asis-mas { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 560px) {
   .asis-lead { margin-bottom: 36px; }
   .asis-grilla { grid-template-columns: 1fr; }
+  .asis-item:last-child { grid-column: auto; }
   .asis-item { flex-direction: row; align-items: flex-start; gap: 16px; padding: 22px 18px; }
   .asis-icono { width: 42px; height: 42px; border-radius: 12px; }
   .asis-mas { padding: 28px 20px; }
