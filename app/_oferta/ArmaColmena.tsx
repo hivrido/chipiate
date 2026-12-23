@@ -422,7 +422,6 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
           {pant.id === "intro" ? (
             <div className="ac-intro">
               <PunyIntro />
-              <p className="ac-eyebrow">{tx.introEyebrow}</p>
               <h3 className="ac-h" ref={titulo} tabIndex={-1}>{tx.introTitulo}</h3>
               <button type="button" className="ac-cta ac-cta-play" onClick={empezar}>
                 <span className="ac-play-ico" aria-hidden="true">
