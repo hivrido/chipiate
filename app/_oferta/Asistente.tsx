@@ -1,13 +1,18 @@
 /**
  * «¿Qué puede hacer Chipiate?»: las funciones destacadas de Chipiate como
- * asistente. Componente de servidor; las funciones salen de FUNCIONES y los
- * textos de T.asistente (app/lib/oferta.ts). Acá viven solo los íconos, por id.
+ * asistente, debajo de «Tu semana». Componente de servidor: todo el texto
+ * llega con el HTML (FUNCIONES y T.asistente, en app/lib/oferta.ts). La vida
+ * 3D —la órbita de íconos que se arrastra, la entrada de las tarjetas desde
+ * el fondo, la inclinación con el puntero y el giro que muestra el ejemplo—
+ * la pone AsistenteVivo. Sin JavaScript se lee igual, quieta.
  */
 
 import SectionTitle from "../components/ui/SectionTitle";
-import ScrollReveal from "../components/ui/ScrollReveal";
+import AsistenteVivo from "./AsistenteVivo";
 import { FUNCIONES, wa, whatsappNumber, type Lang, type Textos } from "../lib/oferta";
 import "./asistente.css";
+
+const MARCA = "Chipiate";
 
 const ICONOS: Record<string, React.ReactNode> = {
   preguntas: (
@@ -96,15 +101,19 @@ const ICONOS: Record<string, React.ReactNode> = {
   monitoreo: <path d="M22 12h-4l-3 9L9 3l-3 9H2" />,
 };
 
-function Icono({ id }: { id: string }) {
+function Trazo({ id, size = 24 }: { id: string; size?: number }) {
   return (
-    <span className="asis-icono" aria-hidden="true">
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="url(#asis-grad)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-        {ICONOS[id]}
-      </svg>
-    </span>
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="url(#asis-grad)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {ICONOS[id]}
+    </svg>
   );
 }
+
+const Flecha = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+    <path d="M5 12h14M12 5l7 7-7 7" />
+  </svg>
+);
 
 export default function Asistente({ lang, t }: { lang: Lang; t: Textos }) {
   const a = t.asistente;
@@ -115,43 +124,83 @@ export default function Asistente({ lang, t }: { lang: Lang; t: Textos }) {
       <svg width="0" height="0" className="asis-defs" aria-hidden="true">
         <defs>
           <linearGradient id="asis-grad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#a78bfa" />
+            <stop offset="0" stopColor="#c4b5fd" />
             <stop offset="1" stopColor="#ff1b8d" />
           </linearGradient>
         </defs>
       </svg>
-      <div className="section-container">
-        <SectionTitle id="asis-t" eyebrow={a.eyebrow} lines={[...a.titulo]} />
-        <p className="web-lead asis-lead">{a.texto}</p>
-        <ul className="asis-grilla">
-          {FUNCIONES.map((f, i) => (
-            <ScrollReveal tag="li" key={f.id} delay={(i % 4) * 0.06} className={`asis-item${f.fondo ? " is-fondo" : ""}`}>
-              <Icono id={f.id} />
-              <div className="asis-cuerpo">
-                <h3>{f.nombre[lang]}</h3>
-                <p>{f.texto[lang]}</p>
-                {f.fondo ? (
-                  <span className="asis-fondo"><i aria-hidden="true" />{a.fondo}</span>
-                ) : null}
+      <div className="asis-piso" aria-hidden="true" />
+      <AsistenteVivo>
+        <div className="section-container">
+          <div className="asis-cab">
+            <div>
+              <SectionTitle id="asis-t" eyebrow={a.eyebrow} lines={[...a.titulo]} />
+              <p className="web-lead asis-lead">{a.texto}</p>
+            </div>
+
+            {/* La órbita: las funciones giran alrededor del núcleo. */}
+            <div className="asis-orbita" data-orbita>
+              <span className="asis-pista" aria-hidden="true" />
+              <div className="asis-nucleo" aria-hidden="true">
+                <span className="asis-nucleo-onda" />
+                <span className="asis-nucleo-onda" />
+                <span className="asis-nucleo-aro" />
+                <b>{MARCA}</b>
               </div>
-            </ScrollReveal>
-          ))}
-        </ul>
-        <ScrollReveal className="asis-mas">
-          <div>
-            <h3>{a.mas}</h3>
-            <p>{a.masTexto}</p>
+              {FUNCIONES.map((f, i) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  className="asis-chip"
+                  data-chip={i}
+                  data-nombre={f.nombre[lang]}
+                  data-lumen="off"
+                  aria-label={f.nombre[lang]}
+                >
+                  <Trazo id={f.id} size={22} />
+                </button>
+              ))}
+              <p className="asis-ahora" data-ahora aria-hidden="true">{FUNCIONES[0].nombre[lang]}</p>
+              <p className="asis-orbita-ayuda" aria-hidden="true">{a.orbitaAyuda}</p>
+            </div>
           </div>
-          {href ? (
-            <a className="dw-hero-btn" href={href} target="_blank" rel="noopener noreferrer" data-medir="demo_click" data-medir-item="asistente">
-              {a.cta}
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </a>
-          ) : null}
-        </ScrollReveal>
-      </div>
+
+          <ul className="asis-grilla" data-grilla>
+            {FUNCIONES.map((f, i) => (
+              <li key={f.id} className="asis-item" style={{ "--i": i } as React.CSSProperties}>
+                <button type="button" className={`asis-carta${f.fondo ? " is-fondo" : ""}`} data-carta={i} data-lumen="off" aria-pressed="false">
+                  <span className="asis-cara asis-frente">
+                    <span className="asis-icono"><Trazo id={f.id} /></span>
+                    <span className="asis-titulo">{f.nombre[lang]}</span>
+                    <span className="asis-texto">{f.texto[lang]}</span>
+                    <span className="asis-pie">
+                      {f.fondo ? <span className="asis-fondo"><i aria-hidden="true" />{a.fondo}</span> : null}
+                      <span className="asis-girar">{a.girar}</span>
+                    </span>
+                  </span>
+                  <span className="asis-cara asis-dorso">
+                    <span className="asis-burbuja is-vos"><small>{a.vos}</small>{f.pedido[lang]}</span>
+                    <span className="asis-burbuja is-bot"><small>{MARCA}</small>{f.respuesta[lang]}</span>
+                    <span className="asis-volver">↺ {a.volver}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <div className="asis-mas">
+            <div>
+              <h3>{a.mas}</h3>
+              <p>{a.masTexto}</p>
+            </div>
+            {href ? (
+              <a className="dw-hero-btn" href={href} target="_blank" rel="noopener noreferrer" data-medir="demo_click" data-medir-item="asistente">
+                {a.cta} <Flecha />
+              </a>
+            ) : null}
+          </div>
+        </div>
+      </AsistenteVivo>
     </section>
   );
 }

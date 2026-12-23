@@ -464,9 +464,9 @@ export function PaginaOferta({ lang }: { lang: Lang }) {
       <Hero {...p} titulo={t.heroTitulo} texto={t.heroTexto} />
       <AsiSeUsa lang={lang} datos={EXPLICADO_GENERAL} rubro="general" />
       <Semana lang={lang} datos={EXPLICADO_GENERAL} rubro="general" />
+      <Asistente {...p} />
       <Cinta lang={lang} />
       <ComoFunciona {...p} />
-      <Asistente {...p} />
       <Oferta {...p} />
       <CuentaTiempo lang={lang} />
       <Rubros {...p} />
@@ -495,6 +495,7 @@ export function PaginaRubro({ lang, rubro }: { lang: Lang; rubro: Rubro }) {
       />
       <AsiSeUsa lang={lang} datos={explicado} rubro={rubro.slug} />
       <Semana lang={lang} datos={explicado} rubro={rubro.slug} />
+      <Asistente {...p} />
       <Cinta lang={lang} />
 
       <section className="ofx-sec" aria-label={rubro.nombre[lang]}>
@@ -528,7 +529,6 @@ export function PaginaRubro({ lang, rubro }: { lang: Lang; rubro: Rubro }) {
       </section>
 
       <ComoFunciona {...p} />
-      <Asistente {...p} />
       <Oferta {...p} recomendado={rubro.recomendado} />
       <CuentaTiempo lang={lang} />
       <Integraciones {...p} />
