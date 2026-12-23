@@ -1065,17 +1065,57 @@ function Regresiva({ lang }: { lang: Lang }) {
     [resta === null ? null : Math.floor(resta / 60) % 60, tx.regMin],
     [resta === null ? null : resta % 60, tx.regSeg],
   ] as const;
+  const escena = useRef<HTMLDivElement>(null);
+
+  /* Giro hacia el cursor, como la cuenta de RYTMOS: variables CSS directas, sin renders. */
+  useEffect(() => {
+    const s = escena.current;
+    if (!s) return;
+    if (!matchMedia("(pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const mover = (e: PointerEvent) => {
+      const r = s.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      s.style.setProperty("--cry", `${x * 16}deg`);
+      s.style.setProperty("--crx", `${-y * 14}deg`);
+      s.style.setProperty("--cgx", `${(x + 0.5) * 100}%`);
+    };
+    const salir = () => {
+      s.style.removeProperty("--cry");
+      s.style.removeProperty("--crx");
+    };
+    s.addEventListener("pointermove", mover);
+    s.addEventListener("pointerleave", salir);
+    return () => {
+      s.removeEventListener("pointermove", mover);
+      s.removeEventListener("pointerleave", salir);
+    };
+  }, []);
+
   return (
-    <div className="ac-regresiva" aria-hidden="true">
-      <span className="ac-regresiva-tit">{tx.regTitulo}</span>
-      <span className="ac-regresiva-cajas">
-        {partes.map(([v, u]) => (
-          <span className="ac-regresiva-caja" key={u}>
-            <b key={v ?? "x"}>{v === null ? "--" : String(v).padStart(2, "0")}</b>
-            <small>{u}</small>
-          </span>
-        ))}
-      </span>
+    <div ref={escena} className="ac-cd" aria-hidden="true">
+      <div className="ac-cd-panel">
+        <p className="ac-cd-bar">
+          <span className="ac-cd-live" />
+          {tx.regTitulo}
+        </p>
+        <div className="ac-cd-grid">
+          {partes.map(([v, u], i) => (
+            <div className="ac-cd-slot" key={u}>
+              {i > 0 && (
+                <span className="ac-cd-rivets">
+                  <span />
+                  <span />
+                </span>
+              )}
+              <span className="ac-cd-tile">
+                <span className="ac-cd-digit" key={v ?? "x"}>{v === null ? "--" : String(v).padStart(2, "0")}</span>
+              </span>
+              <small>{u}</small>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

@@ -1214,15 +1214,110 @@ button.ac-nodo:focus-visible { outline: 2px solid var(--violet-light); outline-o
 .ac-promo-barra { display: block; height: 4px; border-radius: 99px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
 .ac-promo-barra i { display: block; width: calc(var(--p) * 100%); height: 100%; border-radius: inherit; background: linear-gradient(90deg, #e8c97a, #ff1b8d); }
 .ac-promo .ac-promo-hasta { grid-column: 1 / -1; font-size: 0.66rem; line-height: 1.35; color: rgba(255, 255, 255, 0.66); }
-.ac-regresiva { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-top: 2px; }
-.ac-regresiva-tit { font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); }
-.ac-regresiva-cajas { display: flex; gap: 6px; perspective: 400px; }
-.ac-regresiva-caja { display: grid; justify-items: center; min-width: 40px; padding: 5px 4px 4px; border-radius: 8px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -10px 14px rgba(0, 0, 0, 0.35), 0 4px 10px rgba(0, 0, 0, 0.35); }
-.ac-regresiva-caja b { font-size: 1.05rem; line-height: 1.1; font-weight: 700; font-variant-numeric: tabular-nums; color: #f3dc9a; text-shadow: 0 0 12px rgba(232, 201, 122, 0.35); }
-.ac-regresiva-caja small { font-size: 0.56rem; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
-@keyframes ac-regresiva-gira { from { transform: rotateX(-90deg); opacity: 0.2; } }
+/* Cuenta regresiva 3D: la pieza de RYTMOS (y de f2incorporate) en dorado y
+   magenta. El volumen sale de las sombras apiladas del canto, no de la
+   perspectiva, que pixela los números; la pose es fija y el cursor la gira. */
+.ac-cd { grid-column: 1 / -1; margin-top: 4px; transform-style: preserve-3d; --crx: 0deg; --cry: 0deg; --cgx: 30%; }
+.ac-cd-panel {
+  position: relative;
+  border-radius: 14px;
+  padding: 9px 10px 10px;
+  background:
+    radial-gradient(120% 90% at var(--cgx) 0%, rgba(232, 201, 122, 0.16), transparent 55%),
+    linear-gradient(160deg, #2a1d14 0%, #1a1020 52%, #0d0910 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.7),
+    0 2px 0 #3a2a1c,
+    0 4px 0 #2c1f18,
+    0 6px 0 #201614,
+    0 8px 0 #150e10,
+    0 20px 36px -14px rgba(255, 27, 141, 0.45),
+    0 34px 50px -26px rgba(0, 0, 0, 0.95);
+  transform: rotateX(calc(7deg + var(--crx))) rotateY(calc(-5deg + var(--cry)));
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ac-promo .ac-cd-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 2px 8px;
+  margin-bottom: 9px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+.ac-cd-live { position: relative; flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: #ff1b8d; box-shadow: 0 0 10px #ff1b8d; }
+.ac-cd-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.ac-cd-slot { position: relative; display: grid; justify-items: center; gap: 6px; min-width: 0; }
+.ac-cd-slot small { font-size: 0.56rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+.ac-cd-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1 / 0.92;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #33261b 0%, #241a14 49.5%, #17100f 50.5%, #0f0a0b 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 1px 0 #4a3824,
+    0 3px 0 #0b0708,
+    0 12px 18px -10px rgba(0, 0, 0, 0.9);
+  perspective: 400px;
+  overflow: hidden;
+}
+/* La ranura de la paleta. */
+.ac-cd-tile::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: rgba(0, 0, 0, 0.75);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+  z-index: 2;
+}
+.ac-cd-digit {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 6vw, 1.9rem);
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: transparent;
+  -webkit-text-stroke: 1.4px #f6e2a8;
+  background-image: linear-gradient(180deg, rgba(246, 226, 168, 0.6), rgba(255, 27, 141, 0.14));
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 9px rgba(232, 201, 122, 0.55));
+  backface-visibility: hidden;
+}
+/* Remaches entre paletas: cromo, y el de arriba late cada segundo. */
+.ac-cd-rivets {
+  position: absolute;
+  left: -6px;
+  top: 0;
+  bottom: 20px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+}
+.ac-cd-rivets span { width: 5px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0%, #e2d2b0 30%, #6b5a3e 70%, #2a2218 100%); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.8); }
+@keyframes ac-cd-flip { from { transform: rotateX(-95deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ac-cd-blink { 50% { background: radial-gradient(circle at 35% 30%, #ffe1f0 0%, #ff1b8d 45%, #3a0820 100%); box-shadow: 0 0 9px #ff1b8d; } }
+@keyframes ac-cd-pulse { from { transform: scale(1); opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
-  .ac-regresiva-caja b { display: inline-block; animation: ac-regresiva-gira 0.38s cubic-bezier(0.2, 0.9, 0.25, 1); }
+  .ac-cd-digit { animation: ac-cd-flip 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .ac-cd-rivets span:first-child { animation: ac-cd-blink 1s steps(1) infinite; }
+  .ac-cd-live::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1px solid #ff1b8d; animation: ac-cd-pulse 1.6s ease-out infinite; }
 }
 @keyframes ac-tambor { from { transform: translateZ(calc(var(--r) * -1)) rotateX(360deg); } }
 @keyframes ac-promo-llena { from { width: 0; } }
