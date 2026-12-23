@@ -1167,6 +1167,17 @@ button.ac-nodo:focus-visible { outline: 2px solid var(--violet-light); outline-o
 }
 .ac-promo .ac-promo-num { display: flex; align-items: center; gap: 2px; font-family: var(--font-display); font-size: 1.55rem; font-weight: 900; line-height: 1; color: #fff; }
 .ac-promo-cupo { margin-left: 5px; font-size: 0.55em; color: rgba(255, 255, 255, 0.55); }
+.ac-promo-quedan {
+  margin-left: auto;
+  padding: 3px 8px;
+  border-radius: 99px;
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #2a1d05;
+  background: linear-gradient(135deg, #f4dc9b, #e8c97a);
+}
 /* Un cilindro de diez caras: cada cara gira 36° y se aleja el radio. */
 .ac-tambor {
   --h: 1.2em;

@@ -1033,6 +1033,7 @@ function Fundadores({ lang }: { lang: Lang }) {
             </span>
           ))}
           <span className="ac-promo-cupo">/{PROMO.cupo}</span>
+          <span className="ac-promo-quedan">{tx.promoQuedan(PROMO.cupo - PROMO.usuarios)}</span>
         </p>
         <span className="ac-promo-barra"><i style={{ "--p": PROMO.usuarios / PROMO.cupo } as CSSProperties} /></span>
       </div>
