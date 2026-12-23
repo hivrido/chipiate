@@ -1,0 +1,159 @@
+/**
+ * «¿Qué puede hacer Chipiate?» (Asistente.tsx). Grilla de celdas con borde de
+ * 1 px, como servicios y productos; cada función con su ícono en un rombo de
+ * luz violeta a magenta. Las que trabajan solas llevan el sello dorado «En
+ * segundo plano» con un punto que respira. En celulares, cada celda va en una
+ * fila: el ícono a la izquierda y el texto al lado.
+ */
+
+.asis { overflow: hidden; }
+.asis::before {
+  content: "";
+  position: absolute;
+  inset: 10% auto auto 50%;
+  width: min(900px, 120vw);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  background: radial-gradient(closest-side, rgba(124, 58, 237, 0.16), transparent 70%);
+  pointer-events: none;
+}
+.asis .section-container { position: relative; }
+.asis-defs { position: absolute; }
+.asis-lead { max-width: 62ch; margin: 0 0 56px; }
+
+.asis-grilla {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.asis-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 30px 26px 32px;
+  outline: 1px solid var(--ofx-linea);
+  background: rgba(17, 17, 17, 0.82);
+  transition: background-color 0.4s ease;
+}
+/* Una línea de luz que cruza el borde de arriba al pasar */
+.asis-item::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--ofx-grad);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asis-item:hover { background: #151218; }
+.asis-item:hover::after { transform: scaleX(1); }
+
+.asis-icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  background:
+    radial-gradient(circle at 30% 25%, rgba(167, 139, 250, 0.22), transparent 65%),
+    rgba(124, 58, 237, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: box-shadow 0.4s ease, border-color 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.asis-item:hover .asis-icono {
+  border-color: rgba(255, 27, 141, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 26px rgba(255, 27, 141, 0.28);
+  transform: translateY(-2px);
+}
+
+.asis-cuerpo { display: flex; flex-direction: column; gap: 10px; }
+.asis-cuerpo h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+.asis-cuerpo p { margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--ofx-texto); }
+
+.asis-fondo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 5px 10px;
+  border: 1px solid rgba(232, 201, 122, 0.3);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ofx-oro);
+}
+.asis-fondo i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+  animation: asis-respira 2.4s ease-in-out infinite;
+}
+@keyframes asis-respira { 50% { opacity: 0.35; scale: 0.7; } }
+
+/* El cierre: «Y mucho más» con el botón a WhatsApp */
+.asis-mas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  margin-top: 1px;
+  padding: 34px 32px;
+  outline: 1px solid var(--ofx-linea);
+  background:
+    linear-gradient(100deg, rgba(124, 58, 237, 0.16), rgba(255, 27, 141, 0.08) 60%, transparent),
+    rgba(17, 17, 17, 0.82);
+}
+.asis-mas h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: linear-gradient(90deg, #fff, #c4b5fd 55%, var(--ofx-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.asis-mas p { margin: 0; color: var(--ofx-texto); }
+.asis-mas .dw-hero-btn { flex: none; }
+
+@media (max-width: 1100px) {
+  .asis-grilla { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 820px) {
+  .asis-grilla { grid-template-columns: repeat(2, 1fr); }
+  .asis-mas { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 560px) {
+  .asis-lead { margin-bottom: 36px; }
+  .asis-grilla { grid-template-columns: 1fr; }
+  .asis-item { flex-direction: row; align-items: flex-start; gap: 16px; padding: 22px 18px; }
+  .asis-icono { width: 42px; height: 42px; border-radius: 12px; }
+  .asis-mas { padding: 28px 20px; }
+  .asis-mas .dw-hero-btn { align-self: stretch; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asis-fondo i { animation: none; }
+  .asis-item::after, .asis-icono { transition: none; }
+}

@@ -1,0 +1,135 @@
+/**
+ * «¿Qué puede hacer Chipiate?»: las funciones destacadas de Chipiate como
+ * asistente. Componente de servidor; las funciones salen de FUNCIONES y los
+ * textos de T.asistente (app/lib/oferta.ts). Acá viven solo los íconos, por id.
+ */
+
+import SectionTitle from "../components/ui/SectionTitle";
+import ScrollReveal from "../components/ui/ScrollReveal";
+import { FUNCIONES, wa, whatsappNumber, type Lang, type Textos } from "../lib/oferta";
+import "./asistente.css";
+
+const ICONOS: Record<string, React.ReactNode> = {
+  preguntas: (
+    <>
+      <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
+      <path d="M10 9.5a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2v.5M12 15.5h.01" />
+    </>
+  ),
+  tareas: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m8 12.5 2.5 2.5L16 9.5" />
+    </>
+  ),
+  navegar: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+    </>
+  ),
+  compras: (
+    <>
+      <circle cx="9" cy="20" r="1.4" />
+      <circle cx="18" cy="20" r="1.4" />
+      <path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L21 8H6.3" />
+    </>
+  ),
+  vuelos: (
+    <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
+  ),
+  ofertas: (
+    <>
+      <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z" />
+      <circle cx="8" cy="8" r="1.5" />
+    </>
+  ),
+  imagenes: (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <circle cx="9" cy="9" r="2" />
+      <path d="m21 15-5-5L5 21" />
+    </>
+  ),
+  documentos: (
+    <>
+      <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+      <path d="M14 3v6h6M8 13h8M8 17h5" />
+    </>
+  ),
+  conectores: <path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0zM12 17v5" />,
+  recordatorios: (
+    <>
+      <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+      <path d="M10.3 21a1.9 1.9 0 0 0 3.4 0" />
+    </>
+  ),
+  objetivos: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="5" />
+      <circle cx="12" cy="12" r="1" />
+    </>
+  ),
+  monitoreo: <path d="M22 12h-4l-3 9L9 3l-3 9H2" />,
+};
+
+function Icono({ id }: { id: string }) {
+  return (
+    <span className="asis-icono" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="url(#asis-grad)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+        {ICONOS[id]}
+      </svg>
+    </span>
+  );
+}
+
+export default function Asistente({ lang, t }: { lang: Lang; t: Textos }) {
+  const a = t.asistente;
+  const href = wa(whatsappNumber, t.msj.asistente);
+  return (
+    <section className="ofx-sec asis" id="asistente" aria-labelledby="asis-t">
+      {/* El degradé violeta a magenta que comparten los trazos de los íconos */}
+      <svg width="0" height="0" className="asis-defs" aria-hidden="true">
+        <defs>
+          <linearGradient id="asis-grad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#a78bfa" />
+            <stop offset="1" stopColor="#ff1b8d" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <div className="section-container">
+        <SectionTitle id="asis-t" eyebrow={a.eyebrow} lines={[...a.titulo]} />
+        <p className="web-lead asis-lead">{a.texto}</p>
+        <ul className="asis-grilla">
+          {FUNCIONES.map((f, i) => (
+            <ScrollReveal tag="li" key={f.id} delay={(i % 4) * 0.06} className={`asis-item${f.fondo ? " is-fondo" : ""}`}>
+              <Icono id={f.id} />
+              <div className="asis-cuerpo">
+                <h3>{f.nombre[lang]}</h3>
+                <p>{f.texto[lang]}</p>
+                {f.fondo ? (
+                  <span className="asis-fondo"><i aria-hidden="true" />{a.fondo}</span>
+                ) : null}
+              </div>
+            </ScrollReveal>
+          ))}
+        </ul>
+        <ScrollReveal className="asis-mas">
+          <div>
+            <h3>{a.mas}</h3>
+            <p>{a.masTexto}</p>
+          </div>
+          {href ? (
+            <a className="dw-hero-btn" href={href} target="_blank" rel="noopener noreferrer" data-medir="demo_click" data-medir-item="asistente">
+              {a.cta}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+          ) : null}
+        </ScrollReveal>
+      </div>
+    </section>
+  );
+}
