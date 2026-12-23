@@ -26,12 +26,9 @@
 /* ── Hero ── */
 .ofx-hero .section-container { position: relative; z-index: 1; }
 .ofx-hero .dw-hero-title { max-width: 17ch; font-size: clamp(2rem, 5.4vw, 4.2rem); text-wrap: balance; }
-/* CHIPIATE en blanco y su lema detrás de un rombo de luz. En angostas la
-   marca va arriba y el lema abajo, sin el rombo. */
-.ofx-hero-marca { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; line-height: 1.7; }
-.ofx-hero-marca b { font-weight: 800; letter-spacing: 0.3em; color: #fff; }
-.ofx-hero-marca span { display: inline-flex; align-items: center; gap: 12px; }
-.ofx-hero-marca span::before {
+/* El lema del hero detrás de un rombo de luz. */
+.ofx-hero-marca { display: flex; align-items: center; gap: 12px; line-height: 1.7; }
+.ofx-hero-marca::before {
   content: "";
   flex: none;
   width: 5px;
@@ -39,10 +36,6 @@
   rotate: 45deg;
   background: var(--ofx-pink, #ff1b8d);
   box-shadow: 0 0 8px var(--ofx-pink, #ff1b8d);
-}
-@media (max-width: 640px) {
-  .ofx-hero-marca { flex-direction: column; align-items: flex-start; gap: 2px; }
-  .ofx-hero-marca span::before { display: none; }
 }
 /* El internet gratis y la VPN en la cinta de agentes: dorados, con su globo
    y su escudo. */

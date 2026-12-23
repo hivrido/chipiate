@@ -88,10 +88,7 @@ function Hero({ lang, t, titulo, texto, pagina }: P & { titulo: string; texto: s
         <div className="ofx-hero-grid">
           <div className="ofx-hero-copy">
             {/* El lema va a la altura del borde de arriba del celular; el resto del texto, centrado. */}
-            <p className="dw-hero-eyebrow ofx-hero-marca">
-              <b>{t.heroEyebrow[0]}</b>
-              <span>{t.heroEyebrow[1]}</span>
-            </p>
+            <p className="dw-hero-eyebrow ofx-hero-marca">{t.heroEyebrow}</p>
             <div className="ofx-hero-cuerpo">
               <h1 className="dw-hero-title">{titulo}</h1>
               <p className="dw-hero-text">{texto}</p>

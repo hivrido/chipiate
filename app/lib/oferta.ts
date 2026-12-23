@@ -1100,7 +1100,7 @@ export const T = {
       "Agentes de IA del equipo de Chipiate crean tu contenido, publican y atienden a tus clientes. Vos aprobás todo desde WhatsApp, con internet gratis y VPN dondequiera que estés.",
     eyebrow: "Agentes Chipiate",
     /* La línea de arriba del hero: la marca y su valor agregado. */
-    heroEyebrow: ["CHIPIATE", INTERNET.lema.es],
+    heroEyebrow: INTERNET.lema.es,
     heroTitulo: "Resolvé todo con un audio de WhatsApp.",
     heroTexto:
       "Agentes de IA del equipo de Chipiate crean tu contenido, publican, hacen la pauta, atienden a tus clientes y ordenan tu administración. Vos aprobás todo desde WhatsApp.",
@@ -1289,7 +1289,7 @@ export const T = {
     seoDescripcion:
       "Chipiate's AI agents and creative team produce your content, post it and answer your customers. You approve everything from WhatsApp, with free internet and a VPN wherever you are.",
     eyebrow: "Chipiate Agents",
-    heroEyebrow: ["CHIPIATE", INTERNET.lema.en],
+    heroEyebrow: INTERNET.lema.en,
     heroTitulo: "Get it all done with a WhatsApp voice note.",
     heroTexto:
       "Chipiate's AI agents and creative team produce your content, post it, run your ads, answer your customers and handle your admin. You approve everything from WhatsApp.",
