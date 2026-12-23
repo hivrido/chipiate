@@ -27,7 +27,7 @@
  * los planes pagos y sus precios, en PLANES (app/lib/oferta.ts).
  */
 
-import { useEffect, useEffectEvent, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type MouseEvent } from "react";
 import {
   AUTONOMIA,
   DIRECTOR,
@@ -156,9 +156,10 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
   const planRec = PLANES.find((p) => p.id === recomendado) ?? PLANES[0];
   const mesDe = (mes: number) => (anual ? Math.round((mes * MESES_ANUAL) / 12) : mes);
   /* La promo de fundadores se mira en el navegador: vence sola el día que
-     termina o al llenarse el cupo. Los precios recién se ven en la pantalla
-     del plan, que nunca se prerenderiza, así que no hay desfasaje. */
-  const [promo] = useState(() => promoVigente());
+     termina o al llenarse el cupo. El contador ya se ve en el inicio, que sí
+     se prerenderiza: el HTML sale con el cupo (igual en servidor y cliente) y
+     al hidratar se suma la fecha, sin desfasaje. */
+  const promo = useSyncExternalStore(sinCambios, promoAhora, promoEnHtml);
   const montoDe = (p: Plan) => mesDe(promo ? p.mes : p.lista);
   const precioDe = (p: Plan) => `${usd(montoDe(p), lang)} ${tp.porMes}`;
   const antesDe = (p: Plan) => usd(mesDe(p.lista), lang);
@@ -429,6 +430,7 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
                 </span>
                 <span className="ac-play-txt">{tx.empezar}</span>
               </button>
+              {promo ? <Fundadores lang={lang} /> : null}
             </div>
           ) : null}
 
@@ -1007,6 +1009,10 @@ function Moneda({
   );
 }
 
+const sinCambios = () => () => {};
+const promoAhora = () => promoVigente();
+const promoEnHtml = () => PROMO.usuarios < PROMO.cupo;
+
 /* ── La promo de fundadores ──────────────────────────────────────────────
    El sello del descuento y la cuenta de usuarios en tambores 3D: cada cifra
    es un cilindro de diez caras que gira hasta su número al aparecer. La
@@ -1037,7 +1043,39 @@ function Fundadores({ lang }: { lang: Lang }) {
         </p>
         <span className="ac-promo-barra"><i style={{ "--p": PROMO.usuarios / PROMO.cupo } as CSSProperties} /></span>
       </div>
+      <Regresiva lang={lang} />
       <p className="ac-promo-hasta" aria-hidden="true">{tx.promoHasta(fecha, PROMO.cupo)}</p>
+    </div>
+  );
+}
+
+/* Cuenta regresiva hasta el fin de la promo: en el HTML va en blanco y
+   el cliente la completa, así no hay desfasaje de hidratación. */
+const cadaSegundo = (cb: () => void) => { const id = setInterval(cb, 1000); return () => clearInterval(id); };
+const segundoAhora = () => Math.floor(Date.now() / 1000);
+const segundoEnHtml = () => 0;
+
+function Regresiva({ lang }: { lang: Lang }) {
+  const tx = TEXTOS_HB[lang];
+  const ahora = useSyncExternalStore(cadaSegundo, segundoAhora, segundoEnHtml);
+  const resta = ahora ? Math.max(0, Math.floor(Date.parse(PROMO.hasta) / 1000) - ahora) : null;
+  const partes = [
+    [resta === null ? null : Math.floor(resta / 86400), tx.regDias],
+    [resta === null ? null : Math.floor(resta / 3600) % 24, tx.regHoras],
+    [resta === null ? null : Math.floor(resta / 60) % 60, tx.regMin],
+    [resta === null ? null : resta % 60, tx.regSeg],
+  ] as const;
+  return (
+    <div className="ac-regresiva" aria-hidden="true">
+      <span className="ac-regresiva-tit">{tx.regTitulo}</span>
+      <span className="ac-regresiva-cajas">
+        {partes.map(([v, u]) => (
+          <span className="ac-regresiva-caja" key={u}>
+            <b key={v ?? "x"}>{v === null ? "--" : String(v).padStart(2, "0")}</b>
+            <small>{u}</small>
+          </span>
+        ))}
+      </span>
     </div>
   );
 }
