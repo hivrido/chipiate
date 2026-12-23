@@ -160,10 +160,13 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
      se prerenderiza: el HTML sale con el cupo (igual en servidor y cliente) y
      al hidratar se suma la fecha, sin desfasaje. */
   const promo = useSyncExternalStore(sinCambios, promoAhora, promoEnHtml);
-  /* Un link de referido (?ref=, ?codigo= o ?cupon=) trae el código: no hay campo
-     para escribirlo, viaja solo en el mensaje de WhatsApp. Se lee de la URL al
-     hidratar (el HTML prerenderizado no la conoce), sin pasar por un estado. */
+  /* Un link de referido (?ref=, ?codigo= o ?cupon=) trae el código y completa
+     el campo. Se lee de la URL al hidratar (el HTML prerenderizado no la
+     conoce), sin pasar por un efecto. */
   const codigoLink = useSyncExternalStore(sinCambios, codigoDeLaUrl, sinCodigo);
+  /* El campo arranca con el código del link; si la persona lo toca, manda lo suyo. */
+  const [codigoEditado, setCodigoEditado] = useState(false);
+  const codigo = codigoEditado ? datos.codigo : codigoLink;
   const montoDe = (p: Plan) => mesDe(promo ? p.mes : p.lista);
   const precioDe = (p: Plan) => `${usd(montoDe(p), lang)} ${tp.porMes}`;
   const antesDe = (p: Plan) => usd(mesDe(p.lista), lang);
@@ -183,7 +186,7 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
               ? { id: plan.id, nombre: plan.nombre[lang], precio: promo ? `${precioDe(plan)} (${tx.msj.promo(antesDe(plan))})` : precioDe(plan) }
               : null,
             anual,
-            datos: { ...datos, codigo: codigoLink },
+            datos: { ...datos, codigo },
           }),
         )
       : null;
@@ -627,6 +630,17 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
                 tipo="email"
                 error={intento && !emailOk ? tx.errEmail : null}
                 onChange={(v) => setDatos((d) => ({ ...d, email: v }))}
+                onEnter={confirmar}
+              />
+              <Campo
+                id="ac-codigo"
+                label={tx.codigo}
+                value={codigo}
+                auto="off"
+                onChange={(v) => {
+                  setCodigoEditado(true);
+                  setDatos((d) => ({ ...d, codigo: limpiarCodigo(v) }));
+                }}
                 onEnter={confirmar}
               />
             </div>
