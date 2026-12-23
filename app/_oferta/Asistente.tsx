@@ -136,11 +136,9 @@ export default function Asistente({ lang, t }: { lang: Lang; t: Textos }) {
       <div className="asis-piso" aria-hidden="true" />
       <AsistenteVivo>
         <div className="section-container">
+          {/* El título en una línea, la órbita debajo y el texto al pie. */}
           <div className="asis-cab">
-            <div>
-              <SectionTitle id="asis-t" eyebrow={a.eyebrow} lines={[...a.titulo]} />
-              <p className="web-lead asis-lead">{a.texto}</p>
-            </div>
+            <SectionTitle id="asis-t" eyebrow={a.eyebrow} lines={[a.titulo.join(" ")]} />
 
             {/* La órbita: las funciones giran alrededor del núcleo. */}
             <div className="asis-orbita" data-orbita>
@@ -168,6 +166,7 @@ export default function Asistente({ lang, t }: { lang: Lang; t: Textos }) {
               <p className="asis-ahora" data-ahora aria-hidden="true">{FUNCIONES[0].nombre[lang]}</p>
               <p className="asis-orbita-ayuda" aria-hidden="true">{a.orbitaAyuda}</p>
             </div>
+            <p className="web-lead asis-lead">{a.texto}</p>
           </div>
 
           <Capacidades lang={lang} />
