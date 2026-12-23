@@ -465,34 +465,66 @@ export function ahorro(p: Paquete): { mes: number; instalacion: number } | null 
 }
 
 /* ── Planes de agentes (las monedas de «Armá tu colmena») ──────────────────
-   Cuatro planes por cantidad de agentes: 19, 29, 99 y 199 USD por mes, los
-   únicos precios que se ven de entrada (el uso se cobra aparte y no se
-   anuncia acá). El anual son diez meses —dos de regalo— y se muestra como
-   precio por mes, para que nunca aparezca un número mayor. `agentes` son ids
-   de AREAS; "todos" incluye también los que se sumen. El plan Gratis no está
-   acá: vive con el cuestionario (app/lib/arma-colmena.ts). */
+   Tres planes pagos por tipo de cliente: Oro (particular), Diamante (pymes)
+   y BlackVIP (empresas). `lista` es el precio normal; `mes`, el de la promo
+   de fundadores (PROMO), que es la mitad. El anual son diez meses —dos de
+   regalo— y se muestra como precio por mes, para que nunca aparezca un número
+   mayor. `agentes` son ids de AREAS; "todos" incluye también los que se sumen.
+   El plan Prueba no está acá: vive con el cuestionario (app/lib/arma-colmena.ts). */
 
-export type Metal = "plata" | "oro" | "diamante" | "black";
-export type Plan = { id: string; metal: Metal; nombre: L; texto: L; mes: number; agentes: string[] | "todos"; destacado?: boolean };
+export type Metal = "oro" | "diamante" | "black";
+export type Plan = {
+  id: string;
+  metal: Metal;
+  nombre: L;
+  /** Para quién es: particular, pymes o empresas. */
+  segmento: L;
+  texto: L;
+  /** USD por mes con la promo de fundadores. */
+  mes: number;
+  /** USD por mes sin la promo. */
+  lista: number;
+  agentes: string[] | "todos";
+  destacado?: boolean;
+};
 
 /** Meses que se pagan en el plan anual. */
 export const MESES_ANUAL = 10;
 
+/**
+ * Promo de fundadores: 50% en los planes para los primeros 200 usuarios,
+ * hasta el 1/1/2027 o hasta llenar el cupo, lo que pase primero. `usuarios`
+ * se actualiza a mano. En «Armá tu colmena» la promo vence sola (se mira en
+ * el navegador); el resto de la página muestra `mes` hasta el próximo build.
+ */
+export const PROMO = {
+  descuento: 50,
+  cupo: 200,
+  usuarios: 103,
+  hasta: "2027-01-01T00:00:00-03:00",
+  fecha: { es: "1/1/2027", en: "Jan 1, 2027" } as L,
+};
+export const promoVigente = (ahora: number = Date.now()) => PROMO.usuarios < PROMO.cupo && ahora < Date.parse(PROMO.hasta);
+
 export const PLANES: Plan[] = [
-  {
-    id: "plata",
-    metal: "plata",
-    nombre: { es: "Plata", en: "Silver" },
-    texto: { es: "Para arrancar: atención, agenda, cobros y comunidad.", en: "To get started: reception, bookings, collections and community." },
-    mes: 19,
-    agentes: ["recepcion", "correo", "agenda", "seguimiento", "cobranzas", "comunidad"],
-  },
   {
     id: "oro",
     metal: "oro",
     nombre: { es: "Oro", en: "Gold" },
+    segmento: { es: "Particular", en: "Personal" },
+    texto: { es: "Para vos: atención, agenda, cobros y comunidad.", en: "For you: reception, bookings, collections and community." },
+    mes: 9,
+    lista: 18,
+    agentes: ["recepcion", "correo", "agenda", "seguimiento", "cobranzas", "comunidad"],
+  },
+  {
+    id: "diamante",
+    metal: "diamante",
+    nombre: { es: "Diamante", en: "Diamond" },
+    segmento: { es: "PYMES", en: "Small business" },
     texto: { es: "El equipo completo para crecer: ventas, contenido, pauta y administración.", en: "The full team to grow: sales, content, ads and admin." },
-    mes: 29,
+    mes: 19,
+    lista: 38,
     agentes: [
       "recepcion", "agenda", "seguimiento", "diseno", "video", "textos", "publicacion", "pauta",
       "comunidad", "correo", "cobranzas", "resenas", "documentos", "monitores", "telefono",
@@ -500,22 +532,16 @@ export const PLANES: Plan[] = [
     destacado: true,
   },
   {
-    id: "diamante",
-    metal: "diamante",
-    nombre: { es: "Diamante", en: "Diamond" },
-    texto: { es: "Todos los agentes del catálogo, trabajando juntos.", en: "Every agent in the catalog, working together." },
-    mes: 99,
-    agentes: "todos",
-  },
-  {
     id: "black",
     metal: "black",
-    nombre: { es: "Black", en: "Black" },
+    nombre: { es: "BlackVIP", en: "BlackVIP" },
+    segmento: { es: "Empresas", en: "Enterprise" },
     texto: {
-      es: "Todo lo de Diamante, más agentes armados a medida para tu negocio y atención prioritaria.",
-      en: "Everything in Diamond, plus agents built for your business and priority support.",
+      es: "Todos los agentes del catálogo, más agentes armados a medida para tu empresa y atención prioritaria.",
+      en: "Every agent in the catalog, plus agents built for your company and priority support.",
     },
-    mes: 199,
+    mes: 99,
+    lista: 198,
     agentes: "todos",
   },
 ];

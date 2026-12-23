@@ -7,12 +7,12 @@
  * varias respuestas: casi nadie hace una sola cosa. Las opciones de las
  * preguntas de rubro suman a agentes concretos y los objetivos suman por
  * etiqueta; `componerColmena` arma con eso una colmena de 4 a 6 agentes más
- * el director. Al final se elige el plan —con Gratis, que deja solo lo
+ * el director. Al final se elige el plan —con Prueba, que deja solo lo
  * básico— y todo sale armado en un WhatsApp.
  *
  * Los planes pagos y sus precios salen de PLANES (oferta.ts).
  */
-import { INTERNET, PLANES, VPN, type L, type Lang } from "./oferta";
+import { INTERNET, PLANES, PROMO, VPN, type L, type Lang } from "./oferta";
 
 /* ── Tipos ───────────────────────────────────────────────────────────── */
 
@@ -27,7 +27,7 @@ export type AgenteHB = {
   corto: L;
   que: L;
   etiquetas: Etiqueta[];
-  /** El que queda encendido con el plan Gratis. */
+  /** El que queda encendido con el plan Prueba. */
   basico?: true;
 };
 
@@ -690,7 +690,7 @@ export function componerColmena(r: RubroHB, resp: Respuestas): AgenteHB[] {
 
 export const PLAN_GRATIS = {
   id: "gratis",
-  nombre: { es: "Gratis", en: "Free" } as L,
+  nombre: { es: "Prueba", en: "Trial" } as L,
   texto: {
     es: "Lo básico: un agente que responde preguntas frecuentes. Sin director, contenido, pauta ni seguimiento.",
     en: "The basics: one agent that answers common questions. No director, content, ads or follow-up.",
@@ -699,8 +699,8 @@ export const PLAN_GRATIS = {
 
 /** El plan que se ofrece primero: más volumen o más coordinación, más arriba. */
 export function planRecomendado(resp: Respuestas): string {
-  if (resp.autonomia === "coordinado" || resp.consultas === "muchas" || resp.equipo === "areas") return "diamante";
-  if (resp.equipo === "solo" && resp.consultas === "pocas") return "plata";
+  if (resp.autonomia === "coordinado" || resp.consultas === "muchas" || resp.equipo === "areas") return "black";
+  if (resp.equipo === "solo" && resp.consultas === "pocas") return "oro";
   return PLANES.find((p) => p.destacado)?.id ?? PLANES[0].id;
 }
 
@@ -714,7 +714,7 @@ export const limpiarCodigo = (v: string) => v.toUpperCase().replace(/\s+/g, "").
 
 export function mensajeColmena(
   lang: Lang,
-  /** `plan` null es Gratis. */
+  /** `plan` null es Prueba. */
   d: { rubro: RubroHB; resp: Respuestas; colmena: AgenteHB[]; plan: { id: string; nombre: string; precio: string } | null; anual: boolean; datos: Datos },
 ): string {
   const t = TEXTOS_HB[lang].msj;
@@ -749,7 +749,7 @@ export function mensajeColmena(
     d.plan
       ? `${EMOJI_PLAN[d.plan.id] ?? "💜"} *${t.plan} ${d.plan.nombre}* · ${d.plan.precio}${d.anual ? ` (${t.anual})` : ""}`
       : `🌱 *${t.plan} ${PLAN_GRATIS.nombre[lang]}* · ${t.soloBasico(basico.nombre[lang])}`,
-    /* El valor agregado viaja con el plan pago; Gratis no lo incluye. */
+    /* El valor agregado viaja con el plan pago; Prueba no lo incluye. */
     d.plan ? `🌎 ${INTERNET.corto[lang]}` : null,
     d.plan ? `🛡️ ${VPN.corto[lang]}` : null,
     d.datos.codigo.trim() ? `🎟️ *${t.codigo}:* ${limpiarCodigo(d.datos.codigo)} (${t.codigoNota})` : null,
@@ -761,7 +761,7 @@ export function mensajeColmena(
     .join("\n");
 }
 
-const EMOJI_PLAN: Record<string, string> = { plata: "🥈", oro: "🥇", diamante: "💎", black: "🖤" };
+const EMOJI_PLAN: Record<string, string> = { oro: "🥇", diamante: "💎", black: "🖤" };
 
 /* ── Textos ──────────────────────────────────────────────────────────── */
 
@@ -785,7 +785,10 @@ export const TEXTOS_HB = {
     activar: "Activar mi colmena",
     planTitulo: "Elegí cómo activarla",
     paraVos: "Para vos",
-    gratisAviso: (n: number, basico: string) => `Con Gratis se apagan ${n} agentes, el director, el internet gratis y la VPN. Te queda solo lo básico: ${basico}.`,
+    promoTitulo: (n: number) => `Primeros ${n} fundadores`,
+    promoHasta: (fecha: string, n: number) => `Promo vigente hasta el ${fecha} o al llegar a ${n} usuarios.`,
+    promoAria: (u: number, n: number, d: number, fecha: string) => `Promo fundadores: ${d}% OFF. Ya son ${u} de los primeros ${n} usuarios. Vale hasta el ${fecha} o al completar el cupo.`,
+    gratisAviso: (n: number, basico: string) => `Con el plan Prueba se apagan ${n} agentes, el director, el internet gratis y la VPN. Te queda solo lo básico: ${basico}.`,
     subir: (plan: string, precio: string) => `Activar todo con ${plan} · ${precio}`,
     pagoOk: "Colmena completa activada",
     experto: "Un experto de Chipiate la revisa con vos antes de arrancar.",
@@ -799,7 +802,7 @@ export const TEXTOS_HB = {
     conectando: "Conectando",
     listoCorto: "¡Listo!",
     armadoTexto: (n: number) => `${n} agentes + 1 director, a la medida de tu negocio`,
-    armadoGratis: (b: string) => `${b}. El resto queda apagado con Gratis.`,
+    armadoGratis: (b: string) => `${b}. El resto queda apagado con el plan Prueba.`,
     datosTitulo: "¿A quién se la mandamos?",
     nombre: "Tu nombre",
     email: "Email (opcional)",
@@ -825,6 +828,7 @@ export const TEXTOS_HB = {
       soloBasico: (b: string) => `solo lo básico: ${b}`,
       quiero: "¡Quiero activarla!",
       quieroGratis: "¡Quiero empezar con lo básico!",
+      promo: (antes: string) => `promo fundadores ${PROMO.descuento}% OFF, antes ${antes}`,
     },
   },
   en: {
@@ -846,7 +850,10 @@ export const TEXTOS_HB = {
     activar: "Activate my hive",
     planTitulo: "Choose how to activate it",
     paraVos: "For you",
-    gratisAviso: (n: number, basico: string) => `With Free, ${n} agents, the director, the free internet and the VPN switch off. You keep only the basics: ${basico}.`,
+    promoTitulo: (n: number) => `First ${n} founders`,
+    promoHasta: (fecha: string, n: number) => `Promo runs until ${fecha} or until we reach ${n} users.`,
+    promoAria: (u: number, n: number, d: number, fecha: string) => `Founders promo: ${d}% OFF. ${u} of the first ${n} users are in. Valid until ${fecha} or until it fills up.`,
+    gratisAviso: (n: number, basico: string) => `With the Trial plan, ${n} agents, the director, the free internet and the VPN switch off. You keep only the basics: ${basico}.`,
     subir: (plan: string, precio: string) => `Turn everything on with ${plan} · ${precio}`,
     pagoOk: "Full hive activated",
     experto: "A Chipiate expert reviews it with you before you start.",
@@ -859,7 +866,7 @@ export const TEXTOS_HB = {
     conectando: "Connecting",
     listoCorto: "Ready!",
     armadoTexto: (n: number) => `${n} agents + 1 director, tailored to your business`,
-    armadoGratis: (b: string) => `${b}. Everything else stays off with Free.`,
+    armadoGratis: (b: string) => `${b}. Everything else stays off with the Trial plan.`,
     datosTitulo: "Where should we send it?",
     nombre: "Your name",
     email: "Email (optional)",
@@ -885,6 +892,7 @@ export const TEXTOS_HB = {
       soloBasico: (b: string) => `basics only: ${b}`,
       quiero: "I'd like to activate it!",
       quieroGratis: "I'd like to start with the basics!",
+      promo: (antes: string) => `founders promo ${PROMO.descuento}% OFF, was ${antes}`,
     },
   },
 } as const;

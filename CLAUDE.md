@@ -38,8 +38,10 @@ inglés, con una página por rubro. Respondé siempre en español.
 - Encabezado: el botón violeta a fucsia cambia de idioma (a la misma página
   en la otra lengua). La píldora dorada es «Empezar» dentro del celular de
   «Armá tu colmena».
-- WhatsApp, precios (Gratis · Plata 19 · Oro 29 · Diamante 99 · Black 199
-  USD/mes) y la etiqueta de Google Ads (`app/layout.tsx`) son los mismos que
+- WhatsApp, precios (Prueba · Oro particular 9 · Diamante PYMES 19 ·
+  BlackVIP Empresas 99 USD/mes, con la promo de fundadores del 50%: sin ella
+  son 18 · 38 · 198; vence el 1/1/2027 o a los 200 usuarios, ver `PROMO` en
+  `app/lib/oferta.ts`) y la etiqueta de Google Ads (`app/layout.tsx`) son los mismos que
   usa la casa, a pedido: los contactos llegan al mismo número.
 - No inventar datos: testimonios, cifras o escasez solo si son reales.
 

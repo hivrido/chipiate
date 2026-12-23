@@ -48,7 +48,7 @@ import {
   type PreguntaHB,
   type Respuestas,
 } from "../lib/arma-colmena";
-import { INTERNET, MESES_ANUAL, PLANES, T, usd, wa, whatsappNumber, type Lang } from "../lib/oferta";
+import { INTERNET, MESES_ANUAL, PLANES, PROMO, T, promoVigente, usd, wa, whatsappNumber, type Lang, type Plan } from "../lib/oferta";
 import { medir } from "../lib/medir";
 import PunyIntro from "./PunyIntro";
 import "../components/ui/boton-flujo.css";
@@ -155,7 +155,13 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
   const plan = gratis ? null : (PLANES.find((p) => p.id === elegido) ?? null);
   const planRec = PLANES.find((p) => p.id === recomendado) ?? PLANES[0];
   const mesDe = (mes: number) => (anual ? Math.round((mes * MESES_ANUAL) / 12) : mes);
-  const precioDe = (mes: number) => `${usd(mesDe(mes), lang)} ${tp.porMes}`;
+  /* La promo de fundadores se mira en el navegador: vence sola el día que
+     termina o al llenarse el cupo. Los precios recién se ven en la pantalla
+     del plan, que nunca se prerenderiza, así que no hay desfasaje. */
+  const [promo] = useState(() => promoVigente());
+  const montoDe = (p: Plan) => mesDe(promo ? p.mes : p.lista);
+  const precioDe = (p: Plan) => `${usd(montoDe(p), lang)} ${tp.porMes}`;
+  const antesDe = (p: Plan) => usd(mesDe(p.lista), lang);
 
   /* Los datos */
   const nombreOk = datos.nombre.trim().length >= 2;
@@ -168,7 +174,9 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
             rubro,
             resp,
             colmena,
-            plan: plan ? { id: plan.id, nombre: plan.nombre[lang], precio: precioDe(plan.mes) } : null,
+            plan: plan
+              ? { id: plan.id, nombre: plan.nombre[lang], precio: promo ? `${precioDe(plan)} (${tx.msj.promo(antesDe(plan))})` : precioDe(plan) }
+              : null,
             anual,
             datos,
           }),
@@ -503,6 +511,7 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
               {/* El título no se ve: el celular no tiene lugar y las monedas se
                   explican solas. Sigue nombrando al grupo y recibe el foco. */}
               <h3 className="ac-h ac-oculto" ref={titulo} tabIndex={-1} id="ac-q-plan">{tx.planTitulo}</h3>
+              {promo ? <Fundadores lang={lang} /> : null}
               {/* Un solo interruptor: cada toque pasa de mensual a anual y vuelve */}
               <button
                 type="button"
@@ -534,11 +543,13 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
                     key={p.id}
                     metal={p.metal}
                     nombre={p.nombre[lang]}
-                    monto={mesDe(p.mes)}
+                    monto={montoDe(p)}
+                    antes={promo ? mesDe(p.lista) : undefined}
+                    segmento={p.segmento[lang]}
                     lang={lang}
                     activa={p.id === elegido}
                     badge={p.id === recomendado ? tx.paraVos : undefined}
-                    etiqueta={`${tp.plan(p.nombre[lang])}, ${precioDe(p.mes)}${anual ? `, ${tp.facturado}` : ""}${p.id === recomendado ? `, ${tx.paraVos}` : ""}`}
+                    etiqueta={`${tp.plan(p.nombre[lang])}, ${precioDe(p)}${anual ? `, ${tp.facturado}` : ""}${p.id === recomendado ? `, ${tx.paraVos}` : ""}`}
                     onElegir={() => setPlanId(p.id)}
                     i={i + 1}
                   />
@@ -552,7 +563,7 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
                   <>
                     <p className="ac-aviso">{tx.gratisAviso(colmena.length - 1, basico?.nombre[lang] ?? "")}</p>
                     <button type="button" className="ac-subir" onClick={() => setPlanId(planRec.id)}>
-                      {tx.subir(planRec.nombre[lang], precioDe(planRec.mes))}
+                      {tx.subir(planRec.nombre[lang], precioDe(planRec))}
                     </button>
                   </>
                 ) : plan ? (
@@ -565,7 +576,7 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
                       {/* El internet gratis va bajo el precio, a la altura de «facturado
                           anual»: en una línea propia, el Black anual no entra en el celular */}
                       <p className="ac-plan-precio">
-                        <span>{precioDe(plan.mes)}</span>
+                        <span>{promo ? <s className="ac-plan-antes">{antesDe(plan)}</s> : null}{precioDe(plan)}</span>
                         <small className="ac-plan-internet"><i aria-hidden="true" />{INTERNET.plan[lang]}</small>
                       </p>
                     </div>
@@ -599,7 +610,7 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
               <p className="ac-resumen">
                 <span>{rubro.nombre[lang]}</span>
                 <span>{tx.conteo(colmena.length)}</span>
-                <span>{gratis ? PLAN_GRATIS.nombre[lang] : plan ? `${plan.nombre[lang]} · ${precioDe(plan.mes)}` : ""}</span>
+                <span>{gratis ? PLAN_GRATIS.nombre[lang] : plan ? `${plan.nombre[lang]} · ${precioDe(plan)}` : ""}</span>
               </p>
               <Campo
                 id="ac-nombre"
@@ -950,11 +961,15 @@ function Armando({
 /* ── Una moneda de plan ── */
 
 function Moneda({
-  metal, nombre, monto, lang, activa, badge, etiqueta, onElegir, i,
+  metal, nombre, segmento, monto, antes, lang, activa, badge, etiqueta, onElegir, i,
 }: {
   metal: string;
   nombre: string;
+  /** Para quién es el plan: particular, pymes, empresas. */
+  segmento?: string;
   monto: number;
+  /** El precio sin la promo, tachado debajo. */
+  antes?: number;
   lang: Lang;
   activa: boolean;
   badge?: string;
@@ -986,7 +1001,43 @@ function Moneda({
         </span>
       </span>
       <span className="ofx-moneda-nombre">{nombre}</span>
+      {segmento ? <span className="ofx-moneda-seg">{segmento}</span> : null}
+      {antes ? <s className="ofx-moneda-antes">USD {antes.toLocaleString(lang === "es" ? "es-AR" : "en-US")}</s> : null}
     </button>
+  );
+}
+
+/* ── La promo de fundadores ──────────────────────────────────────────────
+   El sello del descuento y la cuenta de usuarios en tambores 3D: cada cifra
+   es un cilindro de diez caras que gira hasta su número al aparecer. La
+   barra muestra cuánto del cupo ya se llenó. */
+
+const DIGITOS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+function Fundadores({ lang }: { lang: Lang }) {
+  const tx = TEXTOS_HB[lang];
+  const fecha = PROMO.fecha[lang];
+  return (
+    <div className="ac-promo" role="group" aria-label={tx.promoAria(PROMO.usuarios, PROMO.cupo, PROMO.descuento, fecha)}>
+      <span className="ac-promo-off" aria-hidden="true">
+        {PROMO.descuento}%<small>OFF</small>
+      </span>
+      <div className="ac-promo-cuenta" aria-hidden="true">
+        <p className="ac-promo-tit">{tx.promoTitulo(PROMO.cupo)}</p>
+        <p className="ac-promo-num">
+          {String(PROMO.usuarios).split("").map((c, i) => (
+            <span className="ac-tambor" key={i} style={{ "--n": Number(c), "--i": i } as CSSProperties}>
+              <span className="ac-tambor-rueda">
+                {DIGITOS.map((d) => <i key={d} style={{ "--k": d } as CSSProperties}>{d}</i>)}
+              </span>
+            </span>
+          ))}
+          <span className="ac-promo-cupo">/{PROMO.cupo}</span>
+        </p>
+        <span className="ac-promo-barra"><i style={{ "--p": PROMO.usuarios / PROMO.cupo } as CSSProperties} /></span>
+      </div>
+      <p className="ac-promo-hasta" aria-hidden="true">{tx.promoHasta(fecha, PROMO.cupo)}</p>
+    </div>
   );
 }
 
