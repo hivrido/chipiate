@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * «Se conecta con lo que ya usás» como un sistema solar: Chipiate es
+ * «Lo conectamos con lo que ya usás» como un sistema solar: Chipiate es
  * el sol y cada canal un planeta que orbita en una de tres órbitas inclinadas.
  * De los planetas salen pulsos de datos hacia el centro: todo entra a
  * Chipiate. Del sol salen ondas doradas que cubren el sistema entero: el

@@ -1215,7 +1215,7 @@ export const T = {
       cta: "Pedile algo a Chipiate",
     },
     integEyebrow: "Integraciones",
-    integTitulo: ["Se conecta con", "lo que ya usás"],
+    integTitulo: ["Lo conectamos con", "lo que ya usás"],
     integTexto: "La configuración la hacemos nosotros.",
     integUniverso: {
       ayuda: "Pasá el puntero o tocá un planeta",
@@ -1416,7 +1416,7 @@ export const T = {
       cta: "Ask Chipiate",
     },
     integEyebrow: "Integrations",
-    integTitulo: ["Works with the tools", "you already use"],
+    integTitulo: ["We connect it to the tools", "you already use"],
     integTexto: "We handle the setup.",
     integUniverso: {
       ayuda: "Hover or tap a planet",
