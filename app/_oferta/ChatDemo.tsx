@@ -75,6 +75,7 @@ export default function ChatDemo({ lang, chat, rubro }: { lang: Lang; chat: Conv
 
         {/* 2 · La pieza para aprobar: real, como foto de WhatsApp, o dibujada */}
         <div className={`ofx-burbuja${"src" in pieza ? " is-foto" : ""}`} style={v({ "--d": 2.4 })}>
+          <p className="ofx-remite"><b>{u.agente}</b><i>{u.ia}</i></p>
           <p>{u.listo}</p>
           {"src" in pieza ? (
             // eslint-disable-next-line @next/next/no-img-element -- el sitio sirve las imágenes sin optimizar: el archivo ya viene a su tamaño
@@ -95,11 +96,11 @@ export default function ChatDemo({ lang, chat, rubro }: { lang: Lang; chat: Conv
         <div className="ofx-escribe" style={v({ "--d": 5 })} aria-hidden="true"><i /><i /><i /></div>
 
         {/* 4 · Publicado */}
-        <div className="ofx-burbuja" style={v({ "--d": 5.9 })}><p>{chat.publicado[lang]}</p></div>
+        <div className="ofx-burbuja" style={v({ "--d": 5.9 })}><p className="ofx-remite"><b>{u.agente}</b><i>{u.ia}</i></p><p>{chat.publicado[lang]}</p></div>
 
         {/* 5 · Más tarde, el aviso */}
         <p className="ofx-chat-sep" style={v({ "--d": 7.1 })}><span>{u.masTarde}</span></p>
-        <div className="ofx-burbuja is-aviso" style={v({ "--d": 7.6 })}><p>{chat.aviso[lang]}</p></div>
+        <div className="ofx-burbuja is-aviso" style={v({ "--d": 7.6 })}><p className="ofx-remite"><b>{u.agente}</b><i>{u.ia}</i></p><p>{chat.aviso[lang]}</p></div>
 
         {/* 6 · El cobro, ya en marcha */}
         {chat.cobro ? (

@@ -432,6 +432,9 @@ export const TEXTOS_EXPLICADO = {
       enLinea: "en línea",
       vos: "Vos",
       transcripcion: "Transcripción",
+      /* El remitente de las respuestas: que se lea que contesta un agente de IA, no una persona. */
+      agente: "Agente Puny",
+      ia: "IA",
       listo: "Listo, te preparé esto para aprobar:",
       tuMarca: "Tu marca",
       dale: "Dale 👍",
@@ -473,6 +476,8 @@ export const TEXTOS_EXPLICADO = {
       enLinea: "online",
       vos: "You",
       transcripcion: "Transcript",
+      agente: "Puny Agent",
+      ia: "AI",
       listo: "Done, here's something for you to approve:",
       tuMarca: "Your brand",
       dale: "Go ahead 👍",
