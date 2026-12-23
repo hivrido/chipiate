@@ -620,6 +620,13 @@
 @media (max-width: 1024px) {
   .ofx-hero-grid { grid-template-columns: minmax(0, 1fr); }
 }
+/* En escritorio el celular entra entero de entrada: poco aire arriba del hero
+   y el teléfono a la altura de la pantalla, entre 560 y 640 px (lo que no
+   entra en un paso se desplaza adentro de la pantalla del celular). */
+@media (min-width: 1025px) {
+  .ofx-hero { padding-top: clamp(18px, 3vh, 32px); }
+  .ofx-hero-grid .ac { height: clamp(560px, calc(100svh - var(--header-h) - clamp(18px, 3vh, 32px) - 16px), 640px); }
+}
 
 /* Las anclas del menú y del pie: al saltar a una sección, el título queda
    debajo del header fijo y no tapado por él. */

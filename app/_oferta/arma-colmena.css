@@ -1420,48 +1420,20 @@ button.ac-nodo:focus-visible { outline: 2px solid var(--violet-light); outline-o
   .ofx-moneda-nombre { font-size: 0.46rem; letter-spacing: 0.04em; }
 }
 
-/* La cucarda de garantía, al lado de Puny en el inicio: un sello dorado de
-   borde dentado con el volumen del panel (canto de sombras apiladas). */
-.ac-intro-cabeza { position: relative; display: grid; justify-items: center; width: 100%; }
-.ac-intro .ac-garantia { position: absolute; top: 50%; left: calc(50% + 80px); margin: 0; translate: 0 -54%; }
-.ac-garantia-sello {
-  position: relative;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  width: 92px;
-  aspect-ratio: 1;
-  text-align: center;
-  color: #1a1206;
-  transform: rotate(-9deg);
-  filter: drop-shadow(0 2px 0 #7a5a1c) drop-shadow(0 4px 0 #4a3412) drop-shadow(0 12px 14px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 18px rgba(232, 201, 122, 0.3));
+/* La garantía, como línea de texto al pie del contador. */
+.ac-promo .ac-garantia {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 2px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #f3dc9a;
 }
-.ac-garantia-sello::before,
-.ac-garantia-sello::after { content: ""; position: absolute; z-index: -1; }
-.ac-garantia-sello::before {
-  inset: 0;
-  clip-path: polygon(50.0% 0.0%, 55.9% 5.4%, 62.9% 1.7%, 67.2% 8.4%, 75.0% 6.7%, 77.4% 14.3%, 85.4% 14.6%, 85.7% 22.6%, 93.3% 25.0%, 91.6% 32.8%, 98.3% 37.1%, 94.6% 44.1%, 100.0% 50.0%, 94.6% 55.9%, 98.3% 62.9%, 91.6% 67.2%, 93.3% 75.0%, 85.7% 77.4%, 85.4% 85.4%, 77.4% 85.7%, 75.0% 93.3%, 67.2% 91.6%, 62.9% 98.3%, 55.9% 94.6%, 50.0% 100.0%, 44.1% 94.6%, 37.1% 98.3%, 32.8% 91.6%, 25.0% 93.3%, 22.6% 85.7%, 14.6% 85.4%, 14.3% 77.4%, 6.7% 75.0%, 8.4% 67.2%, 1.7% 62.9%, 5.4% 55.9%, 0.0% 50.0%, 5.4% 44.1%, 1.7% 37.1%, 8.4% 32.8%, 6.7% 25.0%, 14.3% 22.6%, 14.6% 14.6%, 22.6% 14.3%, 25.0% 6.7%, 32.8% 8.4%, 37.1% 1.7%, 44.1% 5.4%);
-  background: conic-gradient(from 210deg, #b8892e, #f7e3a3, #d4a94c, #fff3c8, #b8892e, #e8c97a, #b8892e);
-}
-.ac-garantia-sello::after {
-  inset: 11%;
-  border-radius: 50%;
-  border: 1.5px dashed rgba(26, 18, 6, 0.45);
-  background: radial-gradient(circle at 35% 28%, #fff5d2, #edcf82 55%, #c99a3e);
-  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.7), inset 0 -3px 6px rgba(90, 60, 10, 0.45);
-}
-.ac-garantia-sello b { font-family: var(--font-display); font-size: 1.02rem; font-weight: 900; line-height: 1; letter-spacing: 0.02em; }
-.ac-garantia-sello span { margin-top: 3px; font-size: 0.56rem; font-weight: 800; line-height: 1; letter-spacing: 0.12em; text-transform: uppercase; }
-.ac-garantia-sello small { max-width: 62px; margin-top: 2px; font-size: 0.5rem; font-weight: 600; line-height: 1.1; color: rgba(26, 18, 6, 0.78); }
-@media (prefers-reduced-motion: no-preference) {
-  .ac-garantia-sello { animation: ac-garantia 4.2s ease-in-out infinite; }
-}
-@keyframes ac-garantia { 0%, 100% { transform: rotate(-9deg) scale(1); } 50% { transform: rotate(-4deg) scale(1.05); } }
+.ac-garantia svg { flex: none; width: 15px; height: 15px; fill: rgba(232, 201, 122, 0.16); stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 480px) {
-  .ac-intro .ac-garantia { left: auto; right: -6px; }
   .ac-promo .ac-cd-bar { letter-spacing: 0.1em; white-space: nowrap; }
-  .ac-garantia-sello { width: 74px; }
-  .ac-garantia-sello b { font-size: 0.86rem; }
-  .ac-garantia-sello span { font-size: 0.48rem; }
-  .ac-garantia-sello small { max-width: 54px; font-size: 0.44rem; }
 }

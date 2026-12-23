@@ -421,10 +421,7 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
         <div className={`ac-cuerpo is-${pant.id}`} key={paso} data-dir={dir} ref={cuerpo}>
           {pant.id === "intro" ? (
             <div className="ac-intro">
-              <div className="ac-intro-cabeza">
-                <PunyIntro />
-                <Garantia lang={lang} />
-              </div>
+              <PunyIntro />
               <h3 className="ac-h" ref={titulo} tabIndex={-1}>{tx.introTitulo}</h3>
               <button type="button" className="ac-cta ac-cta-play" onClick={empezar}>
                 <span className="ac-play-ico" aria-hidden="true">
@@ -1046,6 +1043,10 @@ function Fundadores({ lang }: { lang: Lang }) {
         <span className="ac-promo-barra"><i style={{ "--p": PROMO.usuarios / PROMO.cupo } as CSSProperties} /></span>
       </div>
       <Regresiva lang={lang} />
+      <p className="ac-garantia">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4.5 5.4v6.1c0 4.6 3.2 8.6 7.5 10 4.3-1.4 7.5-5.4 7.5-10V5.4z" /><path d="m8.6 12.2 2.4 2.4 4.6-4.8" /></svg>
+        {tx.garantia}
+      </p>
     </div>
   );
 }
@@ -1118,21 +1119,6 @@ function Regresiva({ lang }: { lang: Lang }) {
         </div>
       </div>
     </div>
-  );
-}
-
-/* ── La cucarda de garantía, al lado de Puny ── */
-
-function Garantia({ lang }: { lang: Lang }) {
-  const tx = TEXTOS_HB[lang];
-  return (
-    <p className="ac-garantia" role="img" aria-label={tx.garAria}>
-      <span className="ac-garantia-sello" aria-hidden="true">
-        <b>{tx.garDias}</b>
-        <span>{tx.garTit}</span>
-        <small>{tx.garSub}</small>
-      </span>
-    </p>
   );
 }
 
