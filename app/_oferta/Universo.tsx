@@ -239,7 +239,7 @@ export default function Universo({ lang }: { lang: Lang }) {
           </>
         ) : null}
       </div>
-      <p className="ofx-uni-internet"><i aria-hidden="true" />{INTERNET.corto[lang]}</p>
+      <p className="ofx-uni-internet"><i aria-hidden="true" /><span>{INTERNET.corto[lang]}</span></p>
       <p className="ofx-uni-ayuda" aria-hidden="true">{u.ayuda}</p>
     </div>
   );

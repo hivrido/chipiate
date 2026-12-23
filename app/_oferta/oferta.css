@@ -327,6 +327,13 @@
   color: var(--gold-light);
   white-space: nowrap;
 }
+/* La tipografía display deja más aire arriba que abajo: sin recorte, las
+   mayúsculas quedaban bajas dentro de la píldora. La línea se recorta a la
+   altura de las mayúsculas y queda centrada con el globo. */
+.ofx-uni-internet span { display: block; line-height: 1; text-box: trim-both cap alphabetic; }
+/* `.ofx p` anula el relleno de abajo de todo párrafo: sin esto la píldora
+   quedaba sin aire abajo y el texto, corrido hacia el borde inferior. */
+.ofx .ofx-uni-internet { padding-bottom: var(--uni-int-pb, 8px); }
 .ofx-uni-internet i {
   flex: none; width: 16px; height: 16px;
   background: currentColor;
@@ -345,12 +352,12 @@
   .ofx-uni-ficha { left: 14px; right: 14px; bottom: 14px; min-width: 0; max-width: none; }
   .ofx-uni-ayuda { left: 0; right: 0; bottom: 14px; text-align: center; }
   .ofx-uni-ficha.is-visible ~ .ofx-uni-ayuda { opacity: 0; }
-  .ofx-uni-internet { left: 50%; top: 14px; translate: -50% 0; gap: 8px; padding: 7px 13px 7px 9px; font-size: 0.6rem; letter-spacing: 0.12em; }
+  .ofx-uni-internet { left: 50%; top: 14px; translate: -50% 0; gap: 8px; padding: 7px 13px 7px 9px; font-size: 0.6rem; --uni-int-pb: 7px; letter-spacing: 0.12em; }
 }
 /* Por debajo de 360 px, «Internet gratis en todo el mundo» no entra en la caja
    del universo: el cartel se compacta. */
 @media (max-width: 359px) {
-  .ofx-uni-internet { gap: 6px; padding: 6px 11px 6px 8px; font-size: 0.56rem; letter-spacing: 0.06em; }
+  .ofx-uni-internet { gap: 6px; padding: 6px 11px 6px 8px; font-size: 0.56rem; --uni-int-pb: 6px; letter-spacing: 0.06em; }
   .ofx-uni-internet i { width: 14px; height: 14px; }
 }
 @media (prefers-reduced-motion: no-preference) {
