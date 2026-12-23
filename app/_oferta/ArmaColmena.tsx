@@ -512,7 +512,6 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
               {/* El título no se ve: el celular no tiene lugar y las monedas se
                   explican solas. Sigue nombrando al grupo y recibe el foco. */}
               <h2 className="ac-h ac-oculto" ref={titulo} tabIndex={-1} id="ac-q-plan">{tx.planTitulo}</h2>
-              {promo ? <Fundadores lang={lang} /> : null}
               {/* Un solo interruptor: cada toque pasa de mensual a anual y vuelve */}
               <button
                 type="button"
