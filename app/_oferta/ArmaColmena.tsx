@@ -556,8 +556,6 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
                 ))}
               </div>
 
-              <Tira colmena={colmena} apagada={gratis} />
-
               <div className={`ac-plan${gratis ? " is-gratis" : ` is-${plan?.metal}`}`} aria-live="polite">
                 {gratis ? (
                   <>
@@ -583,9 +581,6 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
                     <p className="ac-ok">{tx.pagoOk}</p>
                     <p className="ac-texto">{tx.experto}</p>
                     {plan.agentes === "todos" ? <p className="ac-texto">{plan.texto[lang]}</p> : null}
-                    <p className="ac-incluye">
-                      <b>{tp.todosIncluyen}:</b> {tp.limites.join(" · ")}. {tp.herramientas}
-                    </p>
                   </>
                 ) : null}
               </div>
@@ -809,23 +804,6 @@ function Mapa({
             <span>{a.corto[lang]}</span>
           </span>
         </button>
-      ))}
-    </div>
-  );
-}
-
-/* ── La tira del plan: la misma colmena en una fila de panal, con el director
-   al medio. Con Gratis se apagan todos menos el básico, uno detrás de otro. */
-
-function Tira({ colmena, apagada }: { colmena: AgenteHB[]; apagada: boolean }) {
-  const mitad = Math.ceil(colmena.length / 2);
-  const fila = [...colmena.slice(0, mitad), null, ...colmena.slice(mitad)];
-  return (
-    <div className={`ac-tira${apagada ? " is-apagada" : ""}`} style={{ "--n": fila.length } as CSSProperties} aria-hidden="true">
-      {fila.map((a, i) => (
-        <span key={a?.id ?? DIRECTOR.id} className="ac-nodo" style={{ "--i": i, "--y": i % 2 } as CSSProperties}>
-          <span className={`ac-hex${a ? (a.basico ? " is-basico" : "") : " is-director"}${apagada && !a?.basico ? " is-off" : ""}`} />
-        </span>
       ))}
     </div>
   );
