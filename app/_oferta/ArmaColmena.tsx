@@ -415,17 +415,12 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
               <PunyIntro />
               <p className="ac-eyebrow">{tx.introEyebrow}</p>
               <h3 className="ac-h" ref={titulo} tabIndex={-1}>{tx.introTitulo}</h3>
-              <p className="ac-texto">{tx.introTexto}</p>
-              <ul className="ac-puntos">
-                {tx.introPuntos.map((x) => <li key={x}>{x}</li>)}
-              </ul>
               <button type="button" className="ac-cta ac-cta-play" onClick={empezar}>
                 <span className="ac-play-ico" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" /></svg>
                 </span>
                 <span className="ac-play-txt">{tx.empezar}</span>
               </button>
-              <p className="ac-intro-planes">{tx.introPlanes}</p>
             </div>
           ) : null}
 

@@ -221,31 +221,8 @@
 .ac-puny canvas { display: block; width: 100%; height: 100%; }
 /* El lienzo del motor, encima del 2D, que queda tapado. */
 .ac-puny .ac-puny-gl { position: absolute; inset: 0; }
-.ac-intro .ac-texto { margin: 4px 0 10px; }
-.ac-puntos { display: grid; gap: 7px; margin: 4px 0 20px; padding: 0; list-style: none; text-align: left; }
-.ac-puntos li {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.86);
-}
-.ac-puntos li::before {
-  content: "";
-  flex: none;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--ac-grad) padding-box;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm-1.6 15.6-4.3-4.3 1.6-1.6 2.7 2.7 6-6 1.6 1.6-7.6 7.6Z'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm-1.6 15.6-4.3-4.3 1.6-1.6 2.7 2.7 6-6 1.6 1.6-7.6 7.6Z'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-.ac-intro-planes {
-  margin-top: 12px;
-  font-size: 0.74rem;
-  letter-spacing: 0.02em;
-  color: var(--ofx-tenue, rgba(255, 255, 255, 0.58));
-}
+/* Sin texto debajo, el título deja aire antes de «Empezar». */
+.ac-intro .ac-h { margin-bottom: 18px; }
 
 /* ── Botón principal y secundario ── */
 .ac-pie { padding: 10px 18px 18px; }
@@ -485,7 +462,6 @@
 .ac-campo input:focus { outline: none; border-color: rgba(195, 139, 255, 0.7); box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.28); }
 
 .ac-datos { display: grid; gap: 4px; }
-.ac-datos .ac-texto { margin-bottom: 4px; }
 .ac-resumen { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .ac-resumen span {
   padding: 4px 10px;
