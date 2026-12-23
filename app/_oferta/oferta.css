@@ -339,7 +339,8 @@
   .ofx-uni { height: 620px; border-radius: 22px; margin-top: 36px; }
   .ofx-uni-sol { width: 96px; height: 96px; margin: -48px 0 0 -48px; }
   .ofx-uni-sol .hv-logo { width: 70px; }
-  .ofx-uni-planetas button { padding: 5px 9px 5px 6px; gap: 6px; font-size: 0.66rem; }
+  /* 24 px de alto como mínimo: el área táctil que piden las pautas de accesibilidad. */
+  .ofx-uni-planetas button { min-height: 24px; padding: 5px 9px 5px 6px; gap: 6px; font-size: 0.66rem; }
   .ofx-uni-planetas i { width: 10px; height: 10px; }
   .ofx-uni-ficha { left: 14px; right: 14px; bottom: 14px; min-width: 0; max-width: none; }
   .ofx-uni-ayuda { left: 0; right: 0; bottom: 14px; text-align: center; }

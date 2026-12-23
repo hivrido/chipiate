@@ -63,7 +63,7 @@ function Pieza({ p, i }: { p: PiezaOferta; i: number }) {
         ) : null}
       </div>
 
-      <h4 className="svx-titulo">{p.titulo}</h4>
+      <h3 className="svx-titulo">{p.titulo}</h3>
       <p className="svx-desc">{p.texto}</p>
 
       {p.tags?.length ? (

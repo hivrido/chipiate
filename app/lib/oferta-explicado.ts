@@ -42,7 +42,12 @@ export type PiezaDibujada = { titulo: L; detalle: L };
  * ancho: en el chat se ve a menos de 300). Y si cambia, cambia su nombre:
  * /images se cachea un año.
  */
-export type PiezaReal = { src: string; ancho: number; alto: number; alt: L };
+/**
+ * Una imagen real. `anchos`, si está, lista las copias más chicas que hay al
+ * lado del archivo (`nombre-320.webp`, `nombre-480.webp`): el navegador elige
+ * la que alcanza para la pantalla y no baja la grande de más.
+ */
+export type PiezaReal = { src: string; ancho: number; alto: number; anchos?: number[]; alt: L };
 
 /* ── La semana, antes y después ──────────────────────────────────────── */
 
@@ -61,6 +66,7 @@ const ESTETICA_CHAT: Conversacion = {
     src: "/images/agentes/sindy-ultimos-turnos.webp",
     ancho: 640,
     alto: 800,
+    anchos: [320, 480],
     alt: {
       es: "Flyer de Sindy Estética Integral: «Últimos turnos. Reservá tu horario: 18 o 19 hs». Estética, belleza y bienestar.",
       en: "Flyer for Sindy Estética Integral: “Last appointments. Book your slot: 6 or 7 pm.” Beauty, aesthetics and wellness.",

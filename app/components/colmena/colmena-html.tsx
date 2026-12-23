@@ -131,14 +131,14 @@ function PanalSvg({ p, clase }: { p: Panal; clase: string }) {
           <g key={a.id} transform={`translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`} style={vars}>
             <g className="hh-col-despliegue">
               <g className="hh-col-celda">
-                <g className="hh-col-nodo" role="button" tabIndex={0} data-lumen="off" aria-pressed="false" aria-label={`Agente de ${a.label}`} data-i={i}>
+                <g className="hh-col-nodo" role="button" tabIndex={0} data-lumen="off" aria-pressed="false" aria-label={`${a.label}: ver cómo funciona este agente`} data-i={i}>
                   <polygon points={hexagono(0, 0, HEX)} className="hh-col-nodo-hex" />
                   <polygon points={hexagono(0, 0, HEX)} className="hh-col-nodo-onda" />
                   <polygon points={hexagono(0, 0, HEX)} pathLength={100} className="hh-col-nodo-traza" />
                   <polygon points={hexagono(0, 0, HEX * 0.8)} className="hh-col-nodo-eco" />
                   <circle cy={-17} r="3" className="hh-col-nodo-punto" />
                   <text y={9} className="hh-col-nodo-t">{a.label}</text>
-                  <text y={24} className="hh-col-nodo-n">{String(i + 1).padStart(2, "0")}</text>
+                  <text y={24} className="hh-col-nodo-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</text>
                 </g>
               </g>
             </g>
@@ -188,7 +188,7 @@ export function Colmena() {
           <span data-f="rot" />
           <button type="button" className="hh-colmena-cerrar" data-cerrar aria-label="Cerrar">×</button>
         </div>
-        <h4 data-f="headline" />
+        <h3 data-f="headline" />
         <p className="hh-colmena-desc" data-f="desc" />
         <div className="hh-colmena-dato">
           <div>

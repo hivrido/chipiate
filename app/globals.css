@@ -4480,3 +4480,14 @@ body:has(.fixed-column) { --col-w: 320px; }
   .tw-ficha-cuerpo, .tw-punto.is-on::after { animation: none; }
   .tw-escenario, .tw-ficha { opacity: 1; transform: none; transition: none; }
 }
+
+/* Bloques lejos de la pantalla (PausaFuera.tsx): sus animaciones CSS quedan
+   en pausa hasta que se acercan, en vez de recalcularse en cada cuadro. */
+.is-quieto,
+.is-quieto::before,
+.is-quieto::after,
+.is-quieto *,
+.is-quieto *::before,
+.is-quieto *::after {
+  animation-play-state: paused !important;
+}
