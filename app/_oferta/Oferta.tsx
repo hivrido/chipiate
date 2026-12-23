@@ -407,9 +407,9 @@ export function PaginaOferta({ lang }: { lang: Lang }) {
     <div className="ofx" lang={lang}>
       <Medicion />
       <Hero {...p} titulo={t.heroTitulo} texto={t.heroTexto} />
+      <Cinta lang={lang} />
       <AsiSeUsa lang={lang} datos={EXPLICADO_GENERAL} rubro="general" />
       <Semana lang={lang} datos={EXPLICADO_GENERAL} rubro="general" />
-      <Cinta lang={lang} />
       <Asistente {...p} />
       <ComoFunciona {...p} />
       <Oferta {...p} />
@@ -438,9 +438,9 @@ export function PaginaRubro({ lang, rubro }: { lang: Lang; rubro: Rubro }) {
         texto={rubro.subtitulo[lang]}
         pagina={rubro.slug}
       />
+      <Cinta lang={lang} />
       <AsiSeUsa lang={lang} datos={explicado} rubro={rubro.slug} />
       <Semana lang={lang} datos={explicado} rubro={rubro.slug} />
-      <Cinta lang={lang} />
       <Asistente {...p} />
 
       <section className="ofx-sec" aria-label={rubro.nombre[lang]}>
