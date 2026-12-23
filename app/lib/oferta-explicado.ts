@@ -426,7 +426,7 @@ export const TEXTOS_EXPLICADO = {
     uso: {
       eyebrow: "Así se usa",
       titulo: ["Le mandás un audio.", "Del resto, despreocupate."],
-      eje: "Es como tener una asistente: le mandás un audio por WhatsApp y ella diseña, publica, contesta, agenda y cobra. Vos solo decís «dale».",
+      eje: "Es como tener un asistente que nunca duerme: le mandás un audio por WhatsApp y el Agente Puny diseña, publica, contesta, agenda y cobra. Vos solo decís «dale».",
       nota: "Los agentes de IA y el equipo de Chipiate hacen el trabajo; vos aprobás desde tu WhatsApp.",
       contacto: "Chipiate",
       enLinea: "en línea",
@@ -470,7 +470,7 @@ export const TEXTOS_EXPLICADO = {
     uso: {
       eyebrow: "How it works for you",
       titulo: ["Send a voice note.", "Don't worry about the rest."],
-      eje: "It's like having an assistant: you send a voice note on WhatsApp and she designs, posts, replies, books and collects. All you say is “go ahead.”",
+      eje: "It's like having an assistant that never sleeps: you send a voice note on WhatsApp and the Puny Agent designs, posts, replies, books and collects. All you say is “go ahead.”",
       nota: "Chipiate's AI agents and team do the work; you approve it from your WhatsApp.",
       contacto: "Chipiate",
       enLinea: "online",
