@@ -102,6 +102,10 @@ npm run lint
   un shader a 30 cuadros y resolución contenida que se carga con la página ya
   lista; el respaldo es un degradado en `immersive.css`. El panal (`Hive.tsx` +
   `hive-gl.ts`) va en la sección de abajo, «Así se usa», con la misma lógica.
+- Navidad (`app/components/navidad/`, fechas y saludos en `app/lib/navidad.ts`):
+  del 1/12 al 6/1, en las portadas, el árbol de luces una vez por día; en los
+  rubros, solo nieve. Puny lleva gorro. Se prende y se apaga sola; con
+  `?navidad` en la dirección se ve siempre.
 - Lumen (`app/components/immersive/lumen.ts`): la luz de los botones, un solo
   contexto WebGL. El `:hover` de un botón nuevo se escribe con `.lumen-pulso`.
 - `app/components/layout/Pie.tsx` (componente) y `movimiento-pie.ts` (su

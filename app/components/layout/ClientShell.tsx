@@ -4,6 +4,7 @@ import Loader from "./Loader";
 import Cursor from "../ui/Cursor";
 import SmoothScroll from "../ui/SmoothScroll";
 import WhatsAppBtn from "../ui/WhatsAppBtn";
+import Navidad from "../navidad/Navidad";
 import type { Lang } from "../../lib/oferta";
 
 /**
@@ -31,6 +32,7 @@ export default function ClientShell({
       <Cursor />
       {preloader && <Loader lang={lang} onDone={handleDone} />}
       <WhatsAppBtn />
+      <Navidad lang={lang} />
       <div id="main" className="visible">
         {children}
       </div>

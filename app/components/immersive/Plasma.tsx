@@ -31,7 +31,7 @@ export default function Plasma() {
     let visible = false;
     let asked = false;
     let cancelIdle = () => {};
-    const sync = () => scene?.setRunning(visible && !document.hidden);
+    const sync = () => scene?.setRunning(visible && !document.hidden && !document.documentElement.classList.contains("con-telon"));
 
     const boot = async () => {
       if (dead || scene) return;
@@ -56,12 +56,15 @@ export default function Plasma() {
     });
     io.observe(el);
     document.addEventListener("visibilitychange", sync);
+    /* Tapado por el telón de Navidad, no hace falta dibujar. */
+    addEventListener("chipiate:telon", sync);
 
     return () => {
       dead = true;
       cancelIdle();
       io.disconnect();
       document.removeEventListener("visibilitychange", sync);
+      removeEventListener("chipiate:telon", sync);
       scene?.dispose();
     };
   }, []);

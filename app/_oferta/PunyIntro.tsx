@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { deviceTier } from "../components/immersive/quality";
 import { AGENTES_MASCOTA } from "../lib/agentes-mascotas";
+import GorroPuny from "../components/navidad/GorroPuny";
 import type { CharParams, GlossRenderer } from "../components/ui/mascot-gloss";
 
 /**
@@ -179,6 +180,7 @@ export default function PunyIntro() {
   return (
     <div className="ac-puny" aria-hidden="true" onPointerDown={() => rebote.current()}>
       <canvas ref={cv} />
+      <GorroPuny />
     </div>
   );
 }
