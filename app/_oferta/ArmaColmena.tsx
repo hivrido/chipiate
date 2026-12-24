@@ -48,7 +48,8 @@ import {
   type PreguntaHB,
   type Respuestas,
 } from "../lib/arma-colmena";
-import { INTERNET, MESES_ANUAL, PLANES, PROMO, T, promoVigente, usd, wa, whatsappNumber, type Lang, type Plan } from "../lib/oferta";
+import { INTERNET, MESES_ANUAL, PLANES, PROMO, T, usd, wa, whatsappNumber, type Lang, type Plan } from "../lib/oferta";
+import { usePromo } from "./usePromo";
 import { medir } from "../lib/medir";
 import PunyIntro from "./PunyIntro";
 import "../components/ui/boton-flujo.css";
@@ -159,7 +160,7 @@ export default function ArmaColmena({ lang, pagina }: { lang: Lang; pagina?: str
      termina o al llenarse el cupo. El contador ya se ve en el inicio, que sí
      se prerenderiza: el HTML sale con el cupo (igual en servidor y cliente) y
      al hidratar se suma la fecha, sin desfasaje. */
-  const promo = useSyncExternalStore(sinCambios, promoAhora, promoEnHtml);
+  const promo = usePromo();
   /* Un link de referido (?ref=, ?codigo= o ?cupon=) trae el código y completa
      el campo. Se lee de la URL al hidratar (el HTML prerenderizado no la
      conoce), sin pasar por un efecto. */
@@ -1003,8 +1004,6 @@ const codigoDeLaUrl = () => {
   return c ? limpiarCodigo(c) : "";
 };
 const sinCodigo = () => "";
-const promoAhora = () => promoVigente();
-const promoEnHtml = () => PROMO.usuarios < PROMO.cupo;
 
 /* ── La promo de fundadores ──────────────────────────────────────────────
    El sello del descuento y la cuenta de usuarios en tambores 3D: cada cifra

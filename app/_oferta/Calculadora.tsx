@@ -9,6 +9,7 @@
  * `calculator_used` se mide una vez por visita, al primer cambio.
  */
 import { useId, useRef, useState } from "react";
+import { usePromo } from "./usePromo";
 import { medir } from "../lib/medir";
 import { PLANES, T, usd, wa, whatsappNumber, type Lang } from "../lib/oferta";
 import { CALCULADORA, TEXTOS_EXPLICADO, cuentaTiempo } from "../lib/oferta-explicado";
@@ -23,9 +24,10 @@ export default function Calculadora({ lang }: { lang: Lang }) {
   const [precio, setPrecio] = useState(String(CALCULADORA.precioServicio));
   const [planId, setPlanId] = useState((PLANES.find((p) => p.destacado) ?? PLANES[0]).id);
   const usada = useRef(false);
+  const promo = usePromo();
 
   const plan = PLANES.find((p) => p.id === planId) ?? PLANES[0];
-  const { horasMes, servicios } = cuentaTiempo(numero(horas), numero(precio), plan.mes);
+  const { horasMes, servicios } = cuentaTiempo(numero(horas), numero(precio), promo ? plan.mes : plan.lista);
   const href = wa(whatsappNumber, TEXTOS_EXPLICADO[lang].empezar(plan.nombre[lang]));
 
   const cambio = (fn: (x: string) => void) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
@@ -55,7 +57,7 @@ export default function Calculadora({ lang }: { lang: Lang }) {
           <select id={`${id}-pl`} value={planId} onChange={cambio(setPlanId)}>
             {PLANES.map((p) => (
               <option key={p.id} value={p.id}>
-                {tp.plan(p.nombre[lang])} · {usd(p.mes, lang)} {tp.porMes}
+                {tp.plan(p.nombre[lang])} · {usd(promo ? p.mes : p.lista, lang)} {tp.porMes}
               </option>
             ))}
           </select>

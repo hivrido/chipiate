@@ -472,8 +472,9 @@ export const MESES_ANUAL = 10;
 /**
  * Promo de fundadores: 50% en los planes para los primeros 200 usuarios,
  * hasta el 1/1/2027 o hasta llenar el cupo, lo que pase primero. `usuarios`
- * se actualiza a mano. En «Armá tu colmena» la promo vence sola (se mira en
- * el navegador); el resto de la página muestra `mes` hasta el próximo build.
+ * se actualiza a mano. La promo vence sola en «Armá tu colmena» y en la
+ * calculadora (`usePromo`, en el navegador); los datos para buscadores
+ * (seo.ts) se actualizan en el próximo build.
  */
 export const PROMO = {
   descuento: 50,
