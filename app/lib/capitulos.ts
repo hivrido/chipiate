@@ -27,6 +27,6 @@ export const CAPITULOS: Capitulo[] = [
     cuerpo:
       "Colmenas de agentes IA que operan solas: atienden consultas, califican interesados, ejecutan procesos y reportan a escala. Conectados a tu CRM, tus campañas y tus canales de comunicación, trabajando mientras dormís. Es PUNY, el motor que corre dentro de Chipiate, adaptado a tu negocio.",
     tags: ["Multi-agente", "CRM", "Autónomo", "24/7"],
-    acento: "#39FF88",
+    acento: "#b026ff",
   },
 ];
