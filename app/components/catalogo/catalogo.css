@@ -404,10 +404,10 @@
 /* Con el modal abierto, el botón flotante de WhatsApp no tapa su CTA */
 html.cr-con-modal .wa-btn { opacity: 0; pointer-events: none; }
 
-/* En el teléfono el modal es una hoja que sube desde abajo */
+/* En el teléfono el modal va centrado, con el mismo aire arriba y abajo */
 @media (max-width: 640px) {
-  .cr-velo { place-items: end stretch; padding: 0; }
-  .cr-modal { width: 100%; max-height: 92vh; border-radius: 24px 24px 0 0; }
+  .cr-velo { padding: 20px 12px; }
+  .cr-modal { width: 100%; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); border-radius: 24px; }
   .cr-modal-cab { flex-wrap: wrap; gap: 14px; }
   .cr-icono.is-grande { width: 52px; height: 52px; border-radius: 16px; }
   .cr-modal-nav { order: -1; width: 100%; justify-content: flex-end; }

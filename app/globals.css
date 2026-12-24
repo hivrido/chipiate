@@ -4491,3 +4491,6 @@ body:has(.fixed-column) { --col-w: 320px; }
 .is-quieto *::after {
   animation-play-state: paused !important;
 }
+
+/* Títulos y textos que esperan su entrada (Aparece.tsx) */
+[data-ap="espera"] { opacity: 0 !important; }

@@ -13,6 +13,7 @@ import { PLANES, demoWhatsappNumber, wa, whatsappNumber, type Lang } from "../li
 import { TEXTOS_EXPLICADO, type Explicado, type Icono } from "../lib/oferta-explicado";
 import ChatDemo from "./ChatDemo";
 import Calculadora from "./Calculadora";
+import FichaSemana from "./FichaSemana";
 import "./explicado.css";
 
 const Flecha = () => (
@@ -78,22 +79,22 @@ export function Semana({ lang, datos, rubro }: { lang: Lang; datos: Explicado; r
       <div className="section-container">
         <SectionTitle id="ofx-sem-t" eyebrow={s.eyebrow} lines={[...s.titulo]} />
         <div className="ofx-sem" style={{ "--filas": filas.length } as React.CSSProperties}>
-          <div className="ofx-sem-col is-hoy">
+          <FichaSemana>
             <h3>{s.hoy}</h3>
             <ul>
-              {filas.map((f) => (
-                <li key={f.hoy[lang]}><Icon n={f.icono} /><span>{f.hoy[lang]}</span></li>
+              {filas.map((f, i) => (
+                <li key={f.hoy[lang]} style={{ "--i": i } as React.CSSProperties}><Icon n={f.icono} /><span>{f.hoy[lang]}</span></li>
               ))}
             </ul>
-          </div>
-          <div className="ofx-sem-col is-con">
+          </FichaSemana>
+          <FichaSemana con>
             <h3>{s.con}</h3>
             <ul>
-              {filas.map((f) => (
-                <li key={f.con[lang]}><Icon n={f.icono} /><span>{f.con[lang]}</span></li>
+              {filas.map((f, i) => (
+                <li key={f.con[lang]} style={{ "--i": i } as React.CSSProperties}><Icon n={f.icono} /><span>{f.con[lang]}</span></li>
               ))}
             </ul>
-          </div>
+          </FichaSemana>
         </div>
         <div className="ofx-sem-cierre">
           <p>{s.cierre}</p>

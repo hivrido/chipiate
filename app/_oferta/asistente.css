@@ -66,6 +66,10 @@
   height: 440px;
   /* Arriba del anillo sobra aire (los íconos de atrás son chicos): sube hacia el título. */
   margin-top: -40px;
+  /* El nombre de la función y la ayuda van debajo de la caja (--pie), donde
+     los íconos no llegan ni con el anillo más inclinado; el margen les hace lugar. */
+  --pie: 10px;
+  margin-bottom: 84px;
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
@@ -159,7 +163,7 @@
 .asis-ahora {
   position: absolute;
   left: 50%;
-  bottom: 34px;
+  top: calc(100% + var(--pie));
   translate: -50% 0;
   margin: 0;
   white-space: nowrap;
@@ -173,7 +177,7 @@
 .asis-orbita-ayuda {
   position: absolute;
   left: 50%;
-  bottom: 6px;
+  top: calc(100% + var(--pie) + 32px);
   translate: -50% 0;
   margin: 0;
   white-space: nowrap;
@@ -223,7 +227,8 @@
   .asis-mas { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 560px) {
-  .asis-orbita { height: 350px; margin-top: -24px; }
+  /* El anillo es más chico y no se inclina con el dedo: el texto sube. */
+  .asis-orbita { height: 350px; margin-top: -24px; --pie: -34px; margin-bottom: 36px; }
   .asis-nucleo { width: 112px; height: 112px; }
   .asis-chip { width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 15px; }
   .asis-mas { padding: 28px 20px; }

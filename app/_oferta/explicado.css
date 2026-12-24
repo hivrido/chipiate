@@ -207,8 +207,9 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: auto repeat(var(--filas), auto);
-  column-gap: 20px;
+  column-gap: clamp(20px, 2.6vw, 36px);
   margin-top: 48px;
+  perspective: 1300px;
 }
 .ofx-sem-col {
   display: grid;
@@ -248,13 +249,103 @@
 .ofx-sem-col.is-con h3 { color: var(--violet-light); }
 .ofx-sem-col.is-con li { color: #fff; }
 .ofx-sem-col.is-con .ofx-sem-ic { stroke: #c38bff; }
+
+/* Las fichas en 3D (FichaSemana.tsx). La inclinación va en `transform`; la
+   entrada y el flote, en `translate` y `rotate`: así no se pisan. Nada de
+   overflow ni opacity fija en la ficha: aplanarían las capas. */
+@property --sem-giro { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes ofx-sem-luz { to { --sem-giro: 360deg; } }
+@keyframes ofx-sem-flota {
+  0%, 100% { translate: 0 0; rotate: 0 1 0 0deg; }
+  25% { translate: 0 -7px; rotate: 0 1 0 var(--vaiven); }
+  75% { translate: 0 4px; rotate: 0 1 0 calc(var(--vaiven) * -1); }
+}
+.ofx-sem-col {
+  --vaiven: 2.6deg;
+  --canto: #1d1b22;
+  --canto-2: #121116;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(calc(var(--z, 0) * 22px));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 2px 0 var(--canto), 0 4px 0 var(--canto), 0 6px 0 var(--canto-2), 0 8px 0 var(--canto-2),
+    0 44px 70px -34px #000;
+}
+.ofx-sem-col.is-hoy { background: linear-gradient(165deg, #1b1a1f, #121114 70%); }
+.ofx-sem-col.is-con {
+  --vaiven: -2.6deg;
+  --canto: #3d1f62;
+  --canto-2: #25123b;
+  background:
+    radial-gradient(90% 60% at 100% 0%, rgba(124, 58, 237, 0.3), transparent 70%),
+    linear-gradient(165deg, #1a1228, #100b1a 70%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 2px 0 var(--canto), 0 4px 0 var(--canto), 0 6px 0 var(--canto-2), 0 8px 0 var(--canto-2),
+    0 40px 80px -26px rgba(124, 58, 237, 0.65);
+}
+/* La luz que recorre el borde: la línea nítida y su resplandor */
+.ofx-sem-col.is-con::before,
+.ofx-sem-col.is-con::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  padding: 2px;
+  border-radius: 25px;
+  background: conic-gradient(from var(--sem-giro), transparent 0deg 210deg, #7c3aed 270deg, #ff1b8d 322deg, #fff1fb 346deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.ofx-sem-col.is-con::before { inset: -5px; padding: 6px; border-radius: 28px; filter: blur(7px); opacity: 0.8; }
+/* El brillo que sigue al puntero */
+.ofx-sem-foil {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--z, 0);
+  background: radial-gradient(38% 30% at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, 0.09), transparent 70%);
+}
+/* Las capas: título, íconos y textos a distinta altura. Poca: con más, la
+   perspectiva los corre hacia afuera y dejan de calzar con las líneas. */
+.ofx-sem-col h3 { transform: translateZ(14px); }
+.ofx-sem-col li { transform-style: preserve-3d; }
+.ofx-sem-col li > span { transform: translateZ(10px); }
+.ofx-sem-ic { transform: translateZ(18px); }
+.ofx-sem-col.is-con .ofx-sem-ic { filter: drop-shadow(0 4px 8px rgba(195, 139, 255, 0.55)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ofx-sem-col.is-con::before,
+  .ofx-sem-col.is-con::after { animation: ofx-sem-luz 5s linear infinite; }
+  .ofx-sem-col {
+    transition: opacity 0.8s ease, translate 1.2s cubic-bezier(0.22, 1, 0.36, 1), rotate 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ofx-sem-col h3,
+  .ofx-sem-col li {
+    transition: opacity 0.7s ease, translate 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(0.35s + var(--i, -1) * 0.11s);
+  }
+  .ofx-sem-col[data-entrada="espera"] { opacity: 0; translate: 0 70px; rotate: 1 0 0 26deg; transition: none; }
+  .ofx-sem-col[data-entrada="espera"] :is(h3, li) { opacity: 0; translate: 0 22px; transition: none; }
+  .ofx-sem-col[data-entrada="lista"] { animation: ofx-sem-flota 9s ease-in-out 1.4s infinite; }
+  /* La de Chipiate entra un instante después: primero el hoy, después el cambio */
+  .ofx-sem-col.is-con { transition-delay: 0.18s; }
+  .ofx-sem-col.is-con :is(h3, li) { transition-delay: calc(0.6s + var(--i, -1) * 0.11s); }
+  .ofx-sem-col.is-dormida,
+  .ofx-sem-col.is-dormida::before,
+  .ofx-sem-col.is-dormida::after { animation-play-state: paused; }
+}
 .ofx-sem-cierre {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px;
   margin-top: 40px;
 }
 .ofx-sem-cierre p { margin: 0; font-family: var(--font-display); font-size: clamp(1.1rem, 2vw, 1.5rem); font-weight: 700; line-height: 1.3; color: #fff; text-wrap: balance; }
 @media (max-width: 760px) {
-  .ofx-sem { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 16px; }
+  .ofx-sem { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 34px; }
   .ofx-sem-col { grid-row: auto; grid-template-rows: none; padding: 22px 20px 6px; }
   .ofx-sem-col li { font-size: 0.92rem; padding: 14px 0; }
 }

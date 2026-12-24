@@ -32,6 +32,7 @@ import "../components/sections/marca.css";
 import "../components/colmena/colmena.css";
 import Medicion from "./Medicion";
 import PausaFuera from "../components/ui/PausaFuera";
+import Aparece from "../components/ui/Aparece";
 import Asistente from "./Asistente";
 import {
   AREAS,
@@ -408,6 +409,7 @@ export function PaginaOferta({ lang }: { lang: Lang }) {
     <div className="ofx" lang={lang}>
       <Medicion />
       <PausaFuera selector=".ofx > *" />
+      <Aparece raiz=".ofx" />
       <Hero {...p} titulo={t.heroTitulo} texto={t.heroTexto} />
       <Cinta lang={lang} />
       <AsiSeUsa lang={lang} datos={EXPLICADO_GENERAL} rubro="general" />
@@ -435,6 +437,7 @@ export function PaginaRubro({ lang, rubro }: { lang: Lang; rubro: Rubro }) {
     <div className="ofx" lang={lang}>
       <Medicion />
       <PausaFuera selector=".ofx > *" />
+      <Aparece raiz=".ofx" />
       <Hero
         {...p}
         titulo={rubro.titulo[lang]}

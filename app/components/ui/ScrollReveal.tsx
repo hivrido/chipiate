@@ -58,16 +58,7 @@ export default function ScrollReveal({
     );
     observer.observe(el);
 
-    // Safety: force visible after 1.5s
-    const fallback = setTimeout(() => {
-      el.style.opacity = "1";
-      el.style.transform = "none";
-    }, 1500 + delay * 1000);
-
-    return () => {
-      observer.disconnect();
-      clearTimeout(fallback);
-    };
+    return () => observer.disconnect();
   }, [delay, from]);
 
   const El = Tag as React.ElementType;
