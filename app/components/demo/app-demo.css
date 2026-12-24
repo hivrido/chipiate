@@ -22,6 +22,10 @@
   --app-gris: #9a93ad;
   --app-borde: rgba(255, 255, 255, 0.08);
   container-type: size;
+  /* Lejos de la pantalla no se calcula: una consulta de contenedor con ~200
+     nodos animados adentro frena el arranque en un celular medio. La caja
+     tiene su tamaño por aspect-ratio, así que nada salta al encenderse. */
+  content-visibility: auto;
   text-shadow: none;
   isolation: isolate;
   background:

@@ -31,6 +31,8 @@
 .hh-pie-logo { display: inline-flex; }
 .hh-pie-mapa { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
 .hh-pie-mapa > div { display: grid; gap: 10px; align-content: start; }
+/* El relleno agranda la zona de toque; el margen negativo lo compensa. */
+.hh-pie-mapa a, .hh-pie-base a { padding-block: 5px; margin-block: -5px; }
 .hh-pie-mapa a { font-size: 14px; color: rgba(242, 240, 247, 0.72); transition: color 0.25s; justify-self: start; }
 .hh-pie-mapa a:hover { color: var(--hh-oro); }
 .hh-pie-rot { margin-bottom: 4px; font-family: var(--hh-disp); font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--hh-tenue); }
