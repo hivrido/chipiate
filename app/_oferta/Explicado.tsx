@@ -9,6 +9,7 @@
  * Textos y ejemplos en app/lib/oferta-explicado.ts; cada rubro trae los suyos.
  */
 import SectionTitle from "../components/ui/SectionTitle";
+import Hive from "../components/immersive/Hive";
 import { PLANES, demoWhatsappNumber, wa, whatsappNumber, type Lang } from "../lib/oferta";
 import { TEXTOS_EXPLICADO, type Explicado, type Icono } from "../lib/oferta-explicado";
 import ChatDemo from "./ChatDemo";
@@ -51,6 +52,7 @@ export function AsiSeUsa({ lang, datos, rubro }: { lang: Lang; datos: Explicado;
   const href = wa(demoWhatsappNumber || whatsappNumber, u.demoMsj);
   return (
     <section className="ofx-sec ofx-uso" aria-labelledby="ofx-uso-t">
+      <Hive />
       <div className="section-container ofx-uso-grid">
         <div className="ofx-uso-copy">
           <SectionTitle id="ofx-uso-t" eyebrow={u.eyebrow} lines={[...u.titulo]} />

@@ -2,6 +2,8 @@
    Usa las variables de .ofx (oferta.css) y los botones de la casa. */
 
 /* ── Así se usa ── */
+/* Detrás va el panal (Hive.tsx); el contenido, por encima. */
+.ofx-uso .section-container { position: relative; z-index: 1; }
 .ofx-uso-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
