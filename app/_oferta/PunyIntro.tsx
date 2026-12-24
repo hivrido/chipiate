@@ -80,6 +80,10 @@ export default function PunyIntro() {
         glint: Math.pow(Math.max(0, 1 - gd / 0.62), 1.4) * 0.8,
         cols: PUNY.colors.map(mod.hexRgb) as [number, number, number][],
       };
+      /* El gorro de Navidad lo sigue (navidad.css) */
+      const caja = canvas.parentElement;
+      caja?.style.setProperty("--bob", cp.bob.toFixed(3));
+      caja?.style.setProperty("--sq", cp.squish.toFixed(3));
       const [w, h] = medir();
       if (gloss) {
         gloss.draw(cp, w, h);
