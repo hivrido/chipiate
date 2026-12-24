@@ -1,6 +1,6 @@
 /**
  * Lo mínimo de WebGL2 que comparten las dos piezas de la capa inmersiva: el
- * logo H▷ y el fondo de colmena.
+ * logo H▷ y el fondo de plasma del hero.
  *
  * No hay motor: son dos escenas de un puñado de draw calls, y traer three
  * para eso es bajar y compilar ~130 KB comprimidos para dibujar una malla y

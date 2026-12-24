@@ -26,6 +26,10 @@
 /* ── Hero ── */
 .ofx-hero .section-container { position: relative; z-index: 1; }
 .ofx-hero .dw-hero-title { max-width: 17ch; font-size: clamp(2rem, 5.4vw, 4.2rem); text-wrap: balance; }
+/* Más claros que en el resto y con sombra: detrás pasan las líneas del plasma. */
+.ofx-hero .dw-hero-text { color: rgba(255, 255, 255, 0.88); }
+.ofx-hero .dw-hero-proof li { color: rgba(255, 255, 255, 0.78); }
+.ofx-hero :is(.dw-hero-text, .dw-hero-proof li) { text-shadow: 0 0 10px rgba(10, 6, 18, 0.95), 0 1px 3px rgba(10, 6, 18, 0.9); }
 /* El lema del hero detrás de un rombo de luz. */
 .ofx-hero-marca { display: flex; align-items: center; gap: 12px; line-height: 1.7; }
 .ofx-hero-marca::before {

@@ -59,7 +59,9 @@ export default function Aparece({ raiz }: { raiz: string }) {
           lanzar(e.target as HTMLElement, orden++);
         }
       },
-      { rootMargin: "0px 0px -9% 0px" },
+      /* Sin límite hacia arriba: lo que se pasa de largo con un scroll rápido o
+         un salto a un ancla también cuenta como visto y no queda escondido. */
+      { rootMargin: "100000px 0px -9% 0px" },
     );
 
     /* Lo que ya se ve al montar no se toca: esconderlo sería un parpadeo. */

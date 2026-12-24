@@ -1,8 +1,7 @@
 /* ── Capa inmersiva ────────────────────────────────────────────────────────
    Paleta de marca. Vive acá y no en :root para no pisar los tokens de cada
    sección: solo la usan las piezas nuevas. */
-.hm,
-.hive {
+.hm {
   --hv-negro: #0D0717;
   --hv-noche: #3C1053;
   --hv-electrico: #5F259F;
@@ -54,23 +53,27 @@
   .hm-svg, .hm-gl { transition: none; }
 }
 
-/* ── Fondo de colmena ── */
-.hive {
+/* ── Fondo de plasma del hero ── */
+.plasma {
   position: absolute;
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  /* Respaldo estático: la misma grilla, quieta. */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='79.67' viewBox='0 0 46 79.67'%3E%3Cpath d='M23 0l23 13.28v26.55L23 53.11 0 39.83V13.28zM0 66.39l23 13.28 23-13.28' fill='none' stroke='%233C1053' stroke-width='1'/%3E%3C/svg%3E");
-  background-size: 46px 79.67px;
-  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 20%, transparent 85%);
-  mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 20%, transparent 85%);
-  opacity: 0.55;
 }
-.hive-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s ease; }
-.hive.is-live { background-image: none; opacity: 0.9; }
-.hive.is-live .hive-gl { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .hive-gl { transition: none; } }
+/* Respaldo estático: el resplandor del haz, sin las líneas. */
+.plasma::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(46% 26% at 60% 50%, rgba(255, 27, 141, 0.16), transparent 72%),
+    radial-gradient(64% 36% at 44% 52%, rgba(124, 58, 237, 0.26), transparent 74%);
+  transition: opacity 1.2s ease;
+}
+.plasma-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s ease; }
+.plasma.is-live::before { opacity: 0; }
+.plasma.is-live .plasma-gl { opacity: 0.7; }
+@media (prefers-reduced-motion: reduce) { .plasma::before, .plasma-gl { transition: none; } }
 
 /* ── En el hero de las landings de servicio ── */
 .dw-hero > .section-container { position: relative; z-index: 1; }
@@ -92,8 +95,6 @@
 @media (max-width: 900px), (hover: none) {
   .hm-neon { filter: none; animation: hm-on 1.1s ease-out 0.15s both; }
   .hm-wipe-rect { animation: none; }
-  .hive { -webkit-mask-image: none; mask-image: none; opacity: 0.3; }
-  .hive.is-live { opacity: 0.8; }
 }
 @keyframes hm-on { from { opacity: 0.2; } }
 @media (prefers-reduced-motion: reduce) {

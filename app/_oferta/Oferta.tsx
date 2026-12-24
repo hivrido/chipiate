@@ -4,14 +4,14 @@
  * texto llega con el HTML y sale de app/lib/oferta.ts.
  *
  * Usan las piezas de la casa —hero .dw-*, cinta, SectionTitle, ScrollReveal,
- * el cierre de las landings, la colmena de fondo— para que se lean como una
+ * el cierre de las landings, el plasma de fondo— para que se lean como una
  * página más del sitio. Lo propio va en oferta.css bajo `.ofx`.
  */
 
 import SectionTitle from "../components/ui/SectionTitle";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import CierreServicio from "../components/sections/CierreServicio";
-import Hive from "../components/immersive/Hive";
+import Plasma from "../components/immersive/Plasma";
 import Pestanas from "./Pestanas";
 import DemoAgentes from "./DemoAgentes";
 import DemoControl from "./DemoControl";
@@ -85,7 +85,7 @@ function Hero({ lang, t, titulo, texto, pagina }: P & { titulo: string; texto: s
   const agendar = wa(whatsappNumber, t.msj.agendar);
   return (
     <section className="dw-hero dw-hero--agente ofx-hero">
-      <Hive />
+      <Plasma />
       <div className="section-container">
         <div className="ofx-hero-grid">
           <div className="ofx-hero-copy">

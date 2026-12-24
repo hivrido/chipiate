@@ -1,20 +1,20 @@
 "use client";
 
 /**
- * Fondo de colmena. Es decorativo y vive detrás del contenido de su sección.
+ * Fondo de plasma del hero. Es decorativo y vive detrás del contenido.
  *
- * Lo que sale del servidor es un patrón de hexágonos en CSS: eso es el
- * respaldo y también lo que queda con ahorro de datos o en equipos que no
- * dan. El shader —los pulsos de luz, la reacción al puntero y al scroll— se
- * suma cuando el navegador queda libre y la sección está en pantalla.
+ * Lo que sale del servidor es un degradado en CSS: eso es el respaldo y
+ * también lo que queda con ahorro de datos o en equipos que no dan. El shader
+ * (plasma-gl.ts) se baja y se suma cuando el navegador queda libre y la
+ * sección está en pantalla; en táctiles, recién con el primer gesto.
  */
 
 import { useEffect, useRef, useState } from "react";
 import { deviceTier, lowBattery, reducedMotion, whenIdle } from "./quality";
-import type { HiveScene } from "./hive-gl";
+import type { EscenaPlasma } from "./plasma-gl";
 import "./immersive.css";
 
-export default function Hive({ className = "" }: { className?: string }) {
+export default function Plasma() {
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [live, setLive] = useState(false);
@@ -26,7 +26,7 @@ export default function Hive({ className = "" }: { className?: string }) {
     const tier = deviceTier();
     if (tier === 0) return;
 
-    let scene: HiveScene | null = null;
+    let scene: EscenaPlasma | null = null;
     let dead = false;
     let visible = false;
     let asked = false;
@@ -36,9 +36,14 @@ export default function Hive({ className = "" }: { className?: string }) {
     const boot = async () => {
       if (dead || scene) return;
       if (await lowBattery()) return;
-      const { createHive } = await import("./hive-gl");
+      const { createPlasma } = await import("./plasma-gl");
       if (dead) return;
-      const made = await createHive(cv, { tier, still: reducedMotion(), onReady: () => !dead && setLive(true) });
+      const made = await createPlasma(cv, {
+        tier,
+        still: reducedMotion(),
+        onReady: () => !dead && setLive(true),
+        onLost: () => !dead && setLive(false),
+      });
       if (dead) { made?.dispose(); return; }
       scene = made;
       sync();
@@ -62,8 +67,8 @@ export default function Hive({ className = "" }: { className?: string }) {
   }, []);
 
   return (
-    <div ref={box} className={`hive${live ? " is-live" : ""} ${className}`} aria-hidden="true">
-      <canvas ref={canvas} className="hive-gl" />
+    <div ref={box} className={`plasma${live ? " is-live" : ""}`} aria-hidden="true">
+      <canvas ref={canvas} className="plasma-gl" />
     </div>
   );
 }

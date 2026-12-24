@@ -98,6 +98,9 @@ npm run lint
 - Anclas del menú y del pie: `#como-funciona`, `#oferta`, `#rubros`,
   `#preguntas` y `#arma` (el celular de «Armá tu colmena»). Lenis las recorre
   con `anchors`; en táctil, `scroll-margin-top` las deja debajo del header.
+- Fondo del hero: `Plasma.tsx` + `plasma-gl.ts` (`app/components/immersive/`),
+  un shader a 30 cuadros y resolución contenida que se carga con la página ya
+  lista; el respaldo es un degradado en `immersive.css`.
 - Lumen (`app/components/immersive/lumen.ts`): la luz de los botones, un solo
   contexto WebGL. El `:hover` de un botón nuevo se escribe con `.lumen-pulso`.
 - `app/components/layout/Pie.tsx` (componente) y `movimiento-pie.ts` (su

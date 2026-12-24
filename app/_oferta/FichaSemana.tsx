@@ -24,7 +24,7 @@ export default function FichaSemana({ con = false, children }: { con?: boolean; 
         el.dataset.entrada = "lista";
         io.disconnect();
       },
-      { rootMargin: "0px 0px -18% 0px" },
+      { rootMargin: "100000px 0px -18% 0px" },
     );
     io.observe(el);
     return () => {
