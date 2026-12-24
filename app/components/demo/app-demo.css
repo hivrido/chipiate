@@ -192,7 +192,7 @@
 .hh-app-logo svg { width: 2.8em; height: 2.8em; fill: none; stroke: #fff; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .hh-app-logo.is-crm { background: linear-gradient(140deg, #25d366, #0fa37f); box-shadow: 0 0 2em -0.4em #25d366; }
 .hh-app-avatar { margin-left: auto; width: 4em; height: 4em; border-radius: 50%; background: radial-gradient(circle at 50% 38%, #f3d1b8 0 26%, transparent 27%), radial-gradient(circle at 50% 100%, #e8c97a 0 42%, transparent 43%), #2a2338; }
-.hh-app-online { margin-left: auto; display: flex; align-items: center; gap: 0.6em; font-size: 1.6em; color: #34d399; }
+.hh-app-online { margin-left: auto; display: flex; align-items: center; gap: 0.6em; font-size: 1.6em; color: #c38bff; }
 .hh-app-online::before { content: ""; width: 0.6em; height: 0.6em; border-radius: 50%; background: currentColor; box-shadow: 0 0 0.8em currentColor; }
 
 /* ── Escena 1: cobros ── */
@@ -201,10 +201,10 @@
 .hh-app-total .hh-app-pasos { white-space: nowrap; font-family: var(--hh-disp); font-size: 3.4em; font-weight: 800; letter-spacing: 0.02em; }
 .hh-app-spark { width: 11em; height: 5.5em; overflow: visible; }
 .hh-app-spark path {
-  fill: none; stroke: #34d399; stroke-width: 1.6; stroke-linecap: round;
+  fill: none; stroke: #c38bff; stroke-width: 1.6; stroke-linecap: round;
   stroke-dasharray: 1; stroke-dashoffset: 1;
   animation: hh-app-traza var(--app-ciclo) infinite backwards linear; animation-delay: calc((var(--e) * 7 + 0.6) * 1s);
-  filter: drop-shadow(0 0 3px rgba(52, 211, 153, 0.6));
+  filter: drop-shadow(0 0 3px rgba(195, 139, 255, 0.6));
 }
 .hh-app-trans { top: 29.5em; bottom: 23.2em; }
 .hh-app-tx { display: flex; align-items: center; gap: 1.1em; height: 6em; border-top: 1px solid var(--app-borde); }
@@ -231,7 +231,7 @@
 .hh-app-pin circle { fill: #1b1526; stroke: #fff; stroke-width: 1.2; }
 .hh-app-pin path { fill: #fff; }
 .hh-app-pin.is-local circle { fill: #ff1b8d; }
-.hh-app-pin.is-casa circle { fill: #34d399; }
+.hh-app-pin.is-casa circle { fill: #c38bff; }
 .hh-app-auto {
   transform: translate(150px, 40px);
   animation: hh-app-auto var(--app-ciclo) infinite backwards linear; animation-delay: calc((var(--e) * 7 + 1.8) * 1s);
@@ -251,7 +251,7 @@
 .hh-app-progreso { height: 0.7em; margin: 1.6em 0 1.8em; border-radius: 99em; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
 .hh-app-progreso i {
   display: block; height: 100%; border-radius: inherit; transform-origin: left;
-  background: linear-gradient(90deg, var(--app-ac), #34d399);
+  background: linear-gradient(90deg, var(--app-ac), #c38bff);
   animation: hh-app-barra var(--app-ciclo) infinite backwards linear; animation-delay: calc((var(--e) * 7 + 0.6) * 1s);
 }
 .hh-app-recibo { display: grid; gap: 0.8em; padding-top: 1.4em; border-top: 1px solid var(--app-borde); }
@@ -279,7 +279,7 @@
 .hh-app-lead .hh-app-par b { font-weight: 600; }
 .hh-app-lead > small { text-transform: none; letter-spacing: 0.02em; font-family: var(--hh-texto); font-weight: 400; font-size: 1.6em; }
 .hh-app-tag > * { padding: 0.25em 0.8em; border-radius: 99em; font-size: 0.72em; font-weight: 600; background: rgba(255, 255, 255, 0.1); }
-.hh-app-tag > :last-child { background: rgba(52, 211, 153, 0.18); color: #34d399; }
+.hh-app-tag > :last-child { background: rgba(195, 139, 255, 0.18); color: #c38bff; }
 .hh-app-cita { padding: 1em 1.2em; border-radius: 1.4em; font-size: 1.6em; background: color-mix(in srgb, var(--app-ac) 22%, transparent); border: 1px solid color-mix(in srgb, var(--app-ac) 50%, transparent); }
 .hh-app-kpis { position: absolute; left: 2.4em; right: 2.4em; top: 57.5em; display: grid; grid-template-columns: 1fr 1fr; gap: 1.4em; }
 .hh-app-input {

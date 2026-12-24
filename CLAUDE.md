@@ -11,6 +11,9 @@ inglés, con una página por rubro. Respondé siempre en español.
 - Colores, tipografías y movimiento: fondo `#0a0a0a`, violeta `#7C3AED` /
   `#A78BFA`, magenta `#FF1B8D`, dorado sutil. Orbitron para títulos y Rubik
   para texto (`app/fonts/`).
+- **El verde no va** (pedido del 24/12/2026): acentos, estados y tildes van en
+  violeta o magenta. Queda verde solo lo de WhatsApp: el botón flotante, el que
+  manda el mensaje y los chats que lo imitan.
 - Logo: las letras cromadas en celeste y magenta. El original pesado vive en
   `contenido/` (fuera del repo). En la web, `app/components/ui/Logo.tsx`
   dibuja los trazos de las 8 letras (sacados del original) y **termina en
