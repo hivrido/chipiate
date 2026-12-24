@@ -39,6 +39,8 @@ export interface OpcionesPeekBlob {
   borde: number;
   /** Cuadro fijo, sin animación (movimiento reducido). */
   quieto: boolean;
+  /** El navegador recuperó la GPU: el motor queda apagado y hay que mostrar el respaldo. */
+  alPerder?: () => void;
 }
 
 export interface PeekBlob {
@@ -583,7 +585,13 @@ export function crearPeekBlob(canvas: HTMLCanvasElement, o: OpcionesPeekBlob): P
   });
   ro.observe(canvas);
   document.fonts?.ready.then(() => { if (!disposed) { buildText(); if (o.quieto) draw(live, 0); } });
-  const onLost = (ev: Event) => ev.preventDefault();
+  /* Sin contexto no hay nada que dibujar: se apaga y quien lo usa muestra lo de abajo. */
+  const onLost = () => {
+    disposed = true;
+    if (raf) cancelAnimationFrame(raf);
+    ro.disconnect();
+    o.alPerder?.();
+  };
   canvas.addEventListener("webglcontextlost", onLost);
   resize();
   draw(live, 0);

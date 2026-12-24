@@ -188,6 +188,7 @@ function montarPuny(caja: HTMLElement, nodos: SVGGElement[], apuntado: () => num
           color: "#7c3aed", eyeColor: "#ffffff", background: "#7c3aed", glow: "#7c3aed", borde: 0,
           textColor: "#ffd1ea", wordmark: "PUNY", font: '"Orbitron", system-ui, sans-serif',
           energy: 0.62, aberration: 1.1, floor: 0.3, zoom: 1.85, alzarOjos: 80, alcance: 2.3, quieto: !mueve,
+          alPerder: () => { puny = null; caja.classList.remove("is-puny"); },
         });
         if (!puny) return;
         caja.classList.add("is-puny");

@@ -256,6 +256,8 @@ export class GlossRenderer {
   canvas: HTMLCanvasElement;
   gl: WebGLRenderingContext;
   u: Record<string, WebGLUniformLocation | null> = {};
+  /** El navegador recuperó la GPU (pestaña dormida, muchos lienzos): quien lo usa vuelve al respaldo en 2D. */
+  alPerder: (() => void) | null = null;
 
   /**
    * Compila sin trabar la página: con KHR_parallel_shader_compile el
@@ -281,7 +283,7 @@ export class GlossRenderer {
     const par = gl.getExtension("KHR_parallel_shader_compile");
     const cuadro = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
     if (par) {
-      while (!gl.getProgramParameter(pr, par.COMPLETION_STATUS_KHR)) await cuadro();
+      while (!gl.isContextLost() && !gl.getProgramParameter(pr, par.COMPLETION_STATUS_KHR)) await cuadro();
     } else {
       await cuadro();
     }
@@ -292,6 +294,7 @@ export class GlossRenderer {
   private constructor(canvas: HTMLCanvasElement, gl: WebGLRenderingContext, pr: WebGLProgram) {
     this.canvas = canvas;
     this.gl = gl;
+    canvas.addEventListener("webglcontextlost", () => this.alPerder?.());
     gl.useProgram(pr);
     const b = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, b);
@@ -325,6 +328,7 @@ export class GlossRenderer {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   dispose() {
+    this.alPerder = null;
     const ext = this.gl.getExtension("WEBGL_lose_context");
     if (ext) ext.loseContext();
   }

@@ -116,6 +116,11 @@ export default function PunyIntro() {
           r.canvas.className = "ac-puny-gl";
           canvas.after(r.canvas);
           ctx.clearRect(0, 0, canvas.width, canvas.height);
+          r.alPerder = () => {
+            r.canvas.remove();
+            gloss = null;
+            pintar((performance.now() - t0) / 1000);
+          };
         }
         pintar((performance.now() - t0) / 1000);
       });
