@@ -393,7 +393,7 @@ function Cierre({ t, mensaje }: P & { mensaje: string }) {
   return (
     <>
       {href ? (
-        <CierreServicio garantias={t.cierreGarantias} title={t.cierreTitulo} text={t.cierreTexto} href={href} boton={t.cierreBoton} />
+        <CierreServicio garantias={t.cierreGarantias} rotulo={t.cierreRotulo} title={t.cierreTitulo} text={t.cierreTexto} href={href} boton={t.cierreBoton} />
       ) : null}
       <p className="ofx-nota">{t.notaPie}</p>
     </>

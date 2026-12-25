@@ -1265,6 +1265,7 @@ export const T = {
     faqTitulo: ["Lo que nos", "suelen preguntar"],
     cierreTitulo: "Tu negocio, con un equipo que no duerme y que dirigís desde WhatsApp.",
     cierreTexto: "Contanos qué hace tu negocio y te proponemos el equipo que necesita.",
+    cierreRotulo: "Hablemos ahora",
     cierreBoton: "Hablemos por WhatsApp",
     cierreGarantias: [
       ["Canal", "Todo desde WhatsApp"],
@@ -1453,6 +1454,7 @@ export const T = {
     faqTitulo: ["Questions we", "often get"],
     cierreTitulo: "Your business, with a team that never sleeps and that you run from WhatsApp.",
     cierreTexto: "Tell us what your business does and we'll suggest the team it needs.",
+    cierreRotulo: "Let's talk now",
     cierreBoton: "Let's talk on WhatsApp",
     cierreGarantias: [
       ["Channel", "Everything from WhatsApp"],

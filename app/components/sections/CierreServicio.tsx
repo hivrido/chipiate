@@ -18,11 +18,13 @@ type Props = {
   title: string;
   text: string;
   href: string;
+  /** Rótulo sobre el título, con el punto que late. */
+  rotulo: string;
   /** Texto del botón; por defecto, «Escribinos por WhatsApp». */
   boton?: string;
 };
 
-export default function CierreServicio({ garantias, title, text, href, boton = "Escribinos por WhatsApp" }: Props) {
+export default function CierreServicio({ garantias, rotulo, title, text, href, boton = "Escribinos por WhatsApp" }: Props) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -96,7 +98,7 @@ export default function CierreServicio({ garantias, title, text, href, boton = "
         <div className="cx-llamado">
           <p className="cx-eyebrow">
             <span className="cx-eyebrow-punto" aria-hidden />
-            Hablemos ahora
+            {rotulo}
           </p>
           <h2 className="cx-titulo" id="cx-titulo">
             {palabras.map((p, i) => (
