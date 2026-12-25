@@ -312,7 +312,8 @@ export async function createNavidad(canvas: HTMLCanvasElement, opts: Opciones): 
     nieve += (meta - nieve) * Math.min(1, dt * 1.2);
     if (funcion) {
       t += dt;
-      if (!prendida && t >= ESTRELLA) { prendida = true; opts.onEstrella(); }
+      /* Si ya saltaron, la estrella no trae de vuelta el saludo. */
+      if (!prendida && e === 0 && t >= ESTRELLA) { prendida = true; opts.onEstrella(); }
       if (e > 0) e += dt;
       else if (t >= ESTALLA) estallar();
       if (e >= ESTALLIDO) terminar();

@@ -162,7 +162,10 @@ export default function Navidad({ lang }: { lang: Lang }) {
         </div>
       ) : null}
       {fase === "telon" || fase === "saludo" ? (
-        <button type="button" className="nav-saltar" data-lumen="off" onClick={() => escena.current?.saltar()}>{SALTAR[lang]}</button>
+        <button type="button" className="nav-saltar" data-lumen="off" onClick={() => escena.current?.saltar()}>
+          {SALTAR[lang]}
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 2.5 6.5 7 2 11.5M7.5 2.5 12 7l-4.5 4.5" /></svg>
+        </button>
       ) : null}
     </div>
   );
