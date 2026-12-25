@@ -103,7 +103,7 @@ npm run lint
   lista; el respaldo es un degradado en `immersive.css`. El panal (`Hive.tsx` +
   `hive-gl.ts`) va en la sección de abajo, «Así se usa», con la misma lógica.
 - Navidad (`app/components/navidad/`, fechas y saludos en `app/lib/navidad.ts`):
-  del 1/12 al 6/1, en las portadas, el árbol de luces una vez por día; en los
+  del 1/12 al 6/1, en las portadas, el árbol de luces en cada entrada; en los
   rubros, solo nieve. Puny lleva gorro. Se prende y se apaga sola; con
   `?navidad` en la dirección se ve siempre.
 - Lumen (`app/components/immersive/lumen.ts`): la luz de los botones, un solo

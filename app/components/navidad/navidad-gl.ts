@@ -320,7 +320,9 @@ export async function createNavidad(canvas: HTMLCanvasElement, opts: Opciones): 
     pintar();
     const fallo = governor.tick(funcion ? ms : ms / 2);
     if (fallo === "degrade") { luces = Math.round(luces * 0.5); nitidez = 1; size(); }
-    else if (fallo === "freeze") falla();
+    /* Una función empezada se termina, aunque vaya más lenta: cortarla de golpe
+       se ve peor. La nieve, en cambio, se retira si el equipo no da. */
+    else if (fallo === "freeze" && !funcion) falla();
   };
   const estallar = () => { if (e === 0) { e = 0.001; opts.onEstallido(); } };
   const parar = () => { corre = false; cancelAnimationFrame(raf); };

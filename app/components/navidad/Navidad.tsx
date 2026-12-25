@@ -5,8 +5,8 @@
  *
  * En las portadas, cuando se levanta la cortina de carga, un cometa teje un
  * árbol de luces, se enciende la estrella con el saludo y el árbol estalla
- * para dejar ver la página. Una vez por día; en las páginas de rubro, y en las
- * visitas siguientes, solo cae la nieve sobre la primera pantalla.
+ * para dejar ver la página. Sale cada vez que se entra a la portada; en las
+ * páginas de rubro solo cae la nieve sobre la primera pantalla.
  *
  * No traba a nadie: cualquier toque, tecla o scroll adelanta el final. Con
  * movimiento reducido, ahorro de datos, poca batería o sin WebGL no aparece,
@@ -21,23 +21,14 @@ import Logo from "../ui/Logo";
 import type { EscenaNavidad } from "./navidad-gl";
 import "./navidad.css";
 
-const VISTA = "chipiate_navidad";
 /** Lo que se espera a la escena con el telón puesto y la cortina ya arriba. */
 const PACIENCIA = 1500;
 const GESTOS = ["pointerdown", "wheel", "touchmove", "keydown"] as const;
 
 type Fase = "nada" | "nieve" | "telon" | "saludo" | "abre";
 
-const vistaHoy = () => {
-  try {
-    const hoy = new Date().toDateString();
-    if (localStorage.getItem(VISTA) === hoy) return true;
-    localStorage.setItem(VISTA, hoy);
-    return false;
-  } catch {
-    return true;
-  }
-};
+/** Una función por carga: ir a un rubro y volver a la portada no la repite. */
+let yaSalio = false;
 
 /** El fondo del hero descansa mientras el telón lo tapa (Plasma.tsx). */
 const avisar = (puesto: boolean) => {
@@ -56,14 +47,16 @@ export default function Navidad({ lang }: { lang: Lang }) {
     const forzada = new URLSearchParams(location.search).has("navidad");
     if (!forzada && !esTemporada()) return;
     if (reducedMotion() || deviceTier() === 0) return;
-    /* La cortina decide en su primer cuadro si se muestra; sin ella la página
-       ya está a la vista y taparla de golpe sería un susto. */
+    /* En la portada sale en cada entrada. Quien llega a un punto exacto de la
+       página (/#arma) va directo, sin función. */
+    const portada = /^\/(en\/?)?$/.test(location.pathname) && !location.hash;
+    const conFuncion = forzada || (portada && !yaSalio);
+    /* Antes del próximo cuadro, que es cuando la cortina de carga puede
+       retirarse: así la página no asoma entre la cortina y el telón. */
     const id = setTimeout(() => {
-      const cortina = document.querySelector(".loader-wrap");
-      const tapada = !!cortina && !cortina.classList.contains("hidden");
-      const portada = /^\/(en\/?)?$/.test(location.pathname);
-      setFase(forzada || (tapada && portada && !vistaHoy()) ? "telon" : "nieve");
-    }, 90);
+      if (conFuncion) yaSalio = true;
+      setFase(conFuncion ? "telon" : "nieve");
+    }, 0);
     return () => clearTimeout(id);
   }, []);
 
