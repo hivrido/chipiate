@@ -4188,6 +4188,10 @@ body:has(.fixed-column) { --col-w: 320px; }
   transform: translate3d(0, 14px, 0);
   transition: opacity 0.8s ease 0.25s, transform 0.8s var(--cx-ease) 0.25s;
 }
+/* Con dos clases, para ganarle a «.ofx p», que le sacaba el aire de abajo y
+   dejaba el texto caído. A la derecha se descuenta el espaciado de la última
+   letra. */
+.cx .cx-eyebrow { padding: 8px calc(16px - 0.26em) 8px 16px; }
 .cx-eyebrow-punto {
   position: relative;
   width: 7px;
