@@ -479,7 +479,7 @@ export const MESES_ANUAL = 10;
 export const PROMO = {
   descuento: 50,
   cupo: 200,
-  usuarios: 153,
+  usuarios: 167,
   hasta: "2027-01-01T00:00:00-03:00",
   fecha: { es: "1/1/2027", en: "Jan 1, 2027" } as L,
 };
