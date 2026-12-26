@@ -12,6 +12,9 @@ import type { Lang } from "../../lib/oferta";
  * anuncios: la cortina se renderiza opaca desde el servidor y tapa la página
  * hasta que hidrata y corre su segundo y pico, que en un teléfono medio es
  * todo el FCP y el LCP.
+ *
+ * Las portadas la conservan: en las fiestas, la cortina tapa la página hasta
+ * que entra el árbol (Navidad.tsx); sin ella asomaría y se volvería a tapar.
  */
 export default function ClientShell({
   children,

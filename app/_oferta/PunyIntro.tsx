@@ -5,6 +5,7 @@ import { deviceTier } from "../components/immersive/quality";
 import { AGENTES_MASCOTA } from "../lib/agentes-mascotas";
 import GorroPuny from "../components/navidad/GorroPuny";
 import type { CharParams, GlossRenderer } from "../components/ui/mascot-gloss";
+import { importarConReintento } from "../lib/importar";
 
 /**
  * PUNY en la pantalla de inicio de «Armá tu colmena»: la gota con cuerpo de
@@ -137,8 +138,8 @@ export default function PunyIntro() {
       visible = e.isIntersecting;
       if (visible && !cancelarEspera) {
         cancelarEspera = () => {};
-        import("../components/ui/mascot-gloss").then((m) => {
-          if (cancelado) return;
+        importarConReintento(() => import("../components/ui/mascot-gloss")).then((m) => {
+          if (cancelado || !m) return;
           mod = m;
           pintar(0.1);
           if (motorCargado) crearMotor();

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { importarConReintento } from "../lib/importar";
 
 /**
  * Le da vida a la colmena de la portada dentro de /agentes: el HTML llega del
@@ -18,7 +19,7 @@ export default function ColmenaViva({ children }: { children: ReactNode }) {
       ([e]) => {
         if (!e.isIntersecting) return;
         io.disconnect();
-        import("../components/colmena/colmena").then((m) => m.montarColmena(el));
+        importarConReintento(() => import("../components/colmena/colmena")).then((m) => m?.montarColmena(el));
       },
       { rootMargin: "300px" },
     );

@@ -267,6 +267,16 @@ export class GlossRenderer {
    * o el sombreador no compila: quien lo usa cae al respaldo en 2D.
    */
   static async crear(): Promise<GlossRenderer | null> {
+    /* Con la placa de video ocupada o el contexto perdido a mitad de camino,
+       WebGL devuelve null y la compilación tira: también es "sin motor". */
+    try {
+      return await GlossRenderer.compilar();
+    } catch {
+      return null;
+    }
+  }
+
+  private static async compilar(): Promise<GlossRenderer | null> {
     const canvas = document.createElement("canvas");
     const gl = canvas.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: false, preserveDrawingBuffer: false, powerPreference: "low-power" }) as WebGLRenderingContext | null;
     if (!gl) return null;

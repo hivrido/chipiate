@@ -6,6 +6,7 @@
  */
 
 import { deviceTier } from "../immersive/quality";
+import { importarConReintento } from "../../lib/importar";
 
 /* ── La colmena del capítulo de agentes ──
    La onda es CSS; acá, elegir un agente, llenar su ficha y encender sus
@@ -183,8 +184,9 @@ function montarPuny(caja: HTMLElement, nodos: SVGGElement[], apuntado: () => num
     visible = e.isIntersecting;
     if (visible && !pedido) {
       pedido = true;
-      import("../ui/peek-blob").then(({ crearPeekBlob }) => {
-        puny = crearPeekBlob(cv, {
+      importarConReintento(() => import("../ui/peek-blob")).then((m) => {
+        if (!m) return;
+        puny = m.crearPeekBlob(cv, {
           color: "#7c3aed", eyeColor: "#ffffff", background: "#7c3aed", glow: "#7c3aed", borde: 0,
           textColor: "#ffd1ea", wordmark: "PUNY", font: '"Orbitron", system-ui, sans-serif',
           energy: 0.62, aberration: 1.1, floor: 0.3, zoom: 1.85, alzarOjos: 80, alcance: 2.3, quieto: !mueve,
