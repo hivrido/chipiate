@@ -4366,7 +4366,7 @@ body:has(.fixed-column) { --col-w: 320px; }
   margin-inline: -60px;          /* el anillo usa el ancho del contenedor completo */
   border-radius: 28px;
   overflow: hidden;
-  background: #111111;
+  background: var(--bg);
   -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
@@ -4399,6 +4399,7 @@ body:has(.fixed-column) { --col-w: 320px; }
   from { opacity: 0; transform: translate3d(0, 14px, 0); }
 }
 .tw-ficha-num {
+  min-width: 1.95em;
   font-family: var(--font-display);
   font-size: clamp(2.6rem, 5vw, 3.6rem);
   font-weight: 800;
@@ -4406,6 +4407,9 @@ body:has(.fixed-column) { --col-w: 320px; }
   color: transparent;
   -webkit-text-stroke: 1px rgba(167, 139, 250, 0.7);
 }
+.tw-ficha-pila { display: grid; }
+.tw-ficha-pila > div { grid-area: 1 / 1; visibility: hidden; }
+.tw-ficha-pila > .is-on { visibility: visible; }
 .tw-ficha-titulo {
   margin: 0 0 10px;
   font-family: var(--font-display);
@@ -4441,20 +4445,23 @@ body:has(.fixed-column) { --col-w: 320px; }
   background: rgba(124, 58, 237, 0.18);
   transform: translateY(-2px);
 }
-.tw-puntos { display: flex; gap: 8px; }
+/* El borde transparente agranda el toque a 24 px sin agrandar el punto */
+.tw-puntos { display: flex; }
 .tw-punto {
-  width: 8px;
-  height: 8px;
+  width: 24px;
+  height: 24px;
   padding: 0;
-  border: 0;
+  border: 8px solid transparent;
+  background-clip: padding-box !important;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.22);
   cursor: pointer;
   transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
 }
 .tw-punto { position: relative; overflow: hidden; }
+.tw-punto:focus-visible { outline: 2px solid var(--violet-light); }
 .tw-punto.is-on {
-  width: 34px;
+  width: 50px;
   background: rgba(167, 139, 250, 0.22);
 }
 /* El punto activo se llena mientras corre el tiempo hasta el próximo giro */

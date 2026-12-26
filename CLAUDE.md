@@ -98,6 +98,12 @@ npm run lint
 - Anclas del menú y del pie: `#como-funciona`, `#oferta`, `#rubros`,
   `#preguntas` y `#arma` (el celular de «Armá tu colmena»). Lenis las recorre
   con `anchors`; en táctil, `scroll-margin-top` las deja debajo del header.
+- `ColmenaModulos.tsx` (panal 3D de seis módulos con su consola) cierra la
+  sección «Agentes, equipo o las dos cosas», debajo de las pestañas; y
+  `CasosAnillo.tsx` («Ya corren solos», `#casos`) va después de las preguntas
+  frecuentes. Vienen de `/colmena-agentes` de la casa; textos en `modulos` y
+  `casos` de `oferta.ts`, fotos en `public/images/casos/`. El motor del anillo
+  (`app/components/ui/warp-carousel.tsx`) se baja al acercarse a la sección.
 - Fondo del hero: `Plasma.tsx` + `plasma-gl.ts` (`app/components/immersive/`),
   un shader a 30 cuadros y resolución contenida que se carga con la página ya
   lista; el respaldo es un degradado en `immersive.css`. El panal (`Hive.tsx` +

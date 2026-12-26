@@ -1,0 +1,351 @@
+/* ── Los módulos de la colmena: panal 3D + consola (ColmenaModulos.tsx) ──
+   Volumen con capas en translateZ (el canto) bajo una tapa con la luz del
+   borde; la consola lleva el canto de sombras apiladas de las fichas de
+   agente. Las animaciones corren solo con `.is-vivo` (sección en pantalla). */
+
+/* Los haces de luz son un cuadrado con el degradado cónico que gira con
+   `transform`, recortado por su borde: lo mueve la placa de video y no hay que
+   repintar el degradado en cada cuadro. */
+@keyframes cm-gira { to { transform: rotate(360deg); } }
+
+.cm {
+  --cm-mag: #ff0a82;
+  --cm-vio: #a78bfa;
+  --cm-oro: #e8c97a;
+  --cm-hex: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 64px);
+  margin-top: clamp(56px, 7vw, 96px);
+}
+
+/* ── El panal ── */
+.cm-escena {
+  perspective: 1300px;
+  perspective-origin: 50% 30%;
+  padding: 4% 2% 8%;
+}
+.cm-panal {
+  --cm-rx: 0deg;
+  --cm-ry: 0deg;
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(24deg + var(--cm-rx))) rotateY(var(--cm-ry)) rotateZ(-4deg);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* El piso: una grilla que se pierde bajo el panal */
+.cm-panal::before {
+  content: "";
+  position: absolute;
+  inset: -18% -12%;
+  transform: translateZ(-40px);
+  background:
+    radial-gradient(closest-side, rgba(255, 10, 130, 0.16), transparent),
+    repeating-linear-gradient(0deg, rgba(167, 139, 250, 0.1) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(90deg, rgba(167, 139, 250, 0.1) 0 1px, transparent 1px 34px);
+  -webkit-mask: radial-gradient(closest-side, #000 40%, transparent);
+  mask: radial-gradient(closest-side, #000 40%, transparent);
+  pointer-events: none;
+}
+
+.cm-red {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: translateZ(-20px);
+  pointer-events: none;
+}
+.cm-red-base { stroke: rgba(167, 139, 250, 0.22); stroke-width: 1.2; }
+.cm-red-dato {
+  stroke: var(--cm-mag);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.08 0.92;
+  stroke-dashoffset: 1;
+  opacity: 0.35;
+}
+.cm-red .is-on .cm-red-base { stroke: rgba(255, 10, 130, 0.5); }
+.cm-red .is-on .cm-red-dato { opacity: 1; stroke: #fff; }
+.cm.is-vivo .cm-red-dato { animation: cm-dato 2.4s linear var(--d, 0s) infinite; }
+@keyframes cm-dato { to { stroke-dashoffset: 0; } }
+
+.cm-celdas { position: absolute; inset: 0; transform-style: preserve-3d; }
+
+.cm-hex {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+.cm-hex-3d {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(0);
+  transition: transform 0.6s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.cm.is-vivo .cm-hex-3d { animation: cm-flota 6s ease-in-out calc(var(--i) * -0.9s) infinite; }
+@keyframes cm-flota {
+  0%, 100% { translate: 0 0 0; }
+  50% { translate: 0 0 6px; }
+}
+.cm-hex:hover .cm-hex-3d { transform: translateZ(14px); }
+.cm-hex.is-activo .cm-hex-3d { transform: translateZ(34px); }
+
+.cm-cara {
+  position: absolute;
+  inset: 0;
+  clip-path: var(--cm-hex);
+}
+/* El canto: tres capas cada vez más oscuras debajo de la tapa */
+.cm-canto {
+  transform: translateZ(calc(var(--z) * 1px));
+  background: linear-gradient(180deg, #2a1027, #12070f);
+}
+.cm-hex.is-activo .cm-canto { background: linear-gradient(180deg, #5a0f3a, #1d0716); }
+/* El borde: la luz que gira, recortada por la tapa */
+.cm-borde { background: rgba(255, 10, 130, 0.18); opacity: 0.55; }
+.cm-borde::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 124%;
+  aspect-ratio: 1;
+  margin: -62% 0 0 -62%;
+  background: conic-gradient(transparent 200deg, var(--cm-mag) 290deg, #fff 335deg, transparent 360deg);
+}
+.cm-hex.is-activo .cm-borde { opacity: 1; background: rgba(255, 10, 130, 0.3); }
+.cm-hex.is-activo .cm-borde::before {
+  background:
+    conic-gradient(transparent 150deg, var(--cm-vio) 240deg, var(--cm-mag) 300deg, #fff 340deg, transparent 360deg),
+    conic-gradient(from 180deg, transparent 260deg, var(--cm-oro) 335deg, transparent 360deg);
+}
+.cm.is-vivo .cm-borde::before { animation: cm-gira 3.2s linear calc(var(--i) * -0.5s) infinite; }
+.cm.is-vivo .cm-hex.is-activo .cm-borde::before { animation-duration: 2.2s; }
+
+.cm-tapa {
+  inset: 2.2%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6%;
+  background:
+    radial-gradient(120% 80% at 30% 10%, rgba(255, 255, 255, 0.1), transparent 55%),
+    linear-gradient(160deg, #22121f 0%, #140a13 55%, #0b060b 100%);
+  color: rgba(255, 255, 255, 0.72);
+  transition: background 0.4s;
+}
+.cm-hex.is-activo .cm-tapa {
+  background:
+    radial-gradient(120% 80% at 30% 10%, rgba(255, 255, 255, 0.16), transparent 55%),
+    radial-gradient(70% 60% at 50% 60%, rgba(255, 10, 130, 0.35), transparent 70%),
+    linear-gradient(160deg, #3a1030 0%, #1e0a1a 55%, #10060d 100%);
+  color: #fff;
+}
+.cm-hex-ico { width: 24%; aspect-ratio: 1; color: var(--cm-mag); transition: color 0.3s, filter 0.3s; }
+.cm-hex-ico svg { width: 100%; height: 100%; }
+.cm-hex.is-activo .cm-hex-ico { color: #fff; filter: drop-shadow(0 0 8px var(--cm-mag)); }
+.cm-hex-clave {
+  font-family: var(--font-display);
+  font-size: clamp(8px, 1vw, 12px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.cm-hex-n {
+  font-family: var(--font-display);
+  font-size: clamp(7px, 0.7vw, 9px);
+  letter-spacing: 0.3em;
+  color: rgba(255, 10, 130, 0.7);
+}
+.cm-hex:focus-visible .cm-tapa { box-shadow: inset 0 0 0 2px var(--cm-oro); }
+
+/* ── La consola ── */
+.cm-consola {
+  position: relative;
+  text-align: left;
+  padding: clamp(22px, 2.6vw, 34px);
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 90% at 20% 0%, rgba(255, 255, 255, 0.07), transparent 55%),
+    radial-gradient(80% 70% at 100% 100%, rgba(255, 10, 130, 0.12), transparent 70%),
+    linear-gradient(160deg, #1d1220 0%, #130b14 48%, #0b070b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.7),
+    0 2px 0 #2a1426,
+    0 4px 0 #22101f,
+    0 6px 0 #1a0c18,
+    0 8px 0 #130911,
+    0 10px 0 #0d060c,
+    0 26px 50px -14px rgba(255, 10, 130, 0.38),
+    0 50px 80px -30px rgba(0, 0, 0, 0.95);
+}
+.cm-consola-haz {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  overflow: hidden;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+/* 160 % del ancho cubre también la consola alta y angosta del celular */
+.cm-consola-haz::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 160%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background:
+    conic-gradient(transparent 210deg, var(--cm-mag) 300deg, #fff 342deg, transparent 360deg),
+    conic-gradient(from 180deg, transparent 280deg, var(--cm-oro) 340deg, transparent 360deg);
+}
+.cm.is-vivo .cm-consola-haz::before { animation: cm-gira 4s linear infinite; }
+
+.cm-consola-cab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(240, 240, 240, 0.7);
+}
+.cm-consola-total { margin-left: auto; color: rgba(255, 10, 130, 0.75); }
+.cm-led {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cm-mag);
+  box-shadow: 0 0 10px var(--cm-mag);
+}
+.cm.is-vivo .cm-led::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid var(--cm-mag);
+  animation: cm-led 1.6s ease-out infinite;
+}
+@keyframes cm-led { to { transform: scale(3); opacity: 0; } }
+
+.cm-consola-cuerpo { min-height: 190px; }
+.cm-consola-ico {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--cm-mag), #7c3aed);
+  box-shadow: 0 10px 26px -8px rgba(255, 10, 130, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.cm-consola-ico svg { width: 22px; height: 22px; }
+.cm-consola-t {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.9vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.2;
+  background: linear-gradient(100deg, #fff 0%, #ffd1ea 40%, var(--cm-mag) 70%, #fff 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.cm-consola-textos { display: grid; }
+.cm-consola-p { grid-area: 1 / 1; visibility: hidden; margin: 0; font-size: 0.95rem; line-height: 1.75; color: var(--text-muted); }
+.cm-consola-p.is-on { visibility: visible; }
+.cm.is-vivo .cm-consola-cuerpo > * { animation: cm-entra 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.cm.is-vivo .cm-consola-t { animation: cm-entra 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.06s backwards, cm-brillo 5s ease-in-out infinite alternate; }
+.cm.is-vivo .cm-consola-textos { animation-delay: 0.12s; }
+@keyframes cm-entra { from { opacity: 0; transform: translateY(12px); } }
+@keyframes cm-brillo { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+
+.cm-onda { width: 100%; height: 34px; margin: 22px 0 18px; overflow: hidden; }
+.cm-onda svg { display: block; width: 120%; height: 100%; filter: drop-shadow(0 0 4px var(--cm-mag)); }
+.cm-onda path { fill: none; stroke: var(--cm-mag); stroke-width: 1.6; opacity: 0.8; }
+.cm.is-vivo .cm-onda svg { animation: cm-onda 1.8s linear infinite; will-change: transform; }
+/* Un período de la onda: 60 de las 360 unidades del dibujo */
+@keyframes cm-onda { to { transform: translateX(-16.6667%); } }
+
+.cm-consola-pie { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.cm-pasos { display: flex; gap: 6px; }
+.cm-pasos i {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 3px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.12);
+  transition: width 0.4s;
+}
+.cm-pasos i.is-hecho { background: rgba(255, 10, 130, 0.45); }
+.cm-pasos i.is-on { width: 36px; }
+.cm-pasos i.is-on::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--cm-mag), var(--cm-oro));
+  transform-origin: left;
+}
+.cm.is-vivo .cm-pasos i.is-on::after { animation: cm-tiempo var(--cm-paso) linear; }
+@keyframes cm-tiempo { from { transform: scaleX(0); } }
+
+.cm-flechas { display: flex; gap: 8px; }
+.cm-flecha {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s, transform 0.25s;
+}
+.cm-flecha.lumen-pulso { background: rgba(255, 10, 130, 0.18); border-color: var(--cm-mag); transform: scale(1.06); }
+
+/* ── Pantallas medianas y teléfono: panal arriba, consola abajo ── */
+@media (max-width: 960px) {
+  .cm { grid-template-columns: 1fr; gap: 12px; }
+  .cm-escena { padding: 2% 4% 6%; }
+  .cm-consola-cuerpo { min-height: 0; }
+}
+@media (max-width: 560px) {
+  .cm-panal { transform: rotateX(18deg) rotateZ(-3deg); }
+  .cm-hex-clave { font-size: clamp(7.5px, 2.25vw, 10px); letter-spacing: 0.02em; }
+  .cm-hex-n { display: none; }
+  .cm-hex.is-activo .cm-hex-3d { transform: translateZ(22px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-panal, .cm-hex-3d { transition: none; }
+  .cm *, .cm *::before, .cm *::after { animation: none !important; }
+}

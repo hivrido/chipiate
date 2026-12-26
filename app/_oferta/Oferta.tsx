@@ -34,6 +34,8 @@ import Medicion from "./Medicion";
 import PausaFuera from "../components/ui/PausaFuera";
 import Aparece from "../components/ui/Aparece";
 import Asistente from "./Asistente";
+import ColmenaModulos from "./ColmenaModulos";
+import CasosAnillo from "./CasosAnillo";
 import {
   AREAS,
   FAQ,
@@ -250,6 +252,8 @@ function Oferta({ lang, t }: P) {
             { slug: t.tabSlug.productos, label: t.tabs.productos, contenido: <Productos lang={lang} t={t} /> },
           ]}
         />
+        {/* Al pie de todas las pestañas: el panal 3D con los seis módulos */}
+        <ColmenaModulos textos={t.modulos} />
       </div>
     </section>
   );
@@ -388,6 +392,19 @@ function Faq({ lang, t, preguntas }: P & { preguntas: Pregunta[] }) {
   );
 }
 
+/* «Ya corren solos»: los casos de uso en un anillo de tarjetas. */
+function Casos({ t }: P) {
+  const { eyebrow, titulo, ...textos } = t.casos;
+  return (
+    <section className="ofx-sec ofx-casos" id="casos" aria-label={eyebrow}>
+      <div className="section-container">
+        <SectionTitle eyebrow={eyebrow} lines={[...titulo]} />
+        <CasosAnillo textos={textos} />
+      </div>
+    </section>
+  );
+}
+
 function Cierre({ t, mensaje }: P & { mensaje: string }) {
   const href = wa(whatsappNumber, mensaje);
   return (
@@ -424,6 +441,7 @@ export function PaginaOferta({ lang }: { lang: Lang }) {
       <Fundadores {...p} />
       <Testimonios {...p} />
       <Faq {...p} preguntas={FAQ} />
+      <Casos {...p} />
       <Cierre {...p} mensaje={t.msj.general} />
     </div>
   );
@@ -487,6 +505,7 @@ export function PaginaRubro({ lang, rubro }: { lang: Lang; rubro: Rubro }) {
       <Fundadores {...p} />
       <Testimonios {...p} />
       <Faq {...p} preguntas={[...rubro.faq, ...FAQ]} />
+      <Casos {...p} />
       <Rubros {...p} excepto={rubro.slug} />
       <Cierre {...p} mensaje={t.msj.rubro(rubro.nombre[lang])} />
     </div>
