@@ -56,8 +56,10 @@ pide ffmpeg). Llevan «VIDEO DE PRUEBA» grabado en la imagen.
 Repo público `https://github.com/hivrido/chipiate`, rama `main`; el push no
 publica. Proyecto `chipiate` de Vercel (equipo fuxxia), en
 https://chipiate.vercel.app: se publica desde una copia limpia de `HEAD`.
-`vercel.json` declara `nextjs`. **Primero el panel y después el sitio**: sin las
-migraciones 017 a 019 el formulario «Avisame» no tiene dónde guardar.
+`vercel.json` declara `nextjs`. Un cambio que toca a los
+dos va **primero en el panel y después acá**. La plataforma está en producción
+desde el 27/12/2026, con `CENTRAL_URL`, `CHIPIATE_SITIO_CLAVE` y `SITIO_URL` en Vercel.
+El menú muestra planes, eventos y artistas recién cuando hay alguno publicado.
 
 La demostración es otro proyecto, `chipiate-demo` (https://chipiate-demo.vercel.app),
 con su propio panel y su propia base. Cómo rehacerla está en el CLAUDE.md del panel.
