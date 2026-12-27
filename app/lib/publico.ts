@@ -64,7 +64,7 @@ async function delPanel(): Promise<Respuesta | null> {
   const c = central();
   if (!c) return null;
   try {
-    const r = await fetch(`${c.url}/api/sitio/publico`, { headers: { "x-chipiate-clave": c.clave }, next: { revalidate: 60, tags: ["publico"] }, signal: AbortSignal.timeout(8000) });
+    const r = await fetch(`${c.url}/api/sitio/publico/`, { headers: { "x-chipiate-clave": c.clave }, next: { revalidate: 60, tags: ["publico"] }, signal: AbortSignal.timeout(8000) });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     return await r.json();
   } catch (e) { console.error("[chipiate] el panel no respondió", e); return null; }

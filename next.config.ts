@@ -11,6 +11,8 @@ const SEGURAS = [
 /* Una dirección con enlace personal no viaja a ningún otro sitio ni queda guardada. */
 const PERSONALES = [{ key: "Referrer-Policy", value: "no-referrer" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Cache-Control", value: "private, no-store" }];
 
+const PANEL = process.env.CENTRAL_URL?.replace(/\/$/, "");
+
 const nextConfig: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
@@ -24,10 +26,15 @@ const nextConfig: NextConfig = {
     { source: "/play/okupas", destination: "/", permanent: true },
   ],
   /* Los videos de prueba, con la forma de dirección del proveedor real (app/api/muestra). Sin la clave no hay nada que servir. */
-  rewrites: async () => (process.env.VIDEO_CLAVE ? [{ source: "/bcdn_token=:sello/:ruta*", destination: "/api/muestra/:sello/:ruta*" }] : []),
+  rewrites: async () => [
+    ...(process.env.VIDEO_CLAVE ? [{ source: "/bcdn_token=:sello/:ruta*", destination: "/api/muestra/:sello/:ruta*" }] : []),
+    /* El panel de gestión se ve en /panel, pero corre aparte (skynet/chipiate-panel). Los archivos van sin la barra final. */
+    ...(PANEL ? [{ source: "/panel", destination: `${PANEL}/` }, { source: "/panel/:archivo(.*\\.\\w+)", destination: `${PANEL}/:archivo` }, { source: "/panel/:ruta*", destination: `${PANEL}/:ruta*/` }] : []),
+  ],
   outputFileTracingIncludes: process.env.VIDEO_CLAVE ? { "/api/muestra/*": ["./muestra/**/*"] } : {},
   headers: async () => [
-    { source: "/:ruta*", headers: SEGURAS },
+    /* El panel manda las suyas: usa la cámara para leer entradas. */
+    { source: "/:ruta((?!panel(?:/|$)).*)", headers: SEGURAS },
     { source: "/images/:ruta*", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }] },
     ...["/entrada/:token*", "/pagar/:token*", "/mi-espacio/:token*"].map((source) => ({ source, headers: PERSONALES })),
   ],

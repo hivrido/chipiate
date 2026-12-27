@@ -3,7 +3,7 @@ import { cache } from "react";
 import { createHmac } from "node:crypto";
 import { cookies } from "next/headers";
 
-/* La línea con el panel (hivrido-control). Todo lo que se guarda pasa por acá:
+/* La línea con el panel (skynet/chipiate-panel). Todo lo que se guarda pasa por acá:
    el navegador nunca habla con el panel ni conoce esta clave. */
 
 const SIN = "No pudimos conectarnos. Probá de nuevo en un momento.";
@@ -21,7 +21,7 @@ export async function pedir<T>(que: string, cuerpo: object): Promise<T> {
   if (!c) throw new Rechazo(SIN, 503);
   let r: Response;
   try {
-    r = await fetch(`${c.url}/api/sitio/${que}`, { method: "POST", cache: "no-store", signal: AbortSignal.timeout(20_000), headers: { "Content-Type": "application/json", "x-chipiate-clave": c.clave }, body: JSON.stringify(cuerpo) });
+    r = await fetch(`${c.url}/api/sitio/${que}/`, { method: "POST", cache: "no-store", signal: AbortSignal.timeout(20_000), headers: { "Content-Type": "application/json", "x-chipiate-clave": c.clave }, body: JSON.stringify(cuerpo) });
   } catch (e) { console.error("[chipiate] panel", que, e); throw new Rechazo(SIN, 502); }
   const d = await r.json().catch(() => ({}));
   if (r.ok) return d as T;
