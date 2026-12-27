@@ -1,6 +1,3 @@
-/**
- * La dirección pública del sitio: canonical, Open Graph, sitemap y datos
- * estructurados salen de acá. Si Chipiate pasa a un dominio propio, se cambia
- * en este único lugar (y en el proyecto de Vercel).
- */
-export const SITE = "https://chipiate.vercel.app";
+/** La dirección pública. Al tener dominio propio, cargar SITIO_URL en Vercel. */
+const propio = process.env.SITIO_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3440");
+export const SITE = propio.replace(/\/$/, "");

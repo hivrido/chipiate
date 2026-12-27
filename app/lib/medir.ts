@@ -1,10 +1,10 @@
+declare global {
+  interface Window { gtag?: (...args: unknown[]) => void }
+}
+
 /**
- * Un evento de medición. Va a la misma cola de `gtag` que los clics de
- * contacto (GoogleTag.tsx): hoy lo recibe la etiqueta de Ads y, el día que se
- * cargue `NEXT_PUBLIC_GA4_ID`, aparece en Analytics sin tocar código.
- *
- * Regla: ningún parámetro lleva datos de la persona (nombre, teléfono, mail,
- * lo que escribió en un formulario). Solo qué hizo y dónde.
+ * Un evento de medición. No hace nada mientras el sitio no tenga su propia
+ * etiqueta de Google. Ningún parámetro lleva datos de la persona.
  */
 export function medir(evento: string, params: Record<string, string | number> = {}) {
   if (typeof window === "undefined") return;

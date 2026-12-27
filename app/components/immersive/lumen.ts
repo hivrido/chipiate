@@ -40,6 +40,7 @@ const BOTONES = [
   "button",
   "[role='button']",
   "a[class*='btn']",
+  ".play-btn",
   "a[class*='Btn']",
   "a[class*='cta']",
   "a[class*='boton']",

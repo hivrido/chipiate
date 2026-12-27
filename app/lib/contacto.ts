@@ -1,26 +1,23 @@
 /**
- * Contacto de Chipiate: la única fuente del número y de la forma de los
- * enlaces a WhatsApp.
- *
- * Todos los enlaces salen de `whatsapp()`, en un solo formato, y cada origen
- * lleva su propio mensaje: al leer el chat se sabe de dónde llegó la consulta.
+ * Contacto de Chipiate: la única fuente del número y la forma de los
+ * enlaces. El WhatsApp y el Instagram son, por ahora, los de Hivrido.
  */
 
 export const WHATSAPP_NUMERO = "5491156072460";
+export const INSTAGRAM = "https://www.instagram.com/hivrido.product.x1_ok/";
 
 /** Enlace a WhatsApp con el mensaje precargado. */
 export const whatsapp = (mensaje: string) =>
   `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;
 
-/** Nombre legible de cada página, para decir de dónde viene el mensaje. */
+/** Nombre legible de cada sección, para decir de dónde viene el mensaje. */
 const SECCIONES: [RegExp, string][] = [
-  [/^\/en\/?$/, "la portada (inglés)"],
-  [/^\/en\/.+/, "una página de rubro (inglés)"],
+  [/^\/okupas/, "Okupas"],
+  [/^\/play\//, "la ficha de una obra"],
   [/^\/$/, "la portada"],
-  [/^\/.+/, "una página de rubro"],
 ];
 
-/** "la portada", "una página de rubro"… según la ruta. Vacío si no se reconoce. */
+/** "Diseño web", "Chipiate PLAY"… según la ruta. Vacío si no se reconoce. */
 export function seccionDe(ruta: string): string {
   return SECCIONES.find(([re]) => re.test(ruta))?.[1] ?? "";
 }

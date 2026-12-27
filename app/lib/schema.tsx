@@ -1,47 +1,54 @@
-/**
- * Datos estructurados (schema.org) compartidos por las páginas.
- *
- * Solo declaran lo que el sitio ya dice: nombre, contacto y ciudad. Nada de
- * puntajes ni reseñas: no hay votos reales detrás, y Google sanciona los que
- * se inventan.
- */
+/** Datos estructurados (schema.org). Solo declaran lo que el sitio ya dice. */
 
-import { WHATSAPP_NUMERO } from "./contacto";
+import { INSTAGRAM } from "./contacto";
 import { SITE } from "./sitio";
 
 export { SITE };
 const ORG_ID = `${SITE}/#organization`;
 
-/** La organización, como negocio de servicios con sede en Buenos Aires. */
 export const organizacion = {
-  "@type": ["Organization", "ProfessionalService"],
+  "@type": "Organization",
   "@id": ORG_ID,
   name: "Chipiate",
+  alternateName: "Chipiate PLAY",
   url: `${SITE}/`,
-  logo: { "@type": "ImageObject", url: `${SITE}/images/logo/chipiate.png`, width: 1200, height: 274 },
-  image: `${SITE}/images/og/chipiate-es.jpg`,
-  telephone: `+${WHATSAPP_NUMERO}`,
-  address: { "@type": "PostalAddress", addressLocality: "Buenos Aires", addressCountry: "AR" },
-  areaServed: "AR",
-  contactPoint: {
-    "@type": "ContactPoint",
-    contactType: "sales",
-    telephone: `+${WHATSAPP_NUMERO}`,
-    availableLanguage: ["es", "en"],
-  },
+  logo: { "@type": "ImageObject", url: `${SITE}/images/logo/chipiate-512.png`, width: 512, height: 512 },
+  sameAs: [INSTAGRAM],
 };
+
+export const sitioWeb = {
+  "@type": "WebSite",
+  "@id": `${SITE}/#website`,
+  name: "Chipiate PLAY",
+  alternateName: "Chipiate",
+  url: `${SITE}/`,
+  inLanguage: "es-AR",
+  publisher: { "@id": ORG_ID },
+};
+
+/** Migas: de la portada a la página. Cada paso es [nombre, ruta con barra final]. */
+export function migas(pasos: [string, string][]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: pasos.map(([name, ruta], i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name,
+      item: `${SITE}${ruta}`,
+    })),
+  };
+}
+
+/** "1h 13m", "89m", "8m" → duración ISO 8601. Sin dato, undefined. */
+export function duracionIso(d?: string): string | undefined {
+  if (!d) return undefined;
+  const h = /(\d+)\s*h/.exec(d)?.[1];
+  const m = /(\d+)\s*m/.exec(d)?.[1];
+  if (!h && !m) return undefined;
+  return `PT${h ? `${h}H` : ""}${m ? `${m}M` : ""}`;
+}
 
 /** El bloque <script type="application/ld+json">. */
 export function JsonLd({ data }: { data: unknown }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
-}
-
-/**
- * Las páginas en inglés comparten el layout raíz, que declara `lang="es-AR"`.
- * Este script corre antes de que se pinte la página y corrige el idioma del
- * documento: lectores de pantalla y traductores leen el inglés como inglés.
- * Para los buscadores ya está el `hreflang` de los metadatos.
- */
-export function IdiomaIngles() {
-  return <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.lang="en"' }} />;
 }
