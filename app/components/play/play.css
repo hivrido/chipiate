@@ -610,6 +610,7 @@ html:has(.mp-app) body { overflow-y: visible; }
   height: 2px;
   border-radius: 2px;
   background: rgba(255, 255, 255, 0.2);
+  transition: background 0.3s;
   overflow: hidden;
 }
 .hp-hero-tick-bar i {
@@ -621,6 +622,7 @@ html:has(.mp-app) body { overflow-y: visible; }
   animation: hp-fill linear both;
 }
 .hp-hero-tick.is-done .hp-hero-tick-bar { background: rgba(255, 255, 255, 0.45); }
+.hp-hero-tick:hover .hp-hero-tick-bar { background: rgba(255, 255, 255, 0.6); }
 @keyframes hp-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* ── FILAS ──────────────────────────────────────────────────────────────── */

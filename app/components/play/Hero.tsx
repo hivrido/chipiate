@@ -209,7 +209,8 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="hp-hero-progress" role="tablist" aria-label="Elegir destacado">
+      {/* Sin Lumen: son líneas finas y la luz les dibujaba un recuadro encima. */}
+      <div className="hp-hero-progress" role="tablist" aria-label="Elegir destacado" data-lumen="off">
         {FEATURED.map((item, i) => (
           <button
             key={item.id}

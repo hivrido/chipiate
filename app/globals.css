@@ -401,7 +401,7 @@ a { text-decoration: none; color: inherit; }
 }
 @keyframes hv-logo-sweep {
   from { transform: translateX(-120px); opacity: 1; }
-  to { transform: translateX(1160px); opacity: 0; }
+  to { transform: translateX(1360px); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hv-logo-fill, .hv-logo-stroke, .hv-logo-sweep { animation: none !important; }
