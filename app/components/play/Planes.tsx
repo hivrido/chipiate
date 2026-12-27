@@ -44,7 +44,7 @@ function Sala({ cupo, quedan }: { cupo: number; quedan: number }) {
 }
 
 export default function Planes({ planes, beneficios, pases, quien }: { planes: Plan[]; beneficios: Beneficio[]; pases: Pase[]; quien: Miembro | null }) {
-  const { demo } = useCatalogo(), reservado = quien?.compras.filter((c) => c.estado === "reservada") ?? [], [periodo, setPeriodo] = useState<Periodo>("mes"), [pedido, setPedido] = useState<Pedido | null>(null), pagos = planes.filter((p) => !p.gratis);
+  const { demo, cobra } = useCatalogo(), reservado = quien?.compras.filter((c) => c.estado === "reservada") ?? [], [periodo, setPeriodo] = useState<Periodo>("mes"), [pedido, setPedido] = useState<Pedido | null>(null), pagos = planes.filter((p) => !p.gratis);
   const abrir = (que: Que) => setPedido((p) => ({ n: (p?.n ?? 0) + 1, abierto: true, que })), cerrar = () => setPedido((p) => p && { ...p, abierto: false });
   const ahorro = Math.max(0, ...pagos.map((p) => 1 - Number(p.anual ?? 0) / (12 * Number(p.mensual || 1)))), propuesto = pagos.some((p) => !p.a_la_venta), mio = (quien?.membresia ?? quien?.plan)?.codigo;
   return (
@@ -72,7 +72,7 @@ export default function Planes({ planes, beneficios, pases, quien }: { planes: P
           );
         })}
       </div>
-      {!demo && pagos.length > 0 && <p className="pl-prueba"><b>Hoy no pagás nada.</b> Reservás tu lugar y te escribimos cuando se abra el pago.</p>}
+      {!demo && pagos.length > 0 && <p className="pl-prueba"><b>{cobra ? "Los planes todavía no se pagan." : "Hoy no pagás nada."}</b> Reservás tu lugar y te escribimos cuando se abra el pago.</p>}
       {demo && propuesto && <p className="pl-prueba"><b>Modo prueba.</b> Los precios son una propuesta y las compras no cobran nada.</p>}
 
       {beneficios.length > 0 && (

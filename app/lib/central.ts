@@ -65,10 +65,11 @@ export type Miembro = {
   /** El plan que pagó, aunque hoy esté en pausa y use el gratis. */
   membresia: { codigo: string; nombre: string; estado: "activa" | "gracia" | "pausada"; hasta: string | null; renueva: boolean; periodo: Periodo; origen: "alta" | "regalo" | "cortesia"; siguiente: string | null; arrepentirse: boolean } | null;
   titulos: { slug: string; titulo: string }[]; entradas: { token: string; estado: EstadoEntrada; evento: string; titulo: string; inicio: string; sede: string | null }[];
-  compras: { token: string; numero: number; detalle: string; total: number; estado: EstadoOrden; en: string; clase?: Orden["clase"]; plan?: string | null; pase?: string | null }[]; pases: { grupo: string; nivel: string; beneficios: string[] }[];
+  compras: { modo?: Orden["modo"]; token: string; numero: number; detalle: string; total: number; estado: EstadoOrden; en: string; clase?: Orden["clase"]; plan?: string | null; pase?: string | null }[]; pases: { grupo: string; nivel: string; beneficios: string[] }[];
   votaciones: { id: string; titulo: string; opciones: string[]; cierra: string; mio: number | null }[]; contenidos: { titulo: string; tipo: string; enlace: string | null; publicidad: boolean; en: string; artista: string | null }[];
 };
 export type Orden = {
+  modo: "prueba" | "real"; pide_email?: boolean; en_curso?: boolean;
   numero: number; clase: "suscripcion" | "renovacion" | "cambio" | "regalo" | "pase" | "entrada"; detalle: string; bruto: number; descuento: number; total: number; vence: string; pagada: string | null; estado: EstadoOrden; rechazos: number;
   aclaracion: string | null; renueva: { fecha: string; monto: number } | null; entrada: string | null; evento: { slug: string; titulo: string; inicio: string } | null; mercadopago: boolean;
 };

@@ -16,8 +16,8 @@ const TRATO = [
   ["Diez días para pensarlo", "Si te arrepentís de la compra, te devolvemos todo."],
   ["Sin monedas ni vueltas", "Un precio en pesos. Lo que ves es lo que pagás."],
 ];
-const PREGUNTAS: [string, React.ReactNode][] = [
-  ["¿Tengo que pagar ahora?", <>No. Hoy reservás y no pagás nada. Cuando se abra el pago te escribimos y decidís. La reserva la cancelás cuando quieras desde <Link className="fo-enlace" href="/mi-espacio/">tu espacio</Link>.</>],
+const preguntas = (cobra: boolean): [string, React.ReactNode][] => [
+  ["¿Tengo que pagar ahora?", <>{cobra ? "El Pase Fundador se paga una sola vez, con Mercado Pago, y queda a tu nombre en el momento. Los planes todavía no se pagan: los reservás." : "No. Hoy reservás y no pagás nada."} Cuando se abra el pago te escribimos y decidís. La reserva la cancelás cuando quieras desde <Link className="fo-enlace" href="/mi-espacio/">tu espacio</Link>.</>],
   ["¿Qué puedo ver hoy?", "Los tráilers, la ficha de cada obra y los perfiles de quienes la hacen. Las obras completas se van a ir habilitando, y te avisamos con cada una."],
   ["¿Qué pasa cuando vence?", "Te avisamos siete días antes. Cuando vence tenés cinco días para renovar sin perder nada, y si no querés seguir, termina ahí."],
   ["¿Puedo cambiar de plan?", <>Cuando quieras, desde <Link className="fo-enlace" href="/mi-espacio/">tu espacio</Link>. Si subís, te descontamos los días que ya pagaste. Si bajás, el cambio corre desde la próxima renovación.</>],
@@ -43,7 +43,7 @@ export default async function Page() {
             <ul className="pl-trato">{TRATO.map(([t, x]) => <li key={t}><b>{t}</b><span>{x}</span></li>)}</ul>
             <section className="pg-bloque pg-preguntas">
               <h2 className="pg-h2">Antes de sumarte</h2>
-              <div>{PREGUNTAS.map(([p, r]) => <details key={p} name="preguntas"><summary>{p}</summary><p>{r}</p></details>)}</div>
+              <div>{preguntas(d.cobra).map(([p, r]) => <details key={p} name="preguntas"><summary>{p}</summary><p>{r}</p></details>)}</div>
             </section>
           </>
         )}

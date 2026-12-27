@@ -190,7 +190,7 @@ export default function MiEspacio({ m, hayPlanes, hayEventos }: { m: Miembro; ha
             </section>
           )}
           <Titulos m={m} />
-          {compras.length > 0 && <section className="es-caja" aria-label="Tus compras"><h2 className="ev-h2">Tus compras</h2><ul className="es-lista">{compras.map((c) => <li key={c.token}><Link href={`/pagar/${c.token}/`}><span><b>{c.detalle}</b><small>{COMPRA[c.estado]}, {fecha(c.en)}</small></span><span className="es-monto">{pesos(c.total)}</span></Link></li>)}</ul></section>}
+          {compras.length > 0 && <section className="es-caja" aria-label="Tus compras"><h2 className="ev-h2">Tus compras</h2><ul className="es-lista">{compras.map((c) => <li key={c.token}><Link href={`/pagar/${c.token}/`}><span><b>{c.detalle}</b><small>{c.modo === "real" && c.estado === "pagada" ? "Pagada" : COMPRA[c.estado]}, {fecha(c.en)}</small></span><span className="es-monto">{pesos(c.total)}</span></Link></li>)}</ul></section>}
           <Datos m={m} />
         </div>
       </div>

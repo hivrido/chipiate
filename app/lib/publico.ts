@@ -25,8 +25,8 @@ export type Plan = { codigo: string; nombre: string; bajada: string | null; grat
 export type Beneficio = { nombre: string; valores: Record<string, string> };
 export type Pase = { id: string; grupo: string; nivel: string; obra: string | null; precio: number; cupo: number; quedan: number; beneficios: string[]; en_creditos: boolean; aclaracion: string; a_la_venta: boolean };
 export type Contenido = { titulo: string; tipo: string; plan: string; en: string; publicidad: boolean; obra: string | null; artista: string | null; enlace: string | null };
-type Respuesta = { demo: boolean; obras: Obra[]; colecciones: Coleccion[]; artistas: Artista[]; eventos: Evento[]; planes: Plan[]; beneficios: Beneficio[]; pases: Pase[]; contenidos: Contenido[] };
-export type Datos = Omit<Respuesta, "obras"> & { obras: Entry[]; fichas: Ficha[] };
+type Respuesta = { demo: boolean; cobra?: string[]; obras: Obra[]; colecciones: Coleccion[]; artistas: Artista[]; eventos: Evento[]; planes: Plan[]; beneficios: Beneficio[]; pases: Pase[]; contenidos: Contenido[] };
+export type Datos = Omit<Respuesta, "obras" | "cobra"> & { cobra: boolean; obras: Entry[]; fichas: Ficha[] };
 
 export const RESULTADO: Record<string, string> = { ganador: "Ganó", mencion: "Mención", nominacion: "Nominación", seleccion: "Selección oficial" };
 const ROTULO: Record<string, string> = { corto: "Cortometraje", especial: "Especial", artistas: "Contenido con artistas" };
@@ -80,5 +80,5 @@ export function oficio(d: Pick<Datos, "obras">, a: Artista): string {
 }
 export const datos = cache(async (): Promise<Datos> => {
   const p = await delPanel(), obras = p?.obras.length ? p.obras.map((o) => unir(o, BASE.find((b) => b.id === o.slug))) : BASE;
-  return { demo: p?.demo ?? false, colecciones: p?.colecciones ?? COLECCIONES, artistas: p?.artistas ?? [], eventos: p?.eventos ?? [], planes: p?.planes ?? [], beneficios: p?.beneficios ?? [], pases: p?.pases ?? [], contenidos: p?.contenidos ?? [], obras, fichas: obras.map(aFicha) };
+  return { demo: p?.demo ?? false, cobra: p?.cobra?.includes("pase") ?? false, colecciones: p?.colecciones ?? COLECCIONES, artistas: p?.artistas ?? [], eventos: p?.eventos ?? [], planes: p?.planes ?? [], beneficios: p?.beneficios ?? [], pases: p?.pases ?? [], contenidos: p?.contenidos ?? [], obras, fichas: obras.map(aFicha) };
 });

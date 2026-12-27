@@ -76,7 +76,7 @@ export default async function RootLayout({
         <Lumen />
         {/* Lo decide la base: en la de demostración el cartel no se puede sacar. */}
         {d.demo && <aside className="demo-cartel" aria-label="Aviso">Datos de demostración</aside>}
-        <Catalogo fichas={d.fichas} demo={d.demo} hay={{ eventos: d.eventos.some((e) => e.estado === "publicado"), planes: d.planes.length > 0, artistas: d.artistas.length > 0 }}>
+        <Catalogo fichas={d.fichas} demo={d.demo} cobra={d.cobra} hay={{ eventos: d.eventos.some((e) => e.estado === "publicado"), planes: d.planes.length > 0, artistas: d.artistas.length > 0 }}>
           {children}
         </Catalogo>
       </body>

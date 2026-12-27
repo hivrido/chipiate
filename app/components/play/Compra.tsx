@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * Sumarse a un plan, regalarlo, cambiarlo o tomar un pase. Hasta que se abra el
- * cobro queda reservado, sin pagar; en la demostración sigue al pago de prueba. El precio que vale es el que
+ * Sumarse a un plan, regalarlo, cambiarlo o tomar un pase. El pase se paga con Mercado
+ * Pago cuando el panel tiene el cobro abierto; lo demás queda reservado, sin pagar; en la demostración sigue al pago de prueba. El precio que vale es el que
  * calcula el panel: lo de acá es para mostrarlo.
  */
 
@@ -24,7 +24,7 @@ export const precioDe = (p: Plan, periodo: Periodo) => Number((periodo === "anio
 const PERIODOS: [Periodo, string][] = [["mes", "Por mes"], ["anio", "Por año"]];
 
 function Formulario({ que, planes, desde, quien, alCerrar }: { que: Que; planes: Plan[]; desde: Periodo; quien: Miembro | null; alCerrar: () => void }) {
-  const router = useRouter(), { demo } = useCatalogo(), [periodo, setPeriodo] = useState(desde), [plan, setPlan] = useState(que.clase === "pase" ? null : que.plan);
+  const router = useRouter(), { demo, cobra } = useCatalogo(), paga = cobra && que.clase === "pase", [periodo, setPeriodo] = useState(desde), [plan, setPlan] = useState(que.clase === "pase" ? null : que.plan);
   const cambia = que.clase === "suscripcion" && !!quien?.membresia, compra = useEnvio<{ orden: string }>("comprar"), cambio = useEnvio<{ token?: string; desde?: string }>("miembro");
   const { va, error } = cambia ? cambio : compra, pase = que.clase === "pase" ? que.pase : null, total = pase ? pase.precio : precioDe(plan!, periodo), corre = cambio.listo?.desde;
   const seguir = async (e: React.SyntheticEvent<HTMLFormElement>) => {
@@ -59,8 +59,8 @@ function Formulario({ que, planes, desde, quien, alCerrar }: { que: Que; planes:
             {!quien?.avisos && !cambia && <Tilde name="acepta">{PERMISO.comprar}</Tilde>}
             <Trampa />
             <Falla>{error}</Falla>
-            <Mandar va={va || !!compra.listo || !!cambio.listo} clase="is-gold">{!demo ? "Reservar sin pagar" : cambia ? "Cambiar de plan" : "Seguir al pago de prueba"}</Mandar>
-            <p className="co-chico">{demo ? "Modo prueba: no se cobra nada." : "Hoy no pagás nada. Te escribimos cuando se abra el pago, y ahí decidís."} Al seguir aceptás los <Link href="/terminos/">términos</Link>.{demo && " Tenés 10 días para arrepentirte."}</p>
+            <Mandar va={va || !!compra.listo || !!cambio.listo} clase="is-gold">{paga ? "Seguir al pago" : !demo ? "Reservar sin pagar" : cambia ? "Cambiar de plan" : "Seguir al pago de prueba"}</Mandar>
+            <p className="co-chico">{paga ? "Pagás en Mercado Pago. Acá no se guardan tarjetas." : demo ? "Modo prueba: no se cobra nada." : "Hoy no pagás nada. Te escribimos cuando se abra el pago, y ahí decidís."} Al seguir aceptás los <Link href="/terminos/">términos</Link>.{(demo || paga) && " Tenés 10 días para arrepentirte."}</p>
           </form>
         )}
       </div>

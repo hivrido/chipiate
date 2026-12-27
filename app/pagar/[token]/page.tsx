@@ -5,7 +5,7 @@ import Marco from "../../components/play/Marco";
 import Pagar from "../../components/play/Pagar";
 import { leer, type Orden } from "../../lib/central";
 
-export const metadata: Metadata = { title: "Tu reserva | Chipiate", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Tu compra | Chipiate", robots: { index: false, follow: false } };
 type Props = { params: Promise<{ token: string }> };
 
 async function Compra({ params }: Props) {
