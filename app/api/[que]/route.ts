@@ -27,7 +27,7 @@ async function conSuEnlace(que: string, d: Datos) {
 const HACE: Record<string, (d: Datos, h: string) => Promise<Response>> = {
   enlace: async (d, h) => si(await pedir("enlace", { huella: h, contacto: d.contacto })),
   ver: async (d) => si(await pedir("ver", { token: await yo(), obra: d.obra, temporada: d.temporada, episodio: d.episodio, aparato: d.aparato, formato: d.formato })),
-  pagar: async (d) => (esToken(d.token) && ["aprobar", "rechazar", "mercadopago"].includes(String(d.como)) ? si(await pedir("pagar", { token: d.token, como: d.como })) : no("Este enlace ya no está disponible.", 404)),
+  pagar: async (d) => (esToken(d.token) && ["aprobar", "rechazar", "mercadopago"].includes(d.como as string) ? si(await pedir("pagar", { token: d.token, como: d.como })) : no("Este enlace ya no está disponible.", 404)),
   "entrada-cancelar": async (d) => (esToken(d.token) ? si(await pedir("entrada-cancelar", { token: d.token })) : no("Este enlace ya no está disponible.", 404)),
   miembro: async (d) => { const r = await conSuEnlace("miembro-hacer", d); return d.que === "borrar" ? si(r, galleta("")) : si(r); },
   salir: async () => si({}, galleta("")),

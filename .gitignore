@@ -16,6 +16,7 @@ npm-debug.log*
 
 # variables de entorno (vercel link deja acá su token)
 .env*
+!.env.example
 
 # vercel
 .vercel
