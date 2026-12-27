@@ -12,7 +12,7 @@ con entrada, planes y el espacio de cada persona. Nació como copia de Hivrido P
 
 ## Lo que se muestra y de dónde sale
 
-Todo lo que se guarda vive en el panel (`skynet/hivrido-control`), y el navegador
+Todo lo que se guarda vive en el panel (`skynet/chipiate-panel`, que se abre en `/panel`), y el navegador
 nunca le habla: pasa siempre por el servidor de este sitio.
 
 | Qué | Dónde |
@@ -61,5 +61,6 @@ dos va **primero en el panel y después acá**. La plataforma está en producci�
 desde el 27/12/2026, con `CENTRAL_URL`, `CHIPIATE_SITIO_CLAVE` y `SITIO_URL` en Vercel.
 El menú muestra planes, eventos y artistas recién cuando hay alguno publicado.
 
-La demostración es otro proyecto, `chipiate-demo` (https://chipiate-demo.vercel.app),
-con su propio panel y su propia base. Cómo rehacerla está en el CLAUDE.md del panel.
+**El panel de gestión se abre en `/panel`** (`next.config.ts` le pasa esos pedidos al
+proyecto `chipiate-panel`). No tiene nada que ver con el CRM de Hivrido. Ya no hay
+demostración aparte: `chipiate-demo` redirige acá.
