@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import Link from "next/link";
 import { BotonAvisame } from "../components/play/Avisame";
 import Marco from "../components/play/Marco";
@@ -25,6 +26,8 @@ const PREGUNTAS: [string, React.ReactNode][] = [
 ];
 
 export default async function Page() {
+  /* Siempre en el momento: muestra quién entró. Generada sin planes ni eventos, quedaría fija al publicar el primero. */
+  await connection();
   const d = await datos(), hay = d.planes.some((p) => !p.gratis), yo = hay ? await quien() : null;
   return (
     <Marco>

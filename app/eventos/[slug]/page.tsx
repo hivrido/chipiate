@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { Fecha, LUGARES } from "../../components/play/EventoCard";
 import Marco from "../../components/play/Marco";
@@ -24,6 +25,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Page({ params }: Props) {
+  /* Siempre en el momento: muestra quién entró. Generada sin planes ni eventos, quedaría fija al publicar el primero. */
+  await connection();
   const { d, e } = await buscar(params);
   if (!e) notFound();
   const yo = await quien(), ahora = new Date().getTime(), obra = d.fichas.find((f) => f.id === e.obra), van = d.artistas.filter((a) => a.eventos.includes(e.slug)), donde = [e.sede, e.direccion, e.ciudad].filter(Boolean).join(", "), paso = e.estado === "finalizado";

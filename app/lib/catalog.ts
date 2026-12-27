@@ -366,7 +366,7 @@ const TITLES: Title[] = [
         { name: "Ignacio Toselli", character: "Rodrigo" },
         { name: "Marina Glezer", character: "Patri" },
         { name: "Nicolás Pauls", character: "Oficial Lázaro" },
-        { name: "Xxl Irione", character: "Cristian, el cartero" },
+        { name: "XXL Irione", character: "Cristian, el cartero" },
         { name: "Catalina Vela", character: "Martirio" },
         { name: "Clara Circovich", character: "Aberración" },
         { name: "Carmela Mosano Lugrin", character: "Calamidad" },
