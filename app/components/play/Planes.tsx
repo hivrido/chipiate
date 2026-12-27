@@ -100,7 +100,8 @@ export default function Planes({ planes, beneficios, pases, quien }: { planes: P
                   <div className="pf-cupo">
                     <Sala cupo={p.cupo} quedan={p.quedan} />
                     <p>{p.quedan > 0 ? <><b>{cuantos(p.quedan)}</b> de {cuantos(p.cupo)} disponibles</> : "Agotado"}</p>
-                    <button type="button" className="hp-btn is-gold" disabled={p.quedan < 1} onClick={() => abrir({ clase: "pase", pase: p })} aria-haspopup="dialog">Ser {p.nivel}</button>
+                    {quien?.pases.some((x) => x.grupo === p.grupo && x.nivel === p.nivel) ? <p className="pl-tuyo">Ya es tuyo</p>
+                      : <button type="button" className="hp-btn is-gold" disabled={p.quedan < 1} onClick={() => abrir({ clase: "pase", pase: p })} aria-haspopup="dialog">Ser {p.nivel}</button>}
                   </div>
                 </article>
               ))}

@@ -167,7 +167,8 @@
 /* En papel: la entrada sola, sobre blanco. */
 @media print {
   html:has(.is-entrada), html:has(.is-entrada) body, .is-entrada { background: #fff !important; }
-  .is-entrada :is(.hp-header, .hp-footer, .hp-tabbar, .hp-salto, .en-lado), body:has(.is-entrada) > .demo-cartel, .is-entrada.hp::after, .is-entrada .pg::before { display: none !important; }
+  .is-entrada :is(.hp-header, .hp-footer, .hp-tabbar, .hp-salto, .en-lado), .is-entrada.hp::after, .is-entrada .pg::before { display: none !important; }
+  body:has(.is-entrada) > .demo-cartel { position: static; margin-bottom: 8mm; background: none; }
   .is-entrada .pg { padding: 0; }
   .is-entrada .en { display: block; width: 100mm; }
   .is-entrada .en-ticket { background: #fff; color: #000; box-shadow: inset 0 0 0 1px #999; animation: none; }
