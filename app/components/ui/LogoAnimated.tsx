@@ -56,7 +56,7 @@ const UBICACION = `translate(${(LIENZO_W - ARTE_W * ESCALA) / 2} ${(LIENZO_H - 1
  * La coreografía es CSS puro (reglas `.hv-logo` en globals.css). Antes la
  * corría GSAP, y como el logo está en el header de todas las rutas, cada
  * página bajaba y evaluaba la librería entera —y dejaba su reloj corriendo en
- * cada cuadro— para una animación de dos segundos: en la portada de PLAY eran
+ * cada cuadro— para una animación de dos segundos: en la portada eran
  * ~2 s de hilo principal en un teléfono medio. Además el estado inicial era
  * invisible, así que sin JavaScript no había logo.
  *

@@ -1,0 +1,161 @@
+/* Piezas que comparten la portada, las fichas y las páginas de eventos,
+   artistas, planes y espacio personal. Tokens y botones: play.css. */
+
+.hp-salto { position: fixed; top: calc(var(--hp-demo) + 8px); left: 12px; z-index: 220; padding: 12px 18px; border-radius: 999px; background: var(--hp-accent); color: #fff; font-weight: 600; transform: translateY(-200%); }
+.hp-salto:focus { transform: none; }
+.mp-app main:focus { outline: none; }
+/* Todo contenido pago se dice. */
+.hp-aviso { display: inline-flex; margin-left: 8px; padding: 2px 7px; border-radius: 4px; border: 1px solid var(--hp-border-strong); font: 500 10px/1.5 var(--hp-mono); letter-spacing: 0.06em; text-transform: uppercase; vertical-align: 2px; color: var(--hp-text); }
+.hp-shelf-note a, .hp-shelf-note.is-link { color: var(--hp-accent-text); transition: color 0.2s; }
+.hp-shelf-note a:hover, .hp-shelf-note.is-link:hover { color: #fff; }
+.mp-app .hp-footer-lema { margin-top: 16px; font-family: var(--hp-display); font-size: 26px; line-height: 1; text-transform: uppercase; color: var(--hp-text); }
+.hp-footer-cols a.hp-footer-boton { margin: 0; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--hp-border-strong); color: var(--hp-text); }
+.hp-footer-cols a.hp-footer-boton:hover { border-color: var(--hp-accent-text); }
+
+/* Elenco y equipo: retratos redondos; sin fotos, las iniciales en display. */
+.tv-person {
+  flex: 0 0 auto;
+  width: 132px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  scroll-snap-align: start;
+}
+.tv-person > * { text-align: center; }
+.tv-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.tv-person.is-link .tv-avatar { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hp-gold) 45%, transparent); }
+.tv-avatar {
+  display: grid;
+  place-items: center;
+  width: 120px; height: 120px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  overflow: hidden;
+  font-family: var(--hp-display);
+  font-size: 34px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: #fff;
+  background:
+    radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--tp-accent, #7c3aed) 55%, transparent), transparent 65%),
+    var(--hp-surface-2);
+  box-shadow: inset 0 0 0 1px var(--hp-border-strong);
+  transition: transform 0.4s var(--hp-ease), box-shadow 0.4s var(--hp-ease);
+}
+.tv-person:hover .tv-avatar { transform: translateY(-3px); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hp-gold) 60%, transparent); }
+.tv-person-name { overflow-wrap: anywhere; font-size: 14px; font-weight: 600; color: var(--hp-text); line-height: 1.3; }
+.tv-person-role { font-size: 12.5px; color: var(--hp-muted); line-height: 1.35; }
+
+@media (max-width: 600px) {
+  .tv-avatar { width: 96px; height: 96px; font-size: 28px; }
+  .tv-person { width: 108px; }
+}
+
+/* ── EVENTOS ── */
+.ev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); gap: 24px 16px; padding: 0 var(--hp-gutter); }
+/* De a dos, sin que quede uno suelto: si son impares, el primero va a lo ancho. */
+@media (min-width: 601px) and (max-width: 1250px) {
+  .ev-grid { grid-template-columns: 1fr 1fr; }
+  .ev-grid > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  .ev-grid:not(.is-una) > :first-child:nth-last-child(odd) .ev-card-arte { aspect-ratio: 21 / 9; }
+}
+/* En la ficha va acostada: el afiche ya está al lado. */
+.ev-grid.is-una { grid-template-columns: 1fr; padding: 0; }
+.is-una .ev-card-link { display: grid; grid-template-columns: 170px 1fr; }
+.is-una .ev-card-arte { aspect-ratio: auto; }
+.is-una .ev-card-arte::after { background: linear-gradient(90deg, transparent, var(--hp-surface)), rgba(10, 10, 11, 0.45); }
+.is-una .ev-fecha { bottom: 16px; flex-direction: column; align-items: flex-start; gap: 6px; }
+.is-una .ev-fecha b { font-size: 60px; }
+.is-una .ev-card-titulo { font-size: 22px; }
+.ev-card { border-radius: 14px; overflow: hidden; background: var(--hp-surface); box-shadow: 0 0 0 1px var(--hp-border); transition: transform 0.4s var(--hp-ease), box-shadow 0.4s var(--hp-ease); }
+.ev-card:hover, .ev-card:focus-within { transform: translateY(-3px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--hp-gold) 45%, transparent), 0 26px 60px -30px rgba(255, 170, 59, 0.5); }
+.ev-card-link { display: block; }
+.ev-card-arte { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; }
+.ev-card-arte::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--hp-surface), transparent 60%); }
+.ev-card:hover .hp-card-img { transform: scale(1.04); }
+.ev-fecha { position: absolute; left: 18px; bottom: 2px; z-index: 1; display: flex; align-items: flex-end; gap: 10px; font-family: var(--hp-display); text-transform: uppercase; }
+.ev-fecha b { font-size: 72px; font-weight: 400; line-height: 0.86; color: #fff; }
+.ev-fecha span { padding-bottom: 2px; font-size: 20px; line-height: 1; color: var(--hp-gold); }
+.ev-card-datos { display: flex; flex-direction: column; gap: 10px; padding: 18px; }
+.ev-card-titulo { font-size: 26px; }
+.ev-card-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 4px; font-size: 14px; font-weight: 600; }
+.ev-card-pie b { font-weight: 600; color: var(--hp-gold); }
+.ev-card.is-paso .hp-card-img { filter: grayscale(0.9) brightness(0.7); }
+
+/* ── CONTENIDO CON LOS ARTISTAS ── */
+.ad { flex: 0 0 auto; display: flex; flex-direction: column; gap: 7px; width: 280px; scroll-snap-align: start; }
+.ad-arte { position: relative; display: block; aspect-ratio: 4 / 3; margin-bottom: 4px; border-radius: 12px; overflow: hidden; background: var(--hp-surface-2); box-shadow: 0 0 0 1px var(--hp-border); }
+.ad-arte::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 10, 11, 0.8), transparent 60%); }
+.ad:hover .hp-card-img { transform: scale(1.05); }
+.ad-arte .hp-badge { position: absolute; top: 10px; left: 10px; z-index: 1; }
+.ad-ico { position: absolute; right: 12px; bottom: 12px; z-index: 1; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: rgba(10, 10, 11, 0.7); border: 1px solid var(--hp-border-strong); color: #fff; }
+.ad-ico svg { width: 17px; height: 17px; }
+.ad-titulo { font-size: 15px; font-weight: 600; line-height: 1.35; }
+
+/* ── LA INVITACIÓN ── Un muro con los afiches del catálogo, en perspectiva. */
+.su { position: relative; display: grid; place-items: center; min-height: min(760px, 92svh); overflow: hidden; isolation: isolate; }
+.su-muro { position: absolute; inset: -14% -12%; z-index: -1; display: flex; flex-direction: column; justify-content: center; gap: 14px; transform: perspective(1200px) rotateX(22deg) rotateZ(-7deg) scale(1.12); opacity: 0.62; }
+.su-fila { display: flex; gap: 14px; width: max-content; animation: su-corre 90s linear infinite; }
+.su-fila:nth-child(2) { animation-direction: reverse; animation-duration: 110s; }
+.su-fila span { position: relative; flex-shrink: 0; width: clamp(180px, 21vw, 320px); aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08); }
+@keyframes su-corre { to { transform: translateX(-50%); } }
+.su::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, var(--hp-bg) 2%, transparent 40%, transparent 60%, var(--hp-bg) 98%), radial-gradient(ellipse 62% 58% at 50% 50%, rgba(10, 8, 16, 0.94), rgba(10, 8, 16, 0.55) 70%, transparent); }
+.su-copy { display: flex; flex-direction: column; align-items: center; gap: 20px; max-width: 760px; padding: 80px var(--hp-gutter); }
+.su-titulo { font-size: clamp(52px, 9.2vw, 132px); text-align: center; text-shadow: 0 10px 60px rgba(124, 58, 237, 0.55); }
+.mp-app .su-copy p { max-width: 42ch; font-size: 18px; line-height: 1.55; text-align: center; color: rgba(245, 245, 247, 0.84); }
+.su-copy .hp-hero-actions { justify-content: center; margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) { .su-fila { animation: none; } }
+@media (max-width: 768px) {
+  .su { min-height: 580px; }
+  .su-fila span { width: 60vw; }
+  .su-copy .hp-btn { width: 100%; }
+  .su-copy .hp-hero-actions { width: 100%; }
+}
+
+/* ── PÁGINAS ── Un título de cartel, una bajada y los bloques. */
+.pg { position: relative; padding-top: calc(var(--hp-header-h) + clamp(36px, 6vw, 88px)); overflow-x: clip; }
+.pg::before { content: ""; position: absolute; inset: 0 0 auto; height: 900px; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 46% 56% at 12% 0%, rgba(124, 58, 237, 0.34), transparent 70%), radial-gradient(ellipse 34% 40% at 88% 8%, rgba(255, 170, 59, 0.13), transparent 70%); }
+.pg > * { position: relative; }
+.pg-cabeza { display: flex; flex-direction: column; gap: clamp(16px, 1.6vw, 26px); padding: 0 var(--hp-gutter); }
+.pg-cabeza > * { animation: hp-rise 0.9s var(--hp-ease) both; }
+.pg-cabeza > :nth-child(2) { animation-delay: 0.08s; }
+.pg-cabeza > :nth-child(3) { animation-delay: 0.16s; }
+/* Los títulos en mayúsculas llevan tilde: el renglón les deja lugar y la caja
+   se recorta a la altura de la letra, así el aire de arriba y abajo es parejo. */
+.hp-hero-title, .hp-editorial-title, .su-titulo, .av-titulo, .pg-titulo, .pg-h2, .ev-cabeza h1, .ca-datos h2, .ar h2, .ap-datos h1, .pa-que h1, .en-datos h1, .ev-card-titulo, .ev-h2, .re-titulo, .co-nombre, .pl-nombre, .es-pase h2 { line-height: var(--hp-titular); text-wrap: balance; text-box: trim-both cap alphabetic; }
+.pg-titulo { font-size: clamp(56px, 11vw, 184px); }
+.mp-app .pg-bajada { max-width: 46ch; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.5; color: rgba(245, 245, 247, 0.8); text-wrap: pretty; }
+.pg-bloque { padding: clamp(72px, 9vw, 140px) var(--hp-gutter) 0; }
+.pg-h2 { font-size: clamp(34px, 4.6vw, 72px); }
+.pg-vacio { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; max-width: 56ch; margin: clamp(40px, 5vw, 72px) var(--hp-gutter) 0; padding: clamp(24px, 3vw, 40px); border: 1px dashed var(--hp-border-strong); border-radius: 16px; }
+.mp-app .pg-vacio p { font-size: 17px; line-height: 1.6; color: rgba(245, 245, 247, 0.8); }
+/* Preguntas */
+.pg-preguntas { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 32px clamp(32px, 6vw, 110px); align-items: start; }
+.pg-preguntas details { border-top: 1px solid var(--hp-border-strong); interpolate-size: allow-keywords; }
+.pg-preguntas details:last-child { border-bottom: 1px solid var(--hp-border-strong); }
+.pg-preguntas summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; font-size: 18px; font-weight: 600; cursor: pointer; list-style: none; transition: color 0.2s; }
+.pg-preguntas summary::-webkit-details-marker { display: none; }
+.pg-preguntas summary:hover { color: var(--hp-gold); }
+.pg-preguntas summary::after { content: ""; flex-shrink: 0; width: 13px; height: 13px; background: linear-gradient(var(--hp-gold) 0 0) center / 100% 2px no-repeat, linear-gradient(var(--hp-gold) 0 0) center / 2px 100% no-repeat; transition: transform 0.35s var(--hp-ease); }
+.pg-preguntas details[open] summary::after { transform: rotate(135deg); }
+.pg-preguntas details::details-content { height: 0; overflow: clip; transition: height 0.35s var(--hp-ease), content-visibility 0.35s allow-discrete; }
+.pg-preguntas details[open]::details-content { height: auto; }
+.mp-app .pg-preguntas details p { max-width: 62ch; padding-bottom: 24px; line-height: 1.65; color: rgba(245, 245, 247, 0.76); }
+.pg a.fo-enlace:hover { color: #fff; }
+/* Lo que está por llegar mientras responde el panel. */
+.pg-carga { display: grid; gap: 18px; padding: 0 var(--hp-gutter); }
+.pg-carga i { display: block; height: 88px; border-radius: 14px; background: linear-gradient(100deg, rgba(255, 255, 255, 0.04) 30%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.04) 70%) 0 0 / 220% 100%; animation: pg-pasa 1.6s linear infinite; }
+.pg-carga i:first-child { width: min(520px, 80%); height: clamp(56px, 9vw, 130px); }
+@keyframes pg-pasa { to { background-position: -220% 0; } }
+/* El corte de una entrada: la línea punteada y las dos muescas. */
+.tk-corte { position: relative; height: 0; border-top: 2px dashed var(--hp-border-strong); }
+.tk-corte::before, .tk-corte::after { content: ""; position: absolute; top: -12px; width: 22px; height: 22px; border-radius: 50%; background: var(--hp-bg); box-shadow: inset 0 0 0 1px var(--tk-borde, var(--hp-border)); }
+.tk-corte::before { left: calc(-11px - var(--tk-lado, 0px)); }
+.tk-corte::after { right: calc(-11px - var(--tk-lado, 0px)); }
+@media (max-width: 860px) { .pg-preguntas { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .pg-cabeza > *, .pg-carga i { animation: none; }
+  .pg-preguntas details::details-content { transition: none; }
+}
+.pg-titulo.is-medio { font-size: clamp(48px, 7.4vw, 122px); }

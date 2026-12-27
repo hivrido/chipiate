@@ -10,7 +10,6 @@ export const organizacion = {
   "@type": "Organization",
   "@id": ORG_ID,
   name: "Chipiate",
-  alternateName: "Chipiate PLAY",
   url: `${SITE}/`,
   logo: { "@type": "ImageObject", url: `${SITE}/images/logo/chipiate-512.png`, width: 512, height: 512 },
   sameAs: [INSTAGRAM],
@@ -19,8 +18,7 @@ export const organizacion = {
 export const sitioWeb = {
   "@type": "WebSite",
   "@id": `${SITE}/#website`,
-  name: "Chipiate PLAY",
-  alternateName: "Chipiate",
+  name: "Chipiate",
   url: `${SITE}/`,
   inLanguage: "es-AR",
   publisher: { "@id": ORG_ID },

@@ -27,3 +27,6 @@ npm-debug.log*
 # Skills de Claude Code: locales, como en el resto de los proyectos.
 /.claude/skills/
 /.claude/settings.local.json
+
+# videos de prueba del reproductor (scripts/muestra.mjs)
+/muestra/

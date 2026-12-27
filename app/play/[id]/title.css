@@ -1,4 +1,4 @@
-/* Ficha de obra en Chipiate PLAY (/play/<id> y /okupas). Hereda los tokens de
+/* Ficha de obra (/play/<id>). Hereda los tokens de
    play.css. `--tp-accent` es el color de la obra en el catálogo: tiñe la
    cabecera, la atmósfera y el resplandor del reproductor. Lo que reproduce va
    en violeta; premios, relatos y llamados secundarios, en ámbar. */
@@ -43,7 +43,13 @@
   background: #000;
   box-shadow: 0 0 0 1px var(--hp-border), 0 50px 120px -40px color-mix(in srgb, var(--tp-accent) 60%, transparent);
 }
-.tv-player > .cp { position: absolute; inset: 0; }
+.tv-player > .cp { position: absolute; inset: 0; aspect-ratio: auto; }
+.tv-player.is-vertical { aspect-ratio: 9 / 16; width: min(100%, calc((100svh - var(--hp-header-h) - 90px) * 9 / 16)); margin-inline: auto; }
+/* Sin video todavía: el afiche entero, o el nombre, sin velo encima. */
+.tv-player-empty.is-quieta::before { display: none; }
+.mp-app .tv-player-empty > :is(.hp-card-fallback, .hp-badges) { position: absolute; }
+.cp-vimeo { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.cp-final { position: relative; }
 .tv-player-empty,
 .tv-player-ext {
   position: absolute;
@@ -103,7 +109,7 @@
 }
 .tv-card-thumb {
   align-self: stretch;
-  min-height: 150px;
+  min-height: 130px;
   border-radius: 12px;
   background-size: cover;
   background-position: center;
@@ -112,11 +118,12 @@
 .tv-card-body { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
 .tv-title {
   font-size: clamp(30px, 3vw, 50px);
-  line-height: 0.95;
+  line-height: var(--hp-titular);
+  text-box: trim-both cap alphabetic;
   letter-spacing: 0.005em;
   color: #fff;
   text-wrap: balance;
-  margin-bottom: 8px;
+  margin-bottom: 14px;
 }
 .tv-meta {
   font-family: var(--hp-mono);
@@ -134,18 +141,13 @@
   color: rgba(245, 245, 247, 0.9);
 }
 .tv-meta .hp-badges { position: static; }
-.tv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
-.tv-cta-link {
-  margin-top: 8px;
-  font-family: var(--hp-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--hp-gold);
-}
-.tv-cta-link.lumen-pulso { color: #fff; }
+.tv-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.mp-app .tv-eslogan { margin: -2px 0 6px; font-size: 16px; line-height: 1.4; color: rgba(245, 245, 247, 0.86); }
 
 .tv-about { font-size: 17px; line-height: 1.65; color: rgba(245, 245, 247, 0.82); }
+.tv-about.is-falta, .tp-sheet .is-falta { color: var(--hp-muted); }
+.tv-about.is-falta { padding: 16px 18px; border-radius: 12px; border: 1px dashed var(--hp-border-strong); font-size: 14px; }
+.tv-about.is-falta b { display: block; font-size: 13px; color: rgba(245, 245, 247, 0.86); }
 .tv-advisory {
   margin-top: -16px;
   padding: 14px 18px;
@@ -205,6 +207,9 @@
   transition: box-shadow 0.3s var(--hp-ease), transform 0.4s var(--hp-ease);
 }
 .tv-ep-thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 10, 11, 0.75), transparent 60%); }
+.tv-ep-thumb:not([style]) { background: radial-gradient(ellipse 80% 90% at 0% 0%, color-mix(in srgb, var(--tp-accent, #7c3aed) 52%, transparent), transparent 74%), radial-gradient(ellipse 70% 80% at 100% 100%, rgba(255, 170, 59, 0.24), transparent 70%), var(--hp-surface); }
+.tv-ep-thumb > b { position: absolute; right: 10px; top: -6px; font-family: var(--hp-display); font-size: 116px; font-weight: 400; line-height: 1; color: rgba(255, 255, 255, 0.13); }
+.tv-ep-thumb > i { position: absolute; left: 0; bottom: 0; z-index: 2; height: 3px; background: var(--hp-gold); }
 .tv-ep-num {
   position: absolute;
   left: 10px; bottom: 8px;
@@ -271,37 +276,28 @@
 .tv-extra:hover .tv-extra-thumb { transform: scale(1.06); }
 .tv-extra.is-on { box-shadow: 0 0 0 2px var(--hp-accent); }
 
-/* Elenco y equipo: retratos redondos; sin fotos, las iniciales en display. */
-.tv-person {
-  flex: 0 0 auto;
-  width: 132px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  scroll-snap-align: start;
-}
-.tv-person > * { text-align: center; }
-.tv-avatar {
-  display: grid;
-  place-items: center;
-  width: 120px; height: 120px;
-  margin-bottom: 10px;
-  border-radius: 50%;
-  font-family: var(--hp-display);
-  font-size: 34px;
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  color: #fff;
-  background:
-    radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--tp-accent) 55%, transparent), transparent 65%),
-    var(--hp-surface-2);
-  box-shadow: inset 0 0 0 1px var(--hp-border-strong);
-  transition: transform 0.4s var(--hp-ease), box-shadow 0.4s var(--hp-ease);
-}
-.tv-person:hover .tv-avatar { transform: translateY(-3px); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hp-gold) 60%, transparent); }
-.tv-person-name { font-size: 14px; font-weight: 600; color: var(--hp-text); line-height: 1.3; }
-.tv-person-role { font-size: 12.5px; color: var(--hp-muted); line-height: 1.35; }
+.tv-foto { position: relative; flex: 0 0 auto; width: 300px; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; scroll-snap-align: start; box-shadow: 0 0 0 1px var(--hp-border); }
+.tv-temporadas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+
+/* Créditos completos: el rol a la derecha y el nombre a la izquierda, contra
+   un eje, como en el rodante del final. */
+.cr { border-block: 1px solid var(--hp-border); }
+.cr-abre { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; cursor: pointer; list-style: none; }
+.cr-abre::-webkit-details-marker { display: none; }
+.cr-abre .tv-h2 { margin: 0; font-family: var(--hp-display); text-transform: uppercase; }
+.cr-abre svg { flex-shrink: 0; color: var(--hp-gold); transition: transform 0.35s var(--hp-ease); }
+.cr[open] .cr-abre svg { transform: rotate(180deg); }
+.cr-rollo { display: flex; flex-direction: column; gap: 34px; padding: 10px 0 36px; }
+.cr-rollo h3 { margin-bottom: 14px; font-family: var(--hp-mono); font-size: 11px; letter-spacing: 0.14em; text-align: center; color: var(--hp-gold); }
+.cr-rollo dl { display: flex; flex-direction: column; gap: 9px; }
+.cr-rollo dl > div { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; line-height: 1.4; }
+.cr-rollo dt { font-size: 13.5px; text-align: right; color: var(--hp-muted); }
+.cr-rollo dd { font-size: 14.5px; font-weight: 600; color: var(--hp-text); }
+.cr-rollo ul { display: flex; flex-direction: column; gap: 9px; }
+.cr-rollo li { font-size: 14.5px; font-weight: 600; text-align: center; }
+.cr-rollo small { display: block; font-size: 12.5px; font-weight: 400; color: var(--hp-muted); text-align: center; }
+.cr-rollo a { text-decoration: underline; text-decoration-color: rgba(167, 139, 250, 0.5); text-underline-offset: 4px; }
+.cr-rollo a:hover { color: var(--hp-accent-text); }
 
 /* Relatos: el numeral romano en contorno, como en el dossier. */
 .tp-chapters li {
@@ -352,7 +348,7 @@
 .tp-sheet dt { font-family: var(--hp-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hp-muted); padding-top: 3px; }
 .tp-sheet dd { font-size: 15px; color: #fff; }
 
-.tv-more { position: relative; z-index: 1; padding-top: 88px; }
+.tv-more { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 56px; padding-top: 88px; }
 
 @media (prefers-reduced-motion: reduce) {
   .tv-card, .tv-now-bars i { animation: none; }
@@ -370,8 +366,6 @@
   .tv-card-thumb { display: none; }
   .tv-actions .hp-btn { flex: 1; }
   .tv-about { font-size: 16px; }
-  .tv-avatar { width: 96px; height: 96px; font-size: 28px; }
-  .tv-person { width: 108px; }
   .tp-chapters li { grid-template-columns: 44px 1fr; gap: 14px; }
   .tp-roman { font-size: 26px; }
   .tp-sheet > div { grid-template-columns: 110px 1fr; }

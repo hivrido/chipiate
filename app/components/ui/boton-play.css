@@ -1,5 +1,6 @@
-/* La píldora dorada PLAY del menú de Hivrido (header-home.css), en su tamaño
-   original. Es el botón de reproducir de todo el sitio. */
+/* La píldora dorada del menú de Hivrido (header-home.css), en su tamaño
+   original. Es el botón de reproducir de todo el sitio, y con la misma cara
+   (`hp-btn is-gold`, en play.css) la acción principal de cada página. */
 
 @property --beam {
   syntax: "<angle>";
@@ -74,10 +75,11 @@
 .play-btn-txt {
   position: relative;
   font-family: var(--font-display);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 900;
-  letter-spacing: .28em;
-  margin-right: -.28em;
+  letter-spacing: .1em;
+  margin-right: -.1em;
+  white-space: nowrap;
   text-transform: uppercase;
   text-shadow: 0 1px 0 rgba(255,255,255,.35);
 }
@@ -123,7 +125,7 @@
 .play-btn ~ .hp-btn { height: 40px; padding: 0 20px; font-size: 14px; }
 .play-btn ~ .hp-icon-btn.is-lg { width: 40px; height: 40px; }
 
-/* ── RÓTULO DE TRÁILER ──
+/* ── RÓTULO DEL VIDEO ──
    Título de cine: letras doradas que se abren al entrar, dos filetes de luz
    y un destello que las cruza. */
 .rotulo-trailer {
@@ -163,11 +165,6 @@
 }
 .cp-cover .rotulo-trailer,
 .tv-player-ext .rotulo-trailer { margin: 0; }
-/* En la tarjeta de la ficha hay menos ancho. */
-.tv-card .rotulo-trailer { gap: 10px; margin: 10px 0 0; }
-.tv-card .rotulo-trailer::before,
-.tv-card .rotulo-trailer::after { width: 28px; }
-.tv-card .rotulo-trailer-txt { font-size: 20px; }
 @media (max-width: 360px) {
   .hp-hero-actions { gap: 8px; }
   .play-btn ~ .hp-btn { padding: 0 12px; }
@@ -183,11 +180,4 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .rotulo-trailer::before, .rotulo-trailer::after, .rotulo-trailer-txt, .play-btn-carga { animation: none; }
-}
-/* Dos columnas angostas: el rótulo se achica para no salirse de la tarjeta. */
-@media (min-width: 1101px) and (max-width: 1240px) {
-  .tv-card .rotulo-trailer { gap: 8px; }
-  .tv-card .rotulo-trailer::before,
-  .tv-card .rotulo-trailer::after { width: 14px; }
-  .tv-card .rotulo-trailer-txt { font-size: 16px; }
 }

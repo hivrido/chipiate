@@ -18,8 +18,8 @@ export default function Row({
 }: {
   id?: string;
   title: string;
-  /** Rótulo en mono junto al título ("Curaduría", "Continuá"…). */
-  note?: string;
+  /** Rótulo en mono junto al título ("Curaduría", "Continuá"…), o un enlace a la lista entera. */
+  note?: React.ReactNode;
   children: React.ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);

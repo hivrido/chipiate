@@ -98,6 +98,27 @@ p {
 
 a { text-decoration: none; color: inherit; }
 
+/* ── Cartel de la base de demostración ── Fijo arriba de todo; el header baja
+   lo que mide (play.css). */
+.demo-cartel {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 210;
+  display: grid;
+  place-items: center;
+  height: 26px;
+  padding: 0;
+  background: #ffaa3b;
+  color: #1a0f00;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
 /* ── Main shell ── */
 #main {
   position: relative;

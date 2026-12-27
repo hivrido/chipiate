@@ -1,0 +1,203 @@
+/* La sala: la pantalla donde se mira una obra, en vertical y en horizontal. */
+
+html:has(.ve) { overflow: hidden; overscroll-behavior: none; }
+.mp-app.ve { position: fixed; inset: var(--hp-demo) 0 0; min-height: 0; z-index: 100; overflow: hidden; background: #050506; -webkit-tap-highlight-color: transparent; }
+.ve-sala { position: absolute; inset: 0; background: transparent; }
+.ve-sala:fullscreen { background: #000; }
+.ve-ambiente { position: absolute; inset: -14%; background-position: center; background-size: cover; filter: blur(80px) saturate(1.4); opacity: 0.46; }
+.ve-ambiente:not([style]) { background: radial-gradient(ellipse 50% 60% at 22% 20%, var(--tp-accent), transparent 70%), radial-gradient(ellipse 46% 50% at 82% 84%, var(--hp-gold), transparent 72%); opacity: 0.4; }
+.ve [hidden] { display: none; }
+
+/* ── EL VIDEO ── */
+.ve-video { position: absolute; inset: 0 0 auto; height: 100%; }
+.ve-video video, .ve-externo { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ve-video video { opacity: 0; transition: opacity 0.35s ease-out; }
+.is-vio video { opacity: 1; }
+.is-vertical .ve-video video { object-fit: cover; }
+.ve-toque { position: absolute; inset: 0; width: 100%; display: grid; place-items: center; }
+.mp-app .ve-toque:focus-visible { outline-offset: -4px; }
+.ve-pausa { display: grid; place-items: center; width: 92px; height: 92px; padding-left: 6px; border-radius: 50%; color: #1a1206; background: linear-gradient(135deg, #fff1c4, #e8c97a 40%, #a8842f); box-shadow: 0 20px 60px -14px rgba(0, 0, 0, 0.8); animation: ve-salta 0.3s var(--hp-ease) both; }
+@keyframes ve-salta { from { opacity: 0; transform: scale(1.35); } }
+.ve-gira { position: absolute; top: 50%; left: 50%; width: 46px; height: 46px; margin: -23px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.18); border-top-color: var(--hp-gold); animation: ve-gira 0.8s linear infinite; pointer-events: none; }
+@keyframes ve-gira { to { transform: rotate(1turn); } }
+/* Antes de la primera imagen: el afiche, o el nombre y el número en letra de cartel. */
+.ve-arte { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse 90% 55% at 20% 0%, color-mix(in srgb, var(--tp-accent) 70%, transparent), transparent 75%), radial-gradient(ellipse 80% 50% at 100% 100%, rgba(255, 170, 59, 0.42), transparent 72%), #0c0814; }
+.ve-arte img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.5); }
+.ve-arte span { padding: 0 24px; font-family: var(--hp-display); font-size: clamp(40px, 9vmin, 92px); line-height: var(--hp-titular); text-align: center; text-transform: uppercase; color: rgba(255, 255, 255, 0.92); }
+.ve-arte b { position: absolute; right: -0.04em; bottom: -0.2em; font-family: var(--hp-display); font-size: min(64vh, 460px); font-weight: 400; line-height: 1; color: transparent; -webkit-text-stroke: 2px rgba(255, 255, 255, 0.16); }
+
+/* ── LO QUE VA ENCIMA ── */
+.ve-arriba { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: calc(14px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 44px max(14px, env(safe-area-inset-left)); background: linear-gradient(rgba(0, 0, 0, 0.62), transparent); pointer-events: none; }
+.ve-arriba > * { pointer-events: auto; }
+.ve-formato { display: flex; padding: 4px; border-radius: 999px; background: rgba(10, 10, 11, 0.62); border: 1px solid var(--hp-border-strong); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.ve-formato button { display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 13px; border-radius: 999px; font-size: 13px; font-weight: 600; color: rgba(245, 245, 247, 0.72); transition: color 0.2s, background 0.25s var(--hp-ease); }
+.ve-formato button:hover { color: #fff; }
+.ve-formato [aria-pressed="true"] { color: var(--hp-gold-ink); background: var(--hp-gold); }
+.mp-app .ve-formato [aria-pressed="true"]:hover { color: var(--hp-gold-ink); }
+.ve-rail { position: absolute; right: max(8px, env(safe-area-inset-right)); bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 2; display: flex; flex-direction: column; gap: 14px; }
+.ve-rail button { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 68px; font-size: 11.5px; font-weight: 600; text-align: center; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8); }
+.ve-rail svg { box-sizing: content-box; padding: 12px; border-radius: 50%; background: rgba(10, 10, 11, 0.5); border: 1px solid var(--hp-border-strong); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: color 0.2s, border-color 0.2s, transform 0.25s var(--hp-ease); }
+.ve-rail button:active svg { transform: scale(0.88); }
+.ve-rail [aria-pressed="true"] svg { color: var(--hp-gold); border-color: color-mix(in srgb, var(--hp-gold) 60%, transparent); }
+.ve-pie { position: absolute; inset: auto 0 0; z-index: 1; display: flex; flex-direction: column; gap: 6px; padding: 110px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(0, 0, 0, 0.78)); pointer-events: none; }
+.ve-pie > .ve-barra { pointer-events: auto; }
+.mp-app .ve-obra { max-width: calc(100% - 78px); font-family: var(--hp-display); font-size: 27px; line-height: 1.05; text-transform: uppercase; }
+.mp-app .ve-ep { max-width: calc(100% - 78px); font-size: 15px; line-height: 1.4; color: rgba(245, 245, 247, 0.9); animation: hp-rise 0.5s var(--hp-ease) both; }
+.ve-ep b { margin-right: 4px; font-weight: 700; color: var(--hp-gold); }
+.mp-app .ve-frase { text-align: center; white-space: pre-line; }
+.ve-frase span { display: inline; padding: 3px 10px; border-radius: 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; font-size: 18px; font-weight: 600; line-height: 1.75; color: #fff; background: rgba(0, 0, 0, 0.72); }
+.ve-pie .ve-frase { max-width: calc(100% - 78px); margin-bottom: 14px; text-align: left; }
+.ve-oir { position: absolute; top: calc(76px + env(safe-area-inset-top)); left: 50%; z-index: 4; transform: translateX(-50%); }
+.mp-app .ve-aviso { position: absolute; bottom: calc(110px + env(safe-area-inset-bottom)); left: 50%; z-index: 30; padding: 12px 20px; border-radius: 999px; background: #fff; color: #0a0a0b; font-size: 14px; font-weight: 600; white-space: nowrap; transform: translateX(-50%); transition: opacity 0.25s, translate 0.35s var(--hp-ease), display 0.3s allow-discrete; }
+.ve-aviso:empty { display: none; opacity: 0; }
+@starting-style { .ve-aviso { opacity: 0; translate: 0 14px; } }
+
+.ve-barra { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 26px; background: transparent; cursor: pointer; touch-action: none; }
+.ve-barra::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--hp-gold) var(--va, 0%), rgba(255, 255, 255, 0.42) var(--va, 0%) var(--hay, 0%), rgba(255, 255, 255, 0.22) var(--hay, 0%)); transition: height 0.2s; }
+.ve-barra::-moz-range-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--hp-gold) var(--va, 0%), rgba(255, 255, 255, 0.42) var(--va, 0%) var(--hay, 0%), rgba(255, 255, 255, 0.22) var(--hay, 0%)); }
+.ve-barra::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgba(255, 170, 59, 0); transition: box-shadow 0.2s; }
+.ve-barra::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #fff; }
+.ve-barra:is(:hover, :focus-visible)::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgba(255, 170, 59, 0.4); }
+.mp-app .ve-barra:focus-visible { outline: none; }
+
+/* Donde hace falta un plan, o algo no salió. */
+.ve-corte { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 90px 84px 120px 24px; background: radial-gradient(ellipse 100% 70% at 50% 50%, rgba(6, 4, 12, 0.95), rgba(6, 4, 12, 0.8)); }
+.ve-corte > * { flex: none; text-align: center; }
+.ve-cuadro .ve-corte { padding-inline: 24px; } /* en el cierre no hay botones al costado */
+.ve-corte-ico { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; color: var(--hp-gold); border: 1px solid color-mix(in srgb, var(--hp-gold) 50%, transparent); background: rgba(255, 170, 59, 0.1); }
+.ve-corte h2 { max-width: 12ch; font-size: clamp(38px, 6vmin, 66px); line-height: var(--hp-titular); text-box: trim-both cap alphabetic; text-wrap: balance; }
+.mp-app .ve-corte p { max-width: 36ch; font-size: 16px; line-height: 1.55; color: rgba(245, 245, 247, 0.84); text-wrap: pretty; }
+.ve-corte-hace { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
+
+/* ── VERTICAL ── */
+.ve-lado { display: none; }
+.ve-escena { position: absolute; inset: 0; overflow: hidden; background: #000; }
+.ve-rollo { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; scrollbar-width: none; }
+.ve-rollo::-webkit-scrollbar { display: none; }
+.mp-app .ve-rollo:focus-visible { outline-offset: -3px; }
+.ve-cuadro { position: relative; height: 100%; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
+
+/* ── LA LISTA ── En el teléfono sube desde abajo; en horizontal entra de costado. */
+.ve-velo { position: absolute; inset: 0; z-index: 9; background: rgba(0, 0, 0, 0.55); animation: cp-fade 0.25s both; }
+.ve-lista { position: absolute; z-index: 10; display: flex; flex-direction: column; gap: 14px; background: rgba(15, 13, 20, 0.94); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); visibility: hidden; transition: translate 0.45s var(--hp-ease), visibility 0s 0.45s; }
+.ve-lista.is-abierta { translate: none !important; visibility: visible; transition: translate 0.45s var(--hp-ease); }
+.is-vertical .ve-lista { inset: auto 0 0; max-height: 72%; padding: 18px 14px calc(18px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; border-top: 1px solid var(--hp-border-strong); translate: 0 102%; }
+.is-horizontal .ve-lista { inset: 0 0 0 auto; width: min(400px, 100%); padding: 20px max(18px, env(safe-area-inset-right)) 20px 18px; border-left: 1px solid var(--hp-border-strong); translate: 102% 0; }
+.ve-lista header { display: flex; align-items: center; justify-content: space-between; padding: 0 6px; }
+.ve-lista h2 { font-size: 26px; line-height: 1.1; }
+.ve-lista ol { display: grid; gap: 4px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.ve-fila { position: relative; display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 66px; padding: 8px 14px 8px 6px; border-radius: 12px; overflow: hidden; transition: background 0.2s; }
+.ve-fila:hover { background: rgba(255, 255, 255, 0.06); }
+.mp-app .ve-fila:focus-visible { outline-offset: -2px; border-radius: 12px; }
+.ve-fila.is-on { background: rgba(124, 58, 237, 0.26); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hp-accent-2) 55%, transparent); }
+.ve-fila > b { font-family: var(--hp-display); font-size: 36px; font-weight: 400; line-height: 1; text-align: center; color: rgba(255, 255, 255, 0.5); font-variant-numeric: tabular-nums; }
+.ve-fila.is-on > b { color: var(--hp-gold); }
+.ve-fila > span { font-size: 15px; font-weight: 600; line-height: 1.35; }
+.ve-fila small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 400; color: var(--hp-muted); }
+.ve-fila.is-cerrada > :is(b, span) { opacity: 0.62; }
+.ve-fila > svg { color: var(--hp-gold); }
+.ve-fila > em { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--hp-gold); }
+.ve-late { display: flex; align-items: flex-end; gap: 2px; width: 16px; height: 14px; }
+.mp-app .ve-late { margin: 0; }
+.ve-late i { flex: 1; height: 100%; border-radius: 1px; background: var(--hp-gold); transform-origin: bottom; animation: ve-late 0.9s ease-in-out infinite alternate; }
+.ve-late i:nth-child(2) { animation-duration: 0.6s; }
+.ve-late i:nth-child(3) { animation-duration: 0.75s; }
+@keyframes ve-late { from { transform: scaleY(0.25); } }
+.ve-flechas { display: flex; gap: 8px; }
+.ve-flechas button:disabled { opacity: 0.35; cursor: default; }
+/* Una serie larga se elige por número, como en las apps verticales. */
+.ve-lista.is-muchos ol { grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 8px; padding: 2px; }
+.is-muchos .ve-fila { display: grid; grid-template-columns: 1fr; min-height: 58px; padding: 0; background: rgba(255, 255, 255, 0.05); }
+.is-muchos .ve-fila > b { font-size: 24px; }
+.is-muchos .ve-fila > span:not(.ve-late) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.is-muchos .ve-fila > :is(svg, .ve-late) { position: absolute; top: 6px; right: 6px; width: 11px; height: 11px; }
+
+/* Con lugar, la pantalla vertical queda al centro, con la obra de un lado y los episodios del otro. */
+@media (min-width: 960px) {
+  .is-vertical .ve-escena { inset: 24px auto; left: 50%; aspect-ratio: 9 / 16; border-radius: 24px; transform: translateX(-50%); box-shadow: 0 0 0 1px var(--hp-border-strong), 0 60px 170px -50px color-mix(in srgb, var(--tp-accent) 85%, transparent); }
+  .is-vertical .ve-escena > .ve-arriba { display: none; }
+  .is-vertical .ve-lado { position: absolute; inset: 24px calc(50% + (100dvh - 48px - var(--hp-demo)) * 0.28125 + clamp(20px, 3.4vw, 64px)) 24px var(--hp-gutter); display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; }
+  .ve-lado > div { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; width: 100%; }
+  .mp-app .ve-titulo { font-family: var(--hp-display); font-size: clamp(40px, 5.2vw, 96px); line-height: var(--hp-titular); text-box: trim-both cap alphabetic; text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
+  .mp-app .ve-lado-ep { font-size: 16px; color: rgba(245, 245, 247, 0.72); }
+  .ve-lado-ep b { font-weight: 600; color: var(--hp-gold); }
+  .mp-app .ve-lado-texto { max-width: 44ch; font-size: 15px; line-height: 1.6; color: rgba(245, 245, 247, 0.74); }
+  .is-vertical .ve-lista { inset: 24px var(--hp-gutter) 24px calc(50% + (100dvh - 48px - var(--hp-demo)) * 0.28125 + clamp(20px, 3.4vw, 64px)); max-height: none; padding: 0; border: 0; border-radius: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; justify-content: center; }
+  .is-vertical .ve-lista.is-abierta { translate: none; }
+  .is-vertical .ve-obra { display: none; }
+  .is-vertical .ve-corte { padding: 60px 40px 120px; }
+}
+/* Una pantalla baja no llega a mostrar la sinopsis. */
+@media (min-width: 960px) and (max-height: 620px) { .ve-lado-texto { display: none; } }
+
+/* El teléfono acostado: el video vertical se ve entero y los botones van en fila. */
+@media (max-width: 959px) and (min-aspect-ratio: 1 / 1) {
+  .is-vertical .ve-video video { object-fit: contain; }
+  .ve-rail { flex-direction: row; gap: 8px; bottom: calc(48px + env(safe-area-inset-bottom)); }
+  .ve-rail button { width: 46px; font-size: 0; gap: 0; }
+  .ve-pie { padding-top: 40px; }
+  .mp-app .ve-pie :is(.ve-obra, .ve-ep, .ve-frase) { max-width: calc(100% - 290px); }
+  .is-vertical .ve-lista { inset: 0 0 0 auto; width: min(400px, 100%); max-height: none; border-radius: 22px 0 0 22px; border-top: 0; border-left: 1px solid var(--hp-border-strong); translate: 102% 0; }
+}
+/* Con poco alto, el mensaje es solo el mensaje. */
+@media (max-height: 520px) {
+  .ve-corte { gap: 10px; }
+  .is-horizontal .ve-corte, .is-vertical .ve-corte { padding-block: 60px 20px; }
+  .ve-corte-ico { display: none; }
+  .ve-corte h2 { max-width: none; font-size: 34px; }
+}
+
+/* ── HORIZONTAL ── */
+.ve-cine { position: absolute; inset: 0; background: #000; }
+.ve-cine.is-sola { cursor: none; }
+.ve-cine > .ve-corte { padding-inline: 24px; }
+.ve-cine :is(.ve-arriba, .ve-abajo) { transition: opacity 0.35s, translate 0.45s var(--hp-ease); }
+.is-sola .ve-arriba { opacity: 0; translate: 0 -12px; pointer-events: none; }
+.is-sola .ve-abajo { opacity: 0; translate: 0 12px; }
+.is-sola :is(.ve-arriba, .ve-abajo) > * { pointer-events: none; }
+.ve-cine .ve-arriba { padding-inline: max(var(--hp-gutter), env(safe-area-inset-left)) max(var(--hp-gutter), env(safe-area-inset-right)); padding-top: calc(20px + env(safe-area-inset-top)); }
+.ve-que { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.mp-app .ve-que b { font-family: var(--hp-display); font-size: 25px; font-weight: 400; line-height: 1.05; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-app .ve-que span { font-size: 14px; color: rgba(245, 245, 247, 0.8); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ve-abajo { position: absolute; inset: auto 0 0; z-index: 3; display: flex; flex-direction: column; gap: 6px; padding: 70px max(var(--hp-gutter), env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(var(--hp-gutter), env(safe-area-inset-left)); background: linear-gradient(transparent, rgba(0, 0, 0, 0.84)); pointer-events: none; }
+.ve-abajo > * { pointer-events: auto; }
+.ve-tiempo { display: flex; align-items: center; gap: 14px; }
+.ve-tiempo time { min-width: 38px; font-family: var(--hp-mono); font-size: 13px; font-variant-numeric: tabular-nums; color: rgba(245, 245, 247, 0.9); }
+.ve-tiempo time:last-child { text-align: right; }
+.ve-botones { display: flex; align-items: center; gap: 4px; }
+.ve-botones > button { display: flex; align-items: center; justify-content: center; gap: 9px; min-width: 46px; height: 46px; padding: 0 12px; border-radius: 999px; font-size: 14px; font-weight: 600; color: #fff; transition: background 0.2s, color 0.2s; }
+.ve-botones > button:hover { background: rgba(255, 255, 255, 0.12); }
+.ve-botones > [aria-pressed="true"] { color: var(--hp-gold); }
+.ve-aire { flex: 1; }
+.ve-cine > .ve-frase { position: absolute; inset: auto 8% calc(136px + env(safe-area-inset-bottom)); z-index: 2; pointer-events: none; transition: translate 0.45s var(--hp-ease); }
+.ve-cine > .ve-frase span { font-size: clamp(17px, 2vw, 28px); }
+.is-sola > .ve-frase { translate: 0 84px; }
+.ve-abre-calidad { anchor-name: --calidad; }
+.ve-calidad { position: fixed; inset: auto max(var(--hp-gutter), 16px) 96px auto; margin: 0; min-width: 160px; padding: 8px; border: 1px solid var(--hp-border-strong); border-radius: 14px; background: rgba(18, 16, 24, 0.97); color: #fff; }
+@supports (anchor-name: --a) { .ve-calidad { position-anchor: --calidad; inset: auto anchor(right) calc(anchor(top) + 10px) auto; } }
+.ve-calidad button { display: flex; align-items: center; justify-content: space-between; gap: 18px; width: 100%; height: 42px; padding: 0 14px; border-radius: 9px; font-size: 14px; font-weight: 500; }
+.ve-calidad button:hover { background: rgba(255, 255, 255, 0.08); }
+.ve-calidad [aria-checked="true"] { color: var(--hp-gold); }
+.ve-calidad [aria-checked="true"]::after { content: "✓"; }
+/* Va por encima de los subtítulos, que son lo último que se dice. */
+.ve-sigue { position: absolute; right: max(var(--hp-gutter), env(safe-area-inset-right)); bottom: calc(196px + env(safe-area-inset-bottom)); z-index: 4; display: flex; flex-direction: column; gap: 4px; min-width: 230px; padding: 16px 20px 18px; border-radius: 14px; background: rgba(18, 16, 24, 0.94); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hp-gold) 50%, transparent); overflow: hidden; animation: hp-rise 0.5s var(--hp-ease) both; }
+.ve-sigue small { font-size: 12.5px; color: var(--hp-gold); font-variant-numeric: tabular-nums; }
+.ve-sigue b { font-size: 16px; font-weight: 600; }
+.ve-sigue i { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--hp-gold); }
+
+@media (max-width: 700px) {
+  .ve-cine .ve-arriba { padding-inline: 14px; padding-top: calc(14px + env(safe-area-inset-top)); }
+  .ve-cine .ve-que b { font-size: 20px; }
+  .ve-cine .ve-que span { font-size: 13px; }
+  .ve-cine .ve-formato span { display: none; }
+  .ve-abajo { padding-inline: 12px; }
+  .ve-botones { gap: 0; }
+  .ve-botones > button { min-width: 42px; padding: 0 9px; }
+  .ve-botones > button span { display: none; }
+}
+@media (max-width: 430px) { .ve-botones > button:is([aria-label^="Diez"]) { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ve-lista, .ve-lista.is-abierta, .ve-cine :is(.ve-arriba, .ve-abajo), .ve-cine > .ve-frase { transition: none; }
+  .ve-pausa, .ve-ep, .ve-sigue, .ve-late i { animation: none; }
+  .ve-gira { animation-duration: 2.4s; }
+}

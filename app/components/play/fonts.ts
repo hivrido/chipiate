@@ -1,8 +1,6 @@
 import localFont from "next/font/local";
 
-/* Tipografía de Chipiate PLAY. Se cargan acá y no en el layout raíz: el resto
-   del sitio no las usa, y así solo las baja quien entra a la plataforma.
-   Cada página de PLAY pone `playFonts` en su `.mp-app`.
+/* Tipografía del sitio. `Marco` pone `playFonts` en el `.mp-app` de cada página.
    Los archivos están en app/fonts: ver el comentario de app/layout.tsx. */
 
 /* Anton tiene un solo peso: los títulos van en 400 y en mayúsculas, que es

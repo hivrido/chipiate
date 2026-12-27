@@ -10,36 +10,34 @@
  */
 
 import Link from "next/link";
-import Poster from "./Poster";
-import type { Entry } from "../../lib/catalog";
+import Poster, { SinAfiche } from "./Poster";
+import { esProxima, paraVer, verbo, type Ficha } from "../../lib/catalog";
+import { diaNum, mes } from "../../lib/formato";
+import { abrirAvisame } from "./Avisame";
 import { useMyList } from "./library";
+import { useNavegarConTransicion } from "./transicion";
 
 /** Línea de metadata en mono: tipo, año o duración, primer género. */
-export function metaOf(t: Entry) {
-  const parts = [t.type === "serie" ? "Serie" : "Película"];
+export function metaOf(t: Ficha) {
+  const parts = [t.type === "serie" ? "Serie" : t.rotulo ?? "Película"];
   if (t.year) parts.push(t.year);
-  else if (t.duration && t.duration !== "—") parts.push(t.duration);
+  else if (t.duration) parts.push(t.duration);
   /* Sin género confirmado no se rellena: la línea queda más corta. */
   const genre = t.genre.split("·")[0].trim();
   if (genre) parts.push(genre);
   return parts;
 }
 
-/**
- * Un solo sistema de etiquetas: neutras salvo NUEVO (violeta) y PRONTO
- * (ámbar). "SERIE" ya no se pinta: lo dice la fila y lo dice la metadata.
- */
-export function Badges({ item, hideNew }: { item: Entry; hideNew?: boolean }) {
-  const list: { label: string; tone?: "accent" | "gold" }[] = [];
-  if (item.badge === "NUEVA" && !item.isPlaceholder && !hideNew) list.push({ label: "Nuevo", tone: "accent" });
-  if (item.badge === "PRONTO" || item.isPlaceholder) list.push({ label: "Pronto", tone: "gold" });
-  if (item.detail?.advisory) list.push({ label: "+18" });
-  if (!list.length) return null;
+/** Qué se puede ver de cada obra, dicho siempre: un tráiler se presenta como tráiler. */
+export function Badges({ item }: { item: Pick<Ficha, "estado" | "estreno" | "mayores"> }) {
+  const [label, tone] = ({
+    trailer: ["Tráiler", ""], proximamente: ["Próximamente", " is-gold"], disponible: ["Disponible", " is-accent"],
+    estreno: [item.estreno ? `Estreno ${diaNum(item.estreno)} de ${mes(item.estreno)}` : "Estreno", " is-gold"],
+  } as const)[item.estado];
   return (
     <span className="hp-badges">
-      {list.map((b) => (
-        <span key={b.label} className={`hp-badge${b.tone ? ` is-${b.tone}` : ""}`}>{b.label}</span>
-      ))}
+      <span className={`hp-badge${tone}`}>{label}</span>
+      {item.mayores && <span className="hp-badge">+18</span>}
     </span>
   );
 }
@@ -59,7 +57,7 @@ const TILT = 8;
 const VARS = ["--rx", "--ry", "--mx", "--my"];
 
 /** El color de la obra para el borde de su ficha, como en el anillo. */
-export function accentOf(t: Entry) {
+export function accentOf(t: Pick<Ficha, "hero">) {
   return t.hero?.color ? ({ "--card-accent": t.hero.color } as React.CSSProperties) : undefined;
 }
 
@@ -84,45 +82,49 @@ export default function PosterCard({
   item,
   rank,
   progress,
-  hideNew,
 }: {
-  item: Entry;
+  item: Ficha;
   /** Posición en una fila numerada. */
   rank?: number;
   /** 0–1: cuánto se vio, para "Seguir viendo". */
   progress?: number;
-  hideNew?: boolean;
 }) {
   const { has, toggle } = useMyList();
+  const navegar = useNavegarConTransicion();
   const saved = has(item.id);
-  const watchHref = item.ytId ? `${item.href}#trailer` : item.href;
+  const proxima = esProxima(item);
 
   return (
     <article className={`hp-card${rank ? " has-rank" : ""}`}>
       {rank && <span className="hp-rank" aria-hidden="true">{rank}</span>}
-      <div className="hp-card-frame" style={accentOf(item)} onPointerMove={tilt} onPointerLeave={untilt}>
-        <Link href={item.href} className="hp-card-link" draggable={false} aria-label={item.title}>
+      <div className="hp-card-frame" style={accentOf(item)} onPointerMove={tilt} onPointerLeave={untilt} data-viaja>
+        <Link href={item.href} className="hp-card-link" draggable={false} aria-label={item.title} onClick={navegar}>
           {item.poster ? (
             <Poster src={item.poster} sizes="(max-width: 768px) 70vw, 340px" className="hp-card-img" />
           ) : (
-            /* Sin afiche: el título compuesto en tipografía, sobre grano. */
-            <span className="hp-card-fallback" aria-hidden="true">{item.title}</span>
+            <SinAfiche titulo={item.title} />
           )}
         </Link>
 
-        <Badges item={item} hideNew={hideNew} />
+        <Badges item={item} />
 
         {progress !== undefined && (
-          <span className="hp-card-progress" aria-label={`Visto ${Math.round(progress * 100)}%`}>
+          <span className="hp-card-progress" role="img" aria-label={`Visto ${Math.round(progress * 100)}%`}>
             <i style={{ width: `${Math.max(4, progress * 100)}%` }} />
           </span>
         )}
 
         <div className="hp-card-hover">
           <div className="hp-card-actions">
-            <Link href={watchHref} className="hp-icon-btn is-primary" aria-label={`Ver ${item.title}`} draggable={false}>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-            </Link>
+            {proxima ? (
+              <button type="button" className="hp-icon-btn is-primary is-avisame" onClick={() => abrirAvisame(item.id)} aria-haspopup="dialog" aria-label={`Avisame cuando haya novedades de ${item.title}`}>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0" /></svg>
+              </button>
+            ) : (
+              <Link href={paraVer(item)} className="hp-icon-btn is-primary" aria-label={`${verbo(item)}${item.estado === "disponible" ? "" : " de"} ${item.title}`} draggable={false}>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+              </Link>
+            )}
             <button
               type="button"
               className="hp-icon-btn"

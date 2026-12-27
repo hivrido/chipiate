@@ -1,0 +1,21 @@
+/* Términos y privacidad: texto largo, cómodo de leer. */
+.mp-app .le-borrador { align-self: flex-start; max-width: 62ch; padding: 14px 18px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--hp-gold) 50%, transparent); background: rgba(255, 170, 59, 0.09); font-size: 14.5px; line-height: 1.5; }
+.le-borrador b { color: var(--hp-gold); }
+.le { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 720px); gap: clamp(32px, 7vw, 130px); padding: clamp(40px, 5vw, 80px) var(--hp-gutter) 0; }
+.le nav { position: sticky; top: calc(var(--hp-header-h) + 28px); align-self: start; }
+.le nav li { border-top: 1px solid var(--hp-border); }
+.le nav a { display: block; padding: 10px 0; font-size: 14px; line-height: 1.4; color: var(--hp-muted); transition: color 0.2s; }
+.le nav a:hover { color: var(--hp-gold); }
+.le article { display: flex; flex-direction: column; gap: 52px; }
+.le section { scroll-margin-top: calc(var(--hp-header-h) + 24px); }
+.le h2 { display: flex; align-items: baseline; gap: 16px; margin-bottom: 18px; font-size: clamp(26px, 2.6vw, 38px); line-height: var(--hp-titular); }
+.le h2 span { font-size: 0.6em; color: var(--hp-gold); }
+.mp-app .le :is(p, li) { font-size: 16.5px; line-height: 1.7; color: rgba(245, 245, 247, 0.82); }
+.le p + p, .le ul + p { margin-top: 14px; }
+.le ul { display: flex; flex-direction: column; gap: 9px; margin-top: 14px; }
+.le ul li { position: relative; padding-left: 20px; }
+.le ul li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 2px; background: var(--hp-gold); }
+.le b { font-weight: 600; color: #fff; }
+.le article a { color: var(--hp-accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.le article a:hover { color: #fff; }
+@media (max-width: 900px) { .le { grid-template-columns: 1fr; } .le nav { position: static; } }

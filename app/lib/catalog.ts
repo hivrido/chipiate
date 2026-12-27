@@ -1,26 +1,45 @@
 /**
- * Catálogo de Chipiate PLAY.
+ * Catálogo de Chipiate.
  *
- * Fuente única de los títulos: la usan la portada, el schema.org y cualquier
- * pantalla que liste contenido. Antes cada sección de la página tenía su
- * propio array y el mismo título aparecía con datos distintos en cada uno —El
- * Docke era "Drama · Thriller" en el slider y "Documental" tres secciones más
- * abajo—, así que las secciones ahora se derivan de esta lista y no al revés.
+ * Es la base del sitio: lo que hay cargado acá se ve siempre, esté o no
+ * conectado el panel. Cuando el panel responde (lib/publico.ts), cada obra
+ * suma o reemplaza lo que se haya cargado allá: estado, afiches, tráilers,
+ * créditos con su perfil, premios comprobados.
  *
- * `type` es lo que decide en qué fila entra cada ficha. No es cosmético: es la
- * diferencia entre una serie y una película, y de ahí sale también el tipo de
- * schema.org que se emite (TVSeries / Movie).
+ * Las secciones de la portada se derivan de la lista (`armar`) y no al revés.
+ * `type` decide en qué fila entra cada ficha y qué schema.org se emite.
  *
- * `isPlaceholder` marca las fichas cargadas sin datos reales todavía. Esas van
- * sin `rating` a propósito: un puntaje inventado en un catálogo es peor que un
- * campo vacío. La portada tampoco se inventa —sin `poster` la tarjeta cae al
- * degradado de la casa—; las que faltan están listadas en PORTADAS.md.
+ * Lo que falta se deja sin poner: una sinopsis, un año o un género inventados
+ * son peores que un campo vacío. La ficha dice «Pendiente de carga».
  */
 
 export type ContentType = "serie" | "pelicula";
+/** Qué se puede ver hoy. Con tráiler solo, nada puede dar a entender que la obra ya está. */
+export type Estado = "trailer" | "proximamente" | "estreno" | "disponible";
+export type Formato = "horizontal" | "vertical" | "ambos";
+
+/** Un adelanto. `enlace`: su plataforma no deja verlo acá (restricción de edad, casi siempre) y se abre allá. */
+export type Trailer = {
+  fuente: "youtube" | "vimeo" | "enlace";
+  id: string;
+  /** "Tráiler", "Teaser", "Adelanto"… */
+  rotulo: string;
+  url: string;
+  /** Segundos que se muestran, si allá está la obra entera. */
+  hasta?: number;
+  zoom?: number;
+  vertical?: boolean;
+};
+/** Una persona en un rol. `artista` es su perfil, si está publicado. */
+export type Credito = { departamento: string; rol: string; personaje?: string | null; nombre: string; artista?: string | null };
+export type Gracias = { clase: string; nombre: string; detalle?: string | null; enlace?: string | null };
+export type Episodio = { numero: number; titulo: string; sinopsis?: string | null; segundos?: number | null; estreno?: string | null; /** Tiene su video cargado. */ listo?: boolean };
+export type Temporada = { numero: number; titulo?: string | null; episodios: Episodio[] };
+export type Premio = { label: string; name: string; detail: string };
+export type Relato = { title: string; theme: string; text: string };
 
 /** Datos extendidos de la ficha: créditos, elenco, relatos, premios. */
-export type Detail = {
+type Detail = {
   /** Texto largo de la página; la sinopsis corta queda para la tarjeta. */
   about: string;
   /** Rótulo del formato: "Largometraje", "Cortometraje"… */
@@ -30,14 +49,13 @@ export type Detail = {
   crew: { role: string; name: string }[];
   cast: { name: string; character?: string }[];
   /** Antologías: los relatos que la componen, sin spoilers. */
-  chapters?: { title: string; theme: string; text: string }[];
-  awards?: { label: string; name: string; detail: string }[];
-  /** Videos además del principal (`ytId`): teasers, adelantos, extras. */
-  videos?: { ytId: string; label: string; zoom?: number }[];
+  chapters?: Relato[];
+  awards?: Premio[];
   /** Nota que acompaña a los premios, si se refieren a una parte de la obra. */
   awardsNote?: string;
 };
 
+/** Una obra como se carga acá abajo. */
 export type Title = {
   /** Slug estable: identifica la ficha y sirve de key en las listas. */
   id: string;
@@ -46,23 +64,21 @@ export type Title = {
   /** Series: "T1 · 2024". Películas: el año solo. Sin dato confirmado, se omite. */
   year?: string;
   genre: string;
-  synopsis: string;
-  /** Vacío mientras no haya puntaje real. */
-  rating?: string;
-  badge?: string;
-  /** Portada propia. Sin esto, la tarjeta usa el degradado de la casa. */
+  /** Sin cargar, la ficha lo dice y no se indexa. */
+  synopsis?: string;
+  /** Afiche propio, 16:9. Sin esto, la tarjeta usa el título en tipografía. */
   poster?: string;
-  /** Ficha propia. Por defecto /play/<id>; solo se declara si vive en otra
-      ruta (Okupas, que tiene su página con los episodios). */
-  href?: string;
-  /** Trailer en YouTube, si lo hay. */
+  /** Tráiler en YouTube, si lo hay. */
   ytId?: string;
+  /** Rótulo del video cuando no es un tráiler: "Teaser", "Adelanto". */
+  ytLabel?: string;
   /** Ampliación del video para recortar sus franjas negras (1 = sin recorte).
       Se mide sobre la miniatura de YouTube: es la proporción entre el cuadro
       16:9 y la imagen útil. */
   ytZoom?: number;
-  /** El video de `ytId` es la obra completa, no un tráiler. */
-  ytFull?: boolean;
+  /** Segundos que se muestran. Va cuando en YouTube está la obra entera: acá
+      se corta ahí, porque lo que se ofrece hoy es un adelanto. */
+  ytHasta?: number;
   /** YouTube no deja embeberlo (restricción de edad): se abre allá. */
   ytExternal?: boolean;
   /** Solo películas. */
@@ -72,14 +88,8 @@ export type Title = {
   /** Fondo del slider destacado. `titled`: el arte ya trae el título pintado
       (los afiches), así que la portada no lo repite encima en texto. */
   hero?: { image: string; color: string; titled?: boolean };
-  /** Llamado propio de la ficha, debajo de la sinopsis (p. ej. el casting). */
-  cta?: { label: string; href: string };
-  /** Datos provisorios, pendientes de completar. */
-  isPlaceholder?: boolean;
-  /** Fuera de la plataforma: no entra en el catálogo, así que no aparece en
-      filas, buscador ni sitemap y su ficha da 404. Los datos se conservan
-      para poder volver a publicarla quitando esta línea. */
-  oculto?: boolean;
+  /** Lo que comparten varias obras: slugs de `COLECCIONES`. */
+  colecciones?: string[];
   detail?: Detail;
 };
 
@@ -90,17 +100,13 @@ const TITLES: Title[] = [
     title: "RYTMOS",
     type: "serie",
     genre: "",
-    synopsis: "Sinopsis provisoria. Pendiente de completar con el material definitivo.",
-    badge: "PRONTO",
-    isPlaceholder: true,
+    colecciones: ["universo-rytmos"],
   },
   {
-    /* La producción en curso, por eso abre la fila. No lleva `isPlaceholder`:
-       tiene afiche propio y una sinopsis apoyada en lo que el casting ya
-       publica —el conurbano, los cuatro pibes—, no en un plot inventado, así
-       que puede viajar al schema.org. Sin `rating` porque todavía no hay
-       nada que puntuar, y sin `ytId` porque no hay tráiler: eso la deja
-       fuera del slider, que pide `hero` y `ytId`. */
+    /* La producción en curso, por eso abre la fila. Tiene afiche propio y una
+       sinopsis apoyada en lo que el casting ya publica —el conurbano, los
+       cuatro pibes—, no en un plot inventado. Sin `ytId` porque no hay
+       tráiler: eso la deja fuera del slider. */
     id: "cuchillo-paz",
     title: "Cuchillo Paz",
     type: "serie",
@@ -109,41 +115,10 @@ const TITLES: Title[] = [
     genre: "Drama",
     synopsis:
       "Cuatro pibes del conurbano, una loma al atardecer y todo lo que no se dicen. Primera temporada en producción, con elenco salido del casting abierto.",
-    badge: "PRONTO",
     /* Pieza propia, no el afiche de /casting: ese es 2:3 y la tarjeta es
-       16:9, así que al recortarlo se perdía la mitad del título. La genera
-       scripts/build-casting-assets.mjs desde el mismo máster. */
+       16:9, así que al recortarlo se perdía la mitad del título. */
     poster: "/images/series/cuchillo-paz.webp",
-  },
-  {
-    id: "okupas",
-    title: "Okupas",
-    type: "serie",
-    year: "T1 · 2000",
-    seasons: "1 temporada",
-    genre: "Drama",
-    synopsis:
-      "Cuatro pibes ocupan una casa abandonada en el centro de Buenos Aires. El retrato más honesto y brutal de una generación.",
-    rating: "9.2",
-    badge: "SERIE",
-    poster: "/images/okupas/okupas-home.webp",
-    href: "/okupas",
-    /* Los episodios viven en app/okupas/page.tsx, que es su ficha. */
-    detail: {
-      format: "Serie · 11 episodios + especial",
-      about:
-        "Ricardo dejó la facultad y no sabe qué hacer con su vida. Su prima le pide que cuide una casa familiar recién desalojada en el centro de Buenos Aires, y él termina compartiéndola con el Pollo, Walter y el Chiqui. Lo que empieza como un favor se vuelve un viaje sin retorno por los márgenes de la ciudad. Creada y dirigida por Bruno Stagnaro para Canal 7, es considerada un hito de la televisión argentina: retrató con crudeza la realidad social de fines de los noventa.",
-      crew: [
-        { role: "Creación y dirección", name: "Bruno Stagnaro" },
-        { role: "Emisión", name: "Canal 7" },
-      ],
-      cast: [
-        { name: "Rodrigo de la Serna", character: "El Pollo" },
-        { name: "Diego Alonso", character: "Ricardo" },
-        { name: "Ariel Staltari", character: "Walter" },
-        { name: "Franco Tirri", character: "Chiqui" },
-      ],
-    },
+    colecciones: ["universo-rytmos"],
   },
   {
     id: "el-monarco",
@@ -152,10 +127,7 @@ const TITLES: Title[] = [
     year: "T1 · 2026",
     seasons: "1 temporada",
     genre: "Drama",
-    synopsis: "Sinopsis provisoria. Pendiente de completar con el material definitivo.",
-    badge: "SERIE",
     poster: "/images/series/elmonarco.jpg",
-    isPlaceholder: true,
   },
   {
     id: "insomnio",
@@ -164,9 +136,6 @@ const TITLES: Title[] = [
     year: "T1 · 2026",
     seasons: "1 temporada",
     genre: "Thriller",
-    synopsis: "Sinopsis provisoria. Pendiente de completar con el material definitivo.",
-    badge: "SERIE",
-    isPlaceholder: true,
   },
   {
     id: "haters",
@@ -175,9 +144,6 @@ const TITLES: Title[] = [
     year: "T1 · 2026",
     seasons: "1 temporada",
     genre: "Drama",
-    synopsis: "Sinopsis provisoria. Pendiente de completar con el material definitivo.",
-    badge: "SERIE",
-    isPlaceholder: true,
   },
   {
     id: "hackers",
@@ -186,9 +152,6 @@ const TITLES: Title[] = [
     year: "T1 · 2026",
     seasons: "1 temporada",
     genre: "Thriller",
-    synopsis: "Sinopsis provisoria. Pendiente de completar con el material definitivo.",
-    badge: "SERIE",
-    isPlaceholder: true,
   },
   {
     id: "alma",
@@ -197,16 +160,13 @@ const TITLES: Title[] = [
     year: "T1 · 2026",
     seasons: "1 temporada",
     genre: "Drama",
-    synopsis: "Sinopsis provisoria. Pendiente de completar con el material definitivo.",
-    badge: "SERIE",
-    isPlaceholder: true,
   },
 
   /* ── PELÍCULAS ──────────────────────────────────────────────────────── */
   {
     /* Alianza con Nicolás "Niky" Galliano (Casa Nostra Films). Datos del
-       dossier de prensa; sin `year` (el dossier no lo cierra) ni `rating`
-       porque no hay puntaje real. La portada 16:9 sirve de tarjeta y de fondo. */
+       dossier de prensa; sin `year`, que el dossier no lo cierra. La portada
+       16:9 sirve de tarjeta y de fondo. */
     id: "erase-una-vez-en-virreyes",
     title: "Érase una vez en Virreyes",
     type: "pelicula",
@@ -216,7 +176,6 @@ const TITLES: Title[] = [
       "Cinco historias, un mismo barrio. En Virreyes, la violencia no toca la puerta: ya vive adentro. Escrita y dirigida por Nicolás Galliano. +18.",
     ytId: "crEni6LKPWs",
     ytExternal: true,
-    badge: "NUEVA",
     poster: "/images/peliculas/virreyes.webp",
     hero: { image: "/images/peliculas/virreyes.webp", color: "#D1202A", titled: true },
     /* Créditos de IMDb (tt36097002) cruzados con el dossier: IMDb trae los
@@ -267,13 +226,11 @@ const TITLES: Title[] = [
     id: "3-am",
     title: "3 A.M.",
     type: "pelicula",
-    duration: "—",
     genre: "Terror · Suspenso",
     synopsis:
       "Una joven empieza su nuevo empleo en una estación de servicio y, para pagar su derecho de piso, la mandan al turno noche. Una sola advertencia tiene que respetar: no atender el teléfono a las 3 AM.",
     ytId: "2kaHwNUudbY",
     ytZoom: 1.25,
-    badge: "NUEVA",
     poster: "/images/peliculas/3am.webp",
     hero: { image: "/images/peliculas/3am.webp", color: "#B3121B", titled: true },
     /* Elenco de IMDb (tt17516144), que no carga personajes. */
@@ -298,9 +255,9 @@ const TITLES: Title[] = [
   },
   {
     /* Guion de Galliano, que además protagoniza; dirige Nicolás Ríos. Créditos
-       de IMDb (tt15863326) completados con la descripción del video. El video
-       es el corto entero, por eso `ytFull`. Sin sinopsis de trama publicada:
-       no se inventa una. */
+       de IMDb (tt15863326) completados con la descripción del video. En
+       YouTube está el corto entero: acá se ve solo el primer minuto, como
+       adelanto. Sin sinopsis de trama publicada: no se inventa una. */
     id: "esnob",
     title: "Esnob",
     type: "pelicula",
@@ -309,9 +266,9 @@ const TITLES: Title[] = [
     synopsis:
       "Cortometraje de terror inspirado en hechos reales. Con Magui Bravi y Nicolás Galliano, dirigido por Nicolás Ríos.",
     ytId: "ui2zbEBJDFc",
+    ytLabel: "Adelanto",
     ytZoom: 1.25,
-    ytFull: true,
-    badge: "NUEVA",
+    ytHasta: 60,
     poster: "/images/peliculas/esnob.webp",
     hero: { image: "/images/peliculas/esnob.webp", color: "#B01E2A", titled: true },
     detail: {
@@ -352,7 +309,6 @@ const TITLES: Title[] = [
       "Nina y Rafa son una típica pareja porteña. Una invitación a cenar en un restorán glamoroso puede cambiarles la vida: ahí, salir con vida depende de una sola cosa, el rectángulo de ángeles.",
     ytId: "-vNXLP9y0cE",
     ytZoom: 1.34,
-    badge: "NUEVA",
     poster: "/images/peliculas/rectangulo-v2.webp",
     hero: { image: "/images/peliculas/rectangulo-v2.webp", color: "#C8102E", titled: true },
     detail: {
@@ -375,9 +331,9 @@ const TITLES: Title[] = [
   },
   {
     /* Secuela de Hungry (2020). Elenco de IMDb (tt21102264) con los
-       personajes y el equipo de la descripción del video, que es el corto
-       entero. Premios: los laureles de la portada. Sin sinopsis de trama
-       publicada: va la bajada del afiche. */
+       personajes y el equipo de la descripción del video. El corto entero
+       está en YouTube: acá va su teaser. Premios: los laureles de la portada.
+       Sin sinopsis de trama publicada: va la bajada del afiche. */
     id: "matanza",
     title: "Matanza (Hungry 2)",
     type: "pelicula",
@@ -385,10 +341,8 @@ const TITLES: Title[] = [
     genre: "Terror",
     synopsis:
       "Cuando el apetito se vuelve violencia. La segunda entrega de Hungry, escrita y dirigida por Nicolás Galliano.",
-    ytId: "qsDqrhUNEss",
-    ytZoom: 1.25,
-    ytFull: true,
-    badge: "NUEVA",
+    ytId: "QKOy2yrY65U",
+    ytLabel: "Teaser",
     poster: "/images/peliculas/matanza.webp",
     hero: { image: "/images/peliculas/matanza.webp", color: "#B8860B", titled: true },
     detail: {
@@ -422,14 +376,14 @@ const TITLES: Title[] = [
         { label: "Selección oficial", name: "Insólito Fest", detail: "Perú · 2022" },
         { label: "Selección oficial", name: "Lift-Off First-Time Filmmaker Sessions", detail: "Lift-Off Global Network" },
       ],
-      videos: [{ ytId: "QKOy2yrY65U", label: "Teaser" }],
     },
   },
   {
     /* Homenaje a Pulp Fiction —el video se titula "Mia (Pulp Fiction 2)"—.
        Elenco y personajes de IMDb (tt17515854), equipo de la descripción del
-       video, que es el corto entero. Sin sinopsis de trama publicada: va la
-       bajada del afiche. */
+       video. Allá está el corto entero: acá se ve solo el primer minuto,
+       como adelanto. Sin sinopsis de trama publicada: va la bajada del
+       afiche. */
     id: "mia",
     title: "Mia",
     type: "pelicula",
@@ -438,8 +392,8 @@ const TITLES: Title[] = [
     synopsis:
       "Una mujer. Un pasado. Más de un secreto. Un homenaje a Pulp Fiction escrito y dirigido por Nicolás Galliano.",
     ytId: "WthK3XKvDIQ",
-    ytFull: true,
-    badge: "NUEVA",
+    ytLabel: "Adelanto",
+    ytHasta: 60,
     poster: "/images/peliculas/mia.webp",
     hero: { image: "/images/peliculas/mia.webp", color: "#E0A818", titled: true },
     detail: {
@@ -476,13 +430,11 @@ const TITLES: Title[] = [
     id: "el-armario-de-dani",
     title: "El armario de Dani",
     type: "pelicula",
-    duration: "—",
     genre: "Terror",
     synopsis:
       "Algunos secretos no deberían ser descubiertos. Un cortometraje de terror dirigido por Nicolás Galliano.",
     ytId: "jlgGNrOl3yA",
     ytZoom: 1.25,
-    badge: "NUEVA",
     poster: "/images/peliculas/armario-de-dani.webp",
     hero: { image: "/images/peliculas/armario-de-dani.webp", color: "#D0141E", titled: true },
     detail: {
@@ -513,111 +465,165 @@ const TITLES: Title[] = [
     title: "El Cambio",
     type: "pelicula",
     year: "2026",
-    duration: "—",
     genre: "Drama",
-    synopsis: "Sinopsis provisoria. Pendiente de completar con el material definitivo.",
-    isPlaceholder: true,
   },
   {
     id: "atomico-82",
     title: "Atómico 82",
     type: "pelicula",
     year: "2026",
-    duration: "—",
     genre: "Drama",
-    synopsis: "Sinopsis provisoria. Pendiente de completar con el material definitivo.",
-    badge: "NUEVA",
-    isPlaceholder: true,
   },
 ];
 
-/**
- * Toda obra tiene ficha y todo lleva a ella: las tarjetas y el slider no
- * reproducen nada por su cuenta. La ficha es donde está todo —video, sinopsis,
- * créditos—, así que acá se le asigna su ruta a cada título.
- */
-export const CATALOG: (Title & { href: string })[] = TITLES.filter((t) => !t.oculto).map((t) => ({
-  ...t,
-  href: t.href ?? `/play/${t.id}`,
-}));
+/** Universos y colecciones. Un universo junta historias que comparten mundo. */
+export type Coleccion = { slug: string; nombre: string; clase: string; detalle?: string | null };
+export const COLECCIONES: Coleccion[] = [{ slug: "universo-rytmos", nombre: "Universo RYTMOS", clase: "universo" }];
 
-/** Títulos cuya ficha es la página genérica /play/<id>. */
-export const WITH_PAGE = CATALOG.filter((t) => t.href === `/play/${t.id}`);
+/** Una obra lista para mostrar: la de acá, la del panel o las dos juntas (lib/publico.ts). */
+export type Entry = Pick<Title, "id" | "title" | "type" | "year" | "genre" | "synopsis" | "poster" | "duration" | "seasons" | "hero"> & {
+  href: string;
+  estado: Estado;
+  trailers: Trailer[];
+  colecciones: string[];
+  creditos: Credito[];
+  gracias: Gracias[];
+  temporadas: Temporada[];
+  fotos: string[];
+  premios: Premio[];
+  premiosNota?: string;
+  relatos: Relato[];
+  /** Filas sueltas de la ficha técnica: dónde se filmó. */
+  datos: [string, string][];
+  about?: string;
+  rotulo?: string;
+  advisory?: string;
+  eslogan?: string;
+  formato?: Formato;
+  /** Fecha de estreno confirmada, AAAA-MM-DD. */
+  estreno?: string;
+  clasificacion?: string;
+  idioma?: string;
+  pais?: string;
+  /** Afiche 9:16 y logo del título, si se cargaron. */
+  vertical?: string;
+  logo?: string;
+  /** Planes que la incluyen, si no son todos los pagos. */
+  planes?: string[];
+};
 
-export type Entry = (typeof CATALOG)[number];
+/** Los créditos, en el orden en que se muestran. Son los departamentos del panel. */
+export const DEPARTAMENTOS: Record<string, string> = {
+  elenco: "Elenco", direccion: "Dirección", creacion: "Creación y guion", produccion: "Producción", fotografia: "Fotografía y cámara", sonido: "Sonido y música", arte: "Arte",
+  montaje: "Montaje y posproducción", logistica: "Locaciones y logística", prensa: "Prensa y difusión",
+};
+export const GRUPO_GRACIAS: Record<string, string> = { fundador: "Comunidad Fundadora", auspiciante: "Auspiciantes", colaboracion: "Colaboraciones", persona: "Agradecimientos", institucion: "Agradecimientos", municipio: "Agradecimientos", comercio: "Agradecimientos" };
+const DEPTO: [RegExp, string][] = [[/arte|vestuario|maquillaje|peinado|escenograf/i, "arte"], [/fotograf|c[aá]mara/i, "fotografia"], [/sonido|m[uú]sica|mezcla/i, "sonido"], [/edici|montaje|color|vfx/i, "montaje"], [/producci/i, "produccion"], [/direcci/i, "direccion"]];
 
-const pick = (ids: string[]) =>
-  ids.map((id) => CATALOG.find((t) => t.id === id)).filter((t): t is Entry => !!t);
-
-/** Lo que se puede mirar hoy. Lo provisorio y lo que todavía no se estrena
-    va a Próximamente: en una fila de afiches, una ficha sin obra es un hueco. */
-const READY = CATALOG.filter((t) => !t.isPlaceholder && t.badge !== "PRONTO");
-
-export const SERIES = READY.filter((t) => t.type === "serie");
-export const PELICULAS = READY.filter((t) => t.type === "pelicula");
-export const UPCOMING = CATALOG.filter((t) => t.isPlaceholder || t.badge === "PRONTO");
-
-/** Slider de portada, en este orden: el primero es lo que ve quien llega.
-    Solo entran fichas con fondo propio y video. */
-export const FEATURED = pick([
-  "el-rectangulo-de-angeles",
-  "erase-una-vez-en-virreyes",
-  "mia",
-  "3-am",
-  "matanza",
-]).filter((t) => t.hero && t.ytId);
-
-/** Curaduría de la casa, numerada. No es un ranking: no hay datos de
-    reproducciones, así que el orden es una elección y se presenta como tal. */
-export const SELECTION = pick([
-  "erase-una-vez-en-virreyes",
-  "rytmos",
-  "el-rectangulo-de-angeles",
-  "3-am",
-  "esnob",
-  "matanza",
-]);
-
-/** El estreno que ocupa el bloque editorial de la portada. */
-export const EDITORIAL = pick(["erase-una-vez-en-virreyes"])[0];
+/** El equipo de una ficha de acá, en el formato de los créditos del panel. */
+function creditosDe(d?: Detail): Pick<Entry, "creditos" | "gracias" | "datos"> {
+  const creditos: Credito[] = (d?.cast ?? []).map((c) => ({ departamento: "elenco", rol: "Elenco", personaje: c.character, nombre: c.name })), gracias: Gracias[] = [], datos: [string, string][] = [];
+  for (const { role, name } of d?.crew ?? []) {
+    if (/^rodaje$/i.test(role)) datos.push([role, name]);
+    else if (/^productora$/i.test(role)) gracias.push({ clase: "colaboracion", nombre: name, detalle: role });
+    else for (const rol of /^guion y direcci[oó]n$/i.test(role) ? ["Dirección", "Guion"] : [role]) for (const nombre of name.split(", ")) creditos.push({ departamento: DEPTO.find(([re]) => re.test(rol))?.[1] ?? "creacion", rol, nombre });
+  }
+  return { creditos, gracias, datos };
+}
+export const youtube = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+export function conRuta(t: Title): Entry {
+  const { detail: d, ytId, ytLabel, ytZoom, ytHasta, ytExternal, colecciones, ...resto } = t;
+  return {
+    ...resto, ...creditosDe(d), href: `/play/${t.id}`, estado: ytId ? "trailer" : "proximamente", colecciones: colecciones ?? [], temporadas: [], fotos: [],
+    trailers: ytId ? [{ fuente: ytExternal ? "enlace" : "youtube", id: ytId, url: youtube(ytId), rotulo: ytLabel ?? "Tráiler", hasta: ytHasta, zoom: ytZoom }] : [],
+    premios: d?.awards ?? [], premiosNota: d?.awardsNote, relatos: d?.chapters ?? [], about: d?.about, rotulo: d?.format, advisory: d?.advisory,
+  };
+}
+export const BASE: Entry[] = TITLES.map(conRuta);
 
 /** Quién dirige, según los créditos. */
-export const directorsOf = (t: Title) =>
-  (t.detail?.crew ?? []).filter((c) => /direcci/i.test(c.role)).map((c) => c.name);
+export const directorsOf = (t: Pick<Entry, "creditos">) => [...new Set(t.creditos.filter((c) => c.departamento === "direccion" && /^direcci[oó]n( general)?$/i.test(c.rol)).map((c) => c.nombre))];
+
+/** Lo justo para las tarjetas, el slider y el buscador: es lo que viaja al
+    navegador en todas las páginas. La ficha completa se arma en el servidor. */
+export type Ficha = Pick<Entry, "id" | "title" | "type" | "href" | "estado" | "formato" | "estreno" | "year" | "genre" | "synopsis" | "poster" | "vertical" | "logo" | "duration" | "seasons" | "hero" | "colecciones"> & {
+  trailer?: Trailer;
+  mayores?: boolean;
+  /** "Largometraje", "Cortometraje"… */
+  rotulo?: string;
+  direccion: string[];
+  /** Nombres de elenco y equipo, para el buscador. */
+  gente: string;
+  /** Hasta tres premios (no selecciones) para el bloque editorial. */
+  premios?: Premio[];
+};
+export function aFicha(t: Entry): Ficha {
+  const { id, title, type, href, estado, formato, estreno, year, genre, synopsis, poster, vertical, logo, duration, seasons, hero, colecciones } = t, premios = t.premios.filter((a) => !/selecci|muestra|secci/i.test(a.label)).slice(0, 3);
+  return {
+    id, title, type, href, estado, formato, estreno, year, genre, synopsis, poster, vertical, logo, duration, seasons, hero, colecciones, trailer: t.trailers[0], direccion: directorsOf(t), gente: [...new Set(t.creditos.map((c) => c.nombre))].join(" "),
+    /* Solo mayores: por clasificación o por la advertencia de la ficha. */
+    mayores: t.clasificacion === "+18" || !!t.advisory || undefined, rotulo: t.rotulo?.split("·")[0].trim(), premios: premios.length ? premios : undefined,
+  };
+}
+/** Todavía no hay nada para ver: ni tráiler ni obra. */
+export const esProxima = (t: Pick<Ficha, "estado" | "trailer">) => t.estado === "proximamente" || (t.estado === "estreno" && !t.trailer);
+/** Los tres primeros episodios de una serie vertical son para todos. La última palabra la tiene el panel. */
+export const esGratis = (t: Pick<Entry, "type" | "formato">, temporada: number, episodio: number) => t.type === "serie" && (t.formato === "vertical" || t.formato === "ambos") && temporada === 1 && episodio <= 3;
+/** Lo que dice el botón de ver. */
+export const verbo = (t: Pick<Ficha, "estado" | "trailer">) => (t.estado === "disponible" ? "Ver ahora" : "Ver tráiler");
+/** Adónde lleva: a la obra, si está; si no, a su ficha con el tráiler listo. */
+export const paraVer = (t: Pick<Ficha, "id" | "href" | "estado" | "trailer">) => (t.estado === "disponible" ? `/ver/${t.id}/` : t.trailer ? `${t.href}/#trailer` : `${t.href}/`);
 
 /** Cortes del catálogo: los usan las filas temáticas, las tarjetas de género y
     el buscador. Todos salen de datos cargados, ninguno de etiquetas a mano. */
-export const FACETS: { id: string; label: string; match: (t: Title) => boolean }[] = [
+export const FACETS: { id: string; label: string; match: (t: Ficha) => boolean }[] = [
   { id: "terror", label: "Terror", match: (t) => /terror/i.test(t.genre) },
   { id: "drama", label: "Drama", match: (t) => /drama/i.test(t.genre) },
   { id: "tension", label: "Thriller y policial", match: (t) => /thriller|policial|suspenso/i.test(t.genre) },
-  { id: "cortos", label: "Cortometrajes", match: (t) => /corto/i.test(t.detail?.format ?? "") },
-  { id: "largos", label: "Largometrajes", match: (t) => /largo/i.test(t.detail?.format ?? "") },
+  { id: "cortos", label: "Cortometrajes", match: (t) => /corto/i.test(t.rotulo ?? "") },
+  { id: "largos", label: "Largometrajes", match: (t) => /largo/i.test(t.rotulo ?? "") },
   { id: "series", label: "Series", match: (t) => t.type === "serie" },
+  { id: "verticales", label: "Verticales", match: (t) => t.formato === "vertical" || t.formato === "ambos" },
 ];
+const corte = (id: string) => FACETS.find((f) => f.id === id)!.match;
 
-const facet = (id: string) => FACETS.find((f) => f.id === id)!.match;
+/** Slider de portada, en este orden: el primero es lo que ve quien llega.
+    Solo entran fichas con fondo propio y video. Lo que está por estrenarse
+    pasa adelante solo. */
+const DESTACADOS = ["el-rectangulo-de-angeles", "erase-una-vez-en-virreyes", "mia", "3-am", "matanza"];
+/** Curaduría de la casa, numerada. No es un ranking: no hay datos de
+    reproducciones, así que el orden es una elección y se presenta como tal. */
+const SELECCION = ["erase-una-vez-en-virreyes", "rytmos", "el-rectangulo-de-angeles", "3-am", "esnob", "matanza"];
+/** La obra que ocupa el bloque editorial de la portada. */
+const EDITORIAL = "erase-una-vez-en-virreyes";
 
-/** Filas temáticas de la portada, después de Series y Películas. */
-export const SHELVES = [
-  { id: "terror", title: "Terror, en tu mano", items: READY.filter(facet("terror")) },
-  {
-    id: "galliano",
-    title: "Universo Galliano",
-    items: READY.filter((t) => directorsOf(t).some((n) => /Galliano/.test(n))),
-  },
-  { id: "drama", title: "Drama sin filtro", items: READY.filter(facet("drama")) },
-];
+/** Las secciones de la portada, a partir de la lista que haya. */
+export function armar(fichas: Ficha[]) {
+  const elegir = (ids: string[]) => ids.flatMap((id) => fichas.find((t) => t.id === id) ?? []);
+  const conVideo = fichas.filter((t) => !esProxima(t)), series = conVideo.filter(corte("series")), destacable = (t: Ficha) => !!t.hero && (!!t.trailer || t.estado === "disponible");
+  return {
+    destacados: [...new Set([...fichas.filter((t) => t.estado === "estreno" && destacable(t)), ...elegir(DESTACADOS).filter(destacable)])].slice(0, 6),
+    seleccion: elegir(SELECCION),
+    editorial: elegir([EDITORIAL])[0] as Ficha | undefined,
+    /* Sin series para ver, la fila muestra las que vienen y lo dice. Con pocas, las que vienen la completan: cada tarjeta lleva su estado. */
+    series: { items: series.length > 3 ? series : [...series, ...fichas.filter((t) => corte("series")(t) && esProxima(t))], vienen: !series.length },
+    peliculas: conVideo.filter((t) => t.type === "pelicula"),
+    proximas: fichas.filter((t) => esProxima(t) || t.estado === "estreno"),
+    estantes: [
+      { id: "terror", title: "Terror, en tu mano", items: conVideo.filter(corte("terror")) },
+      { id: "galliano", title: "Universo Galliano", items: conVideo.filter((t) => t.direccion.some((n) => /Galliano/.test(n))) },
+      { id: "drama", title: "Drama sin filtro", items: conVideo.filter(corte("drama")) },
+    ].filter((s) => s.items.length > 2),
+    /* Un género con una sola obra no es un género para explorar. */
+    generos: FACETS.map((f) => ({ f, items: conVideo.filter(f.match) })).filter((x) => x.items.length > 1),
+  };
+}
 
 /** Para seguir en la ficha: lo que más géneros comparte, primero los del mismo tipo. */
-export function relatedTo(t: Entry, max = 10) {
-  const genres = (g: string) => g.toLowerCase().split("·").map((s) => s.trim());
-  const own = genres(t.genre);
-  return READY.filter((o) => o.id !== t.id)
-    .map((o) => ({
-      o,
-      score: genres(o.genre).filter((g) => own.includes(g)).length * 2 + (o.type === t.type ? 1 : 0),
-    }))
+export function relatedTo(t: Pick<Ficha, "id" | "genre" | "type">, todas: Ficha[], max = 10): Ficha[] {
+  const generos = (g: string) => g.toLowerCase().split("·").map((s) => s.trim()).filter(Boolean), suyos = generos(t.genre);
+  return todas.filter((o) => o.id !== t.id && !esProxima(o))
+    .map((o) => ({ o, score: generos(o.genre).filter((g) => suyos.includes(g)).length * 2 + (o.type === t.type ? 1 : 0) }))
     .sort((a, b) => b.score - a.score)
     .slice(0, max)
     .map((x) => x.o);

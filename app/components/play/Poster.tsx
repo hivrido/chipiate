@@ -1,5 +1,5 @@
 /**
- * Afiche de PLAY, con variantes por ancho.
+ * Afiche con variantes por ancho.
  *
  * `next/image` está con `unoptimized`, así que no arma `srcset`: cada tarjeta
  * de 340 px bajaba el afiche de 1600. Acá el `srcset` se arma a mano con las
@@ -63,4 +63,9 @@ export default function Poster({
       className={`hp-poster ${className}`}
     />
   );
+}
+
+/** Una obra sin afiche: su nombre en letra de cartel, con la inicial de fondo. */
+export function SinAfiche({ titulo }: { titulo: string }) {
+  return <span className="hp-card-fallback" aria-hidden="true" data-inicial={titulo[0]} style={{ "--n": Math.max(6, titulo.length) } as React.CSSProperties}><b>{titulo}</b></span>;
 }

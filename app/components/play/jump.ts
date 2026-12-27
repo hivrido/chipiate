@@ -1,5 +1,5 @@
 /**
- * Salto a una sección de la portada de PLAY. Si ya se está en la portada, el
+ * Salto a una sección de la portada. Si ya se está en la portada, el
  * router de Next no ayuda: un link a la misma URL sin hash no vuelve arriba,
  * y uno con hash salta seco. Acá se baja suave a la sección (el scroll-margin
  * del CSS deja libre el header) o al tope para "Inicio", y la barra de

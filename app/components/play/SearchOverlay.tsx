@@ -1,14 +1,15 @@
 "use client";
 
 /**
- * Buscador de PLAY: una capa a pantalla completa sobre la página. Lo abren la
+ * Buscador: una capa a pantalla completa sobre la página. Lo abren la
  * lupa del header, la tecla "/" y las tarjetas de género, que llegan con su
  * corte ya elegido. Busca en título, género, elenco y equipo, sin importar
  * tildes ni mayúsculas.
  */
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { CATALOG, FACETS } from "../../lib/catalog";
+import { FACETS } from "../../lib/catalog";
+import { useCatalogo } from "./Catalogo";
 import PosterCard from "./PosterCard";
 import { medir } from "../../lib/medir";
 import { trabarScroll } from "../../lib/trabar-scroll";
@@ -32,17 +33,14 @@ const closeSearch = () => set({ ...state, open: false });
 
 const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-const INDEX = CATALOG.map((t) => ({
-  t,
-  text: fold(
-    [t.title, t.genre, ...(t.detail?.cast ?? []).map((c) => c.name), ...(t.detail?.crew ?? []).map((c) => c.name)].join(" "),
-  ),
-}));
-
 export default function SearchOverlay() {
   const { open, facet } = useSyncExternalStore(subscribe, () => state, () => SERVER_STATE);
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const { fichas } = useCatalogo();
+  const indice = useMemo(() => fichas.map((t) => ({ t, text: fold([t.title, t.genre, t.rotulo, t.gente].join(" ")) })), [fichas]);
+  /* Un corte sin ninguna obra adentro no se ofrece. */
+  const cortes = useMemo(() => FACETS.filter((f) => fichas.some(f.match)), [fichas]);
 
   /* "/" abre desde cualquier parte, salvo que se esté escribiendo en otro campo. */
   useEffect(() => {
@@ -71,10 +69,10 @@ export default function SearchOverlay() {
   const results = useMemo(() => {
     const q = fold(query.trim());
     const match = FACETS.find((f) => f.id === facet)?.match;
-    return INDEX.filter(({ t, text }) => (!match || match(t)) && (!q || q.split(/\s+/).every((w) => text.includes(w)))).map(
+    return indice.filter(({ t, text }) => (!match || match(t)) && (!q || q.split(/\s+/).every((w) => text.includes(w)))).map(
       ({ t }) => t,
     );
-  }, [query, facet]);
+  }, [query, facet, indice]);
 
   /* Una búsqueda cuenta cuando se deja de escribir, no en cada tecla. Las que
      no encuentran nada dicen qué falta en el catálogo. */
@@ -88,7 +86,7 @@ export default function SearchOverlay() {
   if (!open) return null;
 
   return (
-    <div className="hp-search" role="dialog" aria-modal="true" aria-label="Buscar en Chipiate PLAY">
+    <div className="hp-search" role="dialog" aria-modal="true" aria-label="Buscar en Chipiate">
       <div className="hp-search-bar">
         <svg className="hp-search-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
         <input
@@ -107,7 +105,7 @@ export default function SearchOverlay() {
       </div>
 
       <div className="hp-search-facets" role="group" aria-label="Filtrar">
-        {[{ id: "todo", label: "Todo" }, ...FACETS].map((f) => (
+        {[{ id: "todo", label: "Todo" }, ...cortes].map((f) => (
           <button
             key={f.id}
             type="button"
@@ -120,8 +118,8 @@ export default function SearchOverlay() {
         ))}
       </div>
 
-      <p className="hp-search-count">
-        {results.length ? `${String(results.length).padStart(2, "0")} títulos` : "Sin resultados. Probá con otro nombre o género."}
+      <p className="hp-search-count" role="status">
+        {results.length ? `${String(results.length).padStart(2, "0")} título${results.length > 1 ? "s" : ""}` : "Sin resultados. Probá con otro nombre o género."}
       </p>
 
       {/* Elegir una obra navega: la capa se cierra sola al cambiar de página. */}

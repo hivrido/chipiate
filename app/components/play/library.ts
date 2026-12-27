@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Lo que PLAY recuerda de cada visitante: su lista y por dónde iba en cada
+ * Lo que el sitio recuerda de cada visitante: su lista y por dónde iba en cada
  * video. No hay cuentas, así que vive en el navegador. Si el almacenamiento
  * no está disponible (ventana privada, sitio bloqueado) todo sigue andando:
  * las filas personales simplemente no aparecen.
@@ -91,4 +91,23 @@ export function saveProgress(id: string, pos: number, dur: number) {
   if (!dur) return;
   const rest = parse<Progress[]>(readRaw(HISTORY), []).filter((p) => p.id !== id);
   write(HISTORY, [{ id, pos, dur, at: Date.now() }, ...rest].slice(0, HISTORY_MAX));
+}
+
+/* Por dónde va cada obra con episodios: cuál fue el último y el segundo de cada uno. */
+const VISTO = "chi:visto";
+export type Visto = { ultimo: string; en: Record<string, [pos: number, dur: number]> };
+/** "1-3": temporada 1, episodio 3. Una película es "0-0". */
+export const clavePaso = (p: { t: number | null; e: number | null }) => `${p.t ?? 0}-${p.e ?? 0}`;
+export const terminado = (v?: [number, number]) => !!v && v[0] / v[1] > 0.95;
+export const leerVisto = (obra: string): Visto | undefined => parse<Record<string, Visto>>(readRaw(VISTO), {})[obra];
+export function useVisto(obra: string): Visto | undefined {
+  const raw = useStored(VISTO);
+  return useMemo(() => parse<Record<string, Visto>>(raw, {})[obra], [raw, obra]);
+}
+/** Guarda el segundo de un episodio y, para «Seguir viendo», cuánto va de toda la obra. */
+export function anotarVisto(obra: string, paso: { t: number | null; e: number | null }, pos: number, dur: number, lugar: number, total: number) {
+  if (!dur) return;
+  const todo = parse<Record<string, Visto>>(readRaw(VISTO), {}), k = clavePaso(paso);
+  write(VISTO, { ...todo, [obra]: { ultimo: k, en: { ...todo[obra]?.en, [k]: [Math.round(pos * 10) / 10, Math.round(dur * 10) / 10] } } });
+  saveProgress(obra, lugar + pos / dur, total);
 }

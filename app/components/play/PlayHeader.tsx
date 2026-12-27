@@ -1,25 +1,20 @@
 "use client";
 
 /**
- * Header de Chipiate PLAY, el mismo en la portada y en las fichas. Arriba de
- * todo es transparente; al bajar se vuelve vidrio. En el teléfono las
+ * Header del sitio, el mismo en todas las páginas. Arriba de todo es
+ * transparente; al bajar se vuelve vidrio. En el teléfono las
  * secciones bajan a una barra inferior, al alcance del pulgar.
  */
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import LogoAnimated from "../ui/LogoAnimated";
+import Avisame from "./Avisame";
 import PlayMenu from "./PlayMenu";
 import SearchOverlay, { openSearch } from "./SearchOverlay";
 import { jumpTo } from "./jump";
-
-/* El catálogo es la raíz del dominio y las secciones son sus anclas. */
-const LINKS = [
-  { label: "Inicio", href: "/", hash: "" },
-  { label: "Series", href: "/#series", hash: "series" },
-  { label: "Películas", href: "/#peliculas", hash: "peliculas" },
-  { label: "Próximamente", href: "/#proximamente", hash: "proximamente" },
-];
+import { useLinks, type Seccion } from "./links";
 
 /* Qué sección se está mirando, para marcarla en la barra. Solo tiene sentido
    en la portada: en una ficha no hay secciones de la barra en pantalla.
@@ -27,13 +22,12 @@ const LINKS = [
    una franja de observación: una fila corta —Series con una sola obra—
    podía cruzar la franja sin tocarla y la barra seguía marcando Inicio. Al
    fondo de la página gana la última, aunque su comienzo no llegue tan arriba. */
+const ANCLAS = ["series", "peliculas", "proximamente"];
 function useActiveSection(enabled: boolean) {
   const [active, setActive] = useState("");
   useEffect(() => {
     if (!enabled) return;
-    const els = LINKS.map((l) => (l.hash ? document.getElementById(l.hash) : null)).filter(
-      (el): el is HTMLElement => !!el,
-    );
+    const els = ANCLAS.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
     let raf = 0;
     const update = () => {
       raf = 0;
@@ -61,7 +55,8 @@ const ICONS: Record<string, React.ReactNode> = {
   peliculas: <><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4" /></>,
 };
 
-export default function PlayHeader({ home = false }: { home?: boolean }) {
+export default function PlayHeader() {
+  const ruta = usePathname(), home = ruta === "/", links = useLinks();
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
   const active = useActiveSection(home);
@@ -74,7 +69,7 @@ export default function PlayHeader({ home = false }: { home?: boolean }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const isActive = (hash: string) => home && active === hash;
+  const isActive = (l: Seccion) => (l.hash === undefined ? ruta.startsWith(l.href.replace(/\/$/, "")) : home && active === l.hash);
 
   return (
     <>
@@ -86,8 +81,8 @@ export default function PlayHeader({ home = false }: { home?: boolean }) {
         </div>
 
         <nav className="hp-nav" aria-label="Secciones">
-          {LINKS.map((l) => (
-            <Link key={l.label} href={l.href} onClick={(e) => jumpTo(e, l.href)} className={isActive(l.hash) ? "is-active" : undefined} aria-current={isActive(l.hash) ? "true" : undefined}>
+          {links.map((l) => (
+            <Link key={l.label} href={l.href} onClick={(e) => jumpTo(e, l.href)} className={isActive(l) ? "is-active" : undefined} aria-current={isActive(l) ? "true" : undefined}>
               {l.label}
             </Link>
           ))}
@@ -98,12 +93,15 @@ export default function PlayHeader({ home = false }: { home?: boolean }) {
           <span className="hp-search-btn-label">Buscar</span>
           <span className="hp-kbd">/</span>
         </button>
+        <Link href="/mi-espacio/" className="hp-icon-btn hp-yo" aria-label="Mi espacio" title="Mi espacio">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4.4 4.2-6.5 8-6.5s7 2.1 8 6.5" /></svg>
+        </Link>
       </header>
 
       <nav className="hp-tabbar" aria-label="Secciones">
-        {LINKS.slice(0, 3).map((l) => (
-          <Link key={l.label} href={l.href} onClick={(e) => jumpTo(e, l.href)} className={isActive(l.hash) ? "is-active" : undefined}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">{ICONS[l.hash]}</svg>
+        {links.slice(0, 3).map((l) => (
+          <Link key={l.label} href={l.href} onClick={(e) => jumpTo(e, l.href)} className={isActive(l) ? "is-active" : undefined}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">{ICONS[l.hash ?? ""]}</svg>
             <span>{l.label}</span>
           </Link>
         ))}
@@ -119,6 +117,7 @@ export default function PlayHeader({ home = false }: { home?: boolean }) {
 
       <PlayMenu open={menu} onClose={closeMenu} />
       <SearchOverlay />
+      <Avisame />
     </>
   );
 }

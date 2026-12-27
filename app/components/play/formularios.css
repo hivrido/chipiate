@@ -1,0 +1,117 @@
+/* Formularios del sitio y el diálogo «Avisame». Usan los tokens de play.css. */
+
+.fo { display: flex; flex-direction: column; gap: 16px; }
+.fo-campo { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.fo-campo label { font-size: 13px; font-weight: 600; color: rgba(245, 245, 247, 0.86); }
+.mp-app .fo-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--hp-border-strong);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--hp-text);
+  font: 500 16px/1.4 var(--hp-sans);
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+.mp-app textarea.fo-input { padding: 12px 14px; resize: vertical; }
+.mp-app select.fo-input {
+  appearance: none;
+  padding-right: 42px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23a78bfa' stroke-width='2'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+.fo-input option, .fo-input optgroup { background: #1a1a1d; color: #f5f5f7; }
+.fo-input::placeholder { color: rgba(245, 245, 247, 0.38); }
+.fo-input:hover { border-color: rgba(255, 255, 255, 0.3); }
+.mp-app .fo-input:focus-visible { outline: none; border-color: var(--hp-accent-text); background: rgba(124, 58, 237, 0.1); border-radius: 10px; box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.35); }
+.fo-input:user-invalid { border-color: var(--hp-danger); }
+.mp-app .fo-ayuda { font-size: 12.5px; line-height: 1.5; color: var(--hp-muted); }
+
+.fo-tilde { position: relative; display: grid; grid-template-columns: 22px 1fr; gap: 12px; font-size: 13px; line-height: 1.5; color: rgba(245, 245, 247, 0.74); cursor: pointer; }
+.fo-tilde input { position: absolute; inset: 0 auto auto 0; width: 22px; height: 22px; opacity: 0; cursor: pointer; }
+.fo-tilde input + span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid rgba(255, 255, 255, 0.34); color: transparent; transition: background 0.2s, border-color 0.2s, color 0.2s; }
+.fo-tilde input + span svg { width: 13px; height: 13px; }
+.fo-tilde input:checked + span { background: var(--hp-accent); border-color: var(--hp-accent); color: #fff; }
+.fo-tilde input:focus-visible + span { outline: 2px solid var(--hp-accent-text); outline-offset: 2px; }
+.fo-tilde input:user-invalid + span { border-color: var(--hp-danger); }
+.fo-tilde a, .fo-enlace { color: var(--hp-accent-text); text-decoration: underline; text-underline-offset: 3px; }
+
+.fo-seg { position: relative; display: inline-flex; padding: 4px; border: 1px solid var(--hp-border-strong); border-radius: 999px; background: rgba(255, 255, 255, 0.045); anchor-scope: --seg; }
+.fo-seg label { position: relative; z-index: 1; cursor: pointer; }
+.fo-seg input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.fo-seg span { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap; color: rgba(245, 245, 247, 0.72); transition: color 0.25s, background 0.25s; }
+.fo-seg small { font-size: 12px; font-weight: 600; color: var(--hp-gold); transition: color 0.25s; }
+.fo-seg label:hover span { color: #fff; }
+.fo-seg input:checked + span { color: #1a1206; background: var(--hp-gold); }
+.fo-seg input:checked + span small { color: #4a2c00; }
+.fo-seg input:focus-visible + span { outline: 2px solid var(--hp-accent-text); outline-offset: 3px; }
+/* El fondo viaja hasta el elegido. Sin anclas de CSS, cada uno pinta el suyo. */
+@supports (anchor-scope: --seg) {
+  .fo-seg::before { content: ""; position: absolute; position-anchor: --seg; inset: anchor(top) anchor(right) anchor(bottom) anchor(left); border-radius: 999px; background: var(--hp-gold); transition: inset 0.38s var(--hp-ease); }
+  .fo-seg input:checked + span { anchor-name: --seg; background: none; }
+}
+
+.fo-trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.mp-app .fo-falla { padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255, 77, 79, 0.5); background: rgba(255, 77, 79, 0.1); font-size: 14px; line-height: 1.5; color: #ffb4b5; }
+.fo-mandar { width: 100%; }
+.fo-mandar:disabled { opacity: 0.75; cursor: progress; }
+.fo-gira { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.3); border-top-color: #fff; animation: fo-gira 0.8s linear infinite; }
+.hp-btn.is-gold .fo-gira { border-color: rgba(26, 18, 6, 0.3); border-top-color: #1a1206; }
+@keyframes fo-gira { to { transform: rotate(1turn); } }
+
+.fo-bien { width: 60px; height: 60px; stroke: var(--hp-gold); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 16px rgba(255, 170, 59, 0.45)); }
+.fo-bien > * { stroke-dasharray: 1; animation: fo-traza 0.6s var(--hp-ease) both; }
+.fo-bien path { animation-delay: 0.35s; }
+@keyframes fo-traza { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* ── AVISAME ── En escritorio, afiche y formulario lado a lado. En el teléfono
+   sube desde abajo, al alcance del pulgar. */
+.av {
+  width: min(860px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  overflow: hidden auto;
+  background: var(--hp-surface);
+  color: var(--hp-text);
+  box-shadow: 0 0 0 1px var(--hp-border-strong), 0 60px 140px -30px #000, 0 0 120px -40px rgba(124, 58, 237, 0.7);
+  opacity: 0;
+  transform: translateY(18px) scale(0.985);
+  transition: opacity 0.3s var(--hp-ease), transform 0.4s var(--hp-ease), display 0.3s allow-discrete, overlay 0.3s allow-discrete;
+}
+.av[open] { opacity: 1; transform: none; }
+@starting-style { .av[open] { opacity: 0; transform: translateY(18px) scale(0.985); } }
+.av::backdrop { background: rgba(6, 5, 9, 0.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.av-caja { position: relative; display: grid; grid-template-columns: 0.82fr 1fr; min-height: 520px; }
+.av-cerrar { position: absolute; top: 14px; right: 14px; z-index: 3; width: 40px; height: 40px; }
+.av-arte { position: relative; overflow: hidden; background: var(--hp-surface-2); }
+.av-arte::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 55%, var(--hp-surface)), linear-gradient(0deg, rgba(10, 10, 11, 0.65), transparent 45%); }
+.av-img { animation: av-entra 0.9s var(--hp-ease) both; }
+@keyframes av-entra { from { opacity: 0; transform: scale(1.08); } }
+.av-lado { padding: 40px 34px 34px; }
+.av-titulo { font-size: 40px; }
+.mp-app .av-texto { font-size: 15px; line-height: 1.55; color: rgba(245, 245, 247, 0.74); }
+.av-texto b { color: #fff; font-weight: 600; }
+.av-lado .fo-campo + .fo-campo { margin-top: -2px; }
+.av-listo { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 16px; min-height: 440px; }
+.mp-app .av-otras { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--hp-gold); }
+.av-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+
+@media (max-width: 760px) {
+  .av { width: 100vw; max-height: 92dvh; margin: auto 0 0; border-radius: 20px 20px 0 0; transform: translateY(40px); }
+  @starting-style { .av[open] { opacity: 0; transform: translateY(40px); } }
+  .av-caja { grid-template-columns: 1fr; min-height: 0; }
+  .av-arte { height: 120px; }
+  .av-arte::after { background: linear-gradient(0deg, var(--hp-surface), transparent 90%); }
+  .av-lado { padding: 6px 20px calc(24px + env(safe-area-inset-bottom)); }
+  .av-titulo { font-size: 34px; }
+  .av-listo { min-height: 0; padding-top: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fo-bien > *, .av-img { animation: none; }
+}

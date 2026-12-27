@@ -1,11 +1,13 @@
-/* ── Chipiate PLAY ──────────────────────────────────────────────────────────
+/* ── Chipiate ───────────────────────────────────────────────────────────────
    Identidad: cine de autor cruzado con cultura digital. Base casi negra con
    grano fílmico y dos acentos con roles fijos, para que se combinen sin
    competir:
    - violeta: todo lo que reproduce (llamados de play, episodio activo, barra
      del video), estados activos y foco;
-   - ámbar: lo editorial y lo secundario (píldora PLAY, botones de contorno,
-     rótulos de género, premios, "Próximamente", barras del hero).
+   - ámbar: lo editorial y lo secundario (botones de contorno, rótulos de
+     género, premios, "Próximamente", barras del hero).
+   La acción principal de cada página es la píldora dorada (`play-btn` para
+   ver, `hp-btn is-gold` para todo lo demás).
    Los botones de reproducir llevan una luz que recorre el borde (`.hp-haz`):
    estela violeta con chispa ámbar. La
    metadata va en mono; la profundidad sale de degradados y desenfoque, no de
@@ -57,24 +59,15 @@
 
   --hp-r: 6px;
   --hp-gutter: clamp(16px, 4vw, 56px);
+  /* El renglón de los títulos en Anton: menos que esto y la tilde de una mayúscula toca la letra de arriba. */
+  --hp-titular: 1.13;
   --hp-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --hp-header-h: 72px;
+  --hp-demo: 0px;
+  --hp-header-h: calc(72px + var(--hp-demo));
   --hp-card-w: clamp(250px, 21vw, 340px);
-
-  /* Nombres anteriores: los siguen leyendo Okupas y el reproductor. */
-  --mp-bg: var(--hp-bg);
-  --mp-bg2: var(--hp-surface);
-  --mp-bg3: var(--hp-surface-2);
-  --mp-violet: var(--hp-accent);
-  --mp-violet2: var(--hp-accent-2);
-  --mp-gold: var(--hp-accent);
-  --mp-text: var(--hp-text);
-  --mp-muted: var(--hp-muted);
-  --mp-border: var(--hp-border);
-  --mp-radius: var(--hp-r);
-  --mp-ease: var(--hp-ease);
-  --mp-font: var(--hp-sans);
 }
+
+body:has(> .demo-cartel) .mp-app { --hp-demo: 26px; }
 
 /* Reset de lo que globals.css impone al resto del sitio.
    El desborde lateral se corta con clip y no con hidden: con hidden en html
@@ -103,7 +96,7 @@ html:has(.mp-app) body { overflow-y: visible; }
 :where(.mp-app) *::after { box-sizing: border-box; }
 :where(.mp-app) * { margin: 0; padding: 0; text-align: left; }
 /* Igual de débiles que los selectores de etiqueta de globals.css (y esta hoja
-   carga después), así cualquier clase de PLAY les gana. */
+   carga después), así cualquier clase de esta hoja les gana. */
 :where(.mp-app) a { text-decoration: none; color: inherit; }
 :where(.mp-app) button { cursor: pointer; border: none; background: none; color: inherit; font: inherit; }
 :where(.mp-app) p { padding-bottom: 0; font-size: inherit; line-height: inherit; color: inherit; }
@@ -162,7 +155,7 @@ html:has(.mp-app) body { overflow-y: visible; }
 .hp-btn.is-primary,
 .hp-icon-btn.is-primary { box-shadow: 0 10px 34px -12px rgba(124, 58, 237, 0.9); }
 .hp-btn.is-primary.lumen-pulso { box-shadow: 0 14px 44px -10px rgba(139, 92, 246, 1); }
-.mp-app :focus-visible { outline: 2px solid var(--hp-accent); outline-offset: 3px; border-radius: 4px; }
+.mp-app :focus-visible { outline: 2px solid var(--hp-accent-text); outline-offset: 3px; }
 
 /* Grano fílmico: una sola textura estática sobre todo, imágenes incluidas.
    Es lo que separa el negro de "pantalla apagada" del negro de sala. */
@@ -262,6 +255,8 @@ html:has(.mp-app) body { overflow-y: visible; }
   color: var(--hp-muted);
 }
 
+@media (hover: none) { .hp-kbd { display: none; } } /* sin teclado no dice nada */
+
 .hp-btn {
   display: inline-flex;
   align-items: center;
@@ -289,6 +284,16 @@ html:has(.mp-app) body { overflow-y: visible; }
 }
 .hp-btn.is-ghost.lumen-pulso { border-color: var(--hp-gold); background: rgba(255, 170, 59, 0.1); box-shadow: 0 0 22px -6px rgba(255, 170, 59, 0.45); }
 .hp-btn.is-ghost[aria-pressed="true"] { border-color: var(--hp-gold); background: rgba(255, 170, 59, 0.14); }
+/* La acción principal: la misma cara que la píldora de ver. */
+.hp-btn.is-gold {
+  color: #1a1206;
+  background: linear-gradient(135deg, #fff1c4 0%, #e8c97a 28%, #c9a84c 62%, #a8842f 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 6px rgba(90, 60, 10, 0.35), 0 0 0 1px rgba(232, 201, 122, 0.45), 0 10px 30px -10px rgba(201, 168, 76, 0.7);
+}
+.hp-btn.is-gold.lumen-pulso { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 0 1px #fff1c4, 0 0 38px -4px rgba(232, 201, 122, 0.85); }
+.hp-btn.is-peligro { color: #ffb4b5; border: 1px solid rgba(255, 77, 79, 0.55); background: rgba(255, 77, 79, 0.12); }
+.hp-btn.is-peligro.lumen-pulso { background: rgba(255, 77, 79, 0.24); }
+.hp-btn:disabled { opacity: 0.6; cursor: progress; }
 .hp-btn.is-sm { height: 36px; padding: 0 14px; font-size: 13px; gap: 7px; }
 
 .hp-icon-btn {
@@ -307,7 +312,7 @@ html:has(.mp-app) body { overflow-y: visible; }
 .hp-icon-btn.lumen-pulso { border-color: color-mix(in srgb, var(--hp-gold) 70%, transparent); color: var(--hp-gold); transform: scale(1.06); }
 .hp-icon-btn.is-primary,
 .hp-icon-btn.is-primary.lumen-pulso { background: var(--hp-accent); color: var(--hp-accent-ink); border-color: transparent; }
-.hp-icon-btn.is-primary svg { margin-left: 2px; }
+.hp-icon-btn.is-primary:not(.is-avisame) svg { margin-left: 2px; }
 .hp-icon-btn[aria-pressed="true"] { color: var(--hp-gold); border-color: color-mix(in srgb, var(--hp-gold) 60%, transparent); }
 .hp-icon-btn.is-lg { width: 48px; height: 48px; }
 
@@ -336,7 +341,7 @@ html:has(.mp-app) body { overflow-y: visible; }
   align-items: center;
   gap: 36px;
   height: var(--hp-header-h);
-  padding: 0 var(--hp-gutter);
+  padding: var(--hp-demo) var(--hp-gutter) 0;
   background: linear-gradient(to bottom, rgba(10, 10, 11, 0.7), transparent);
   border-bottom: 1px solid transparent;
   transition: background 0.35s var(--hp-ease), border-color 0.35s var(--hp-ease), backdrop-filter 0.35s;
@@ -389,6 +394,16 @@ html:has(.mp-app) body { overflow-y: visible; }
 }
 .hp-search-btn.lumen-pulso { color: var(--hp-text); border-color: rgba(255, 255, 255, 0.32); background: rgba(255, 255, 255, 0.08); }
 .hp-search-btn-label { min-width: 110px; }
+
+.hp-yo { width: 38px; height: 38px; margin-left: -22px; }
+/* En una tablet entran todas las secciones si el buscador queda en su ícono. */
+@media (min-width: 769px) and (max-width: 1100px) {
+  .hp-header { gap: 16px; }
+  .hp-nav a { padding-inline: clamp(4px, 2.2vw - 13px, 11px); font-size: 13.5px; }
+  .hp-search-btn { justify-content: center; width: 38px; padding: 0; }
+  .hp-search-btn > span { display: none; }
+  .hp-yo { margin-left: -6px; }
+}
 
 /* Barra inferior: solo en teléfono. */
 .hp-tabbar { display: none; }
@@ -443,33 +458,6 @@ html:has(.mp-app) body { overflow-y: visible; }
   pointer-events: none;
 }
 @keyframes mp-close-orbit { to { transform: rotate(1turn); } }
-
-/* Header de /okupas, que conserva su marcado propio. */
-.mp-header {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  height: var(--hp-header-h);
-  padding: 0 var(--hp-gutter);
-}
-.mp-logo { display: flex; align-items: center; gap: 10px; color: #fff; }
-.mp-logo-badge {
-  padding: 3px 8px 2px;
-  border-radius: 999px;
-  background: var(--hp-gold);
-  color: var(--hp-gold-ink);
-  font-family: var(--hp-mono);
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-.mp-nav { display: flex; align-items: center; gap: 4px; }
-.mp-nav a { padding: 8px 12px; font-size: 14px; font-weight: 500; color: var(--hp-muted); transition: color 0.2s; }
-.mp-nav a:hover { color: var(--hp-text); }
-.mp-header-right { display: flex; align-items: center; gap: 10px; margin-left: auto; }
 
 /* ── HERO ───────────────────────────────────────────────────────────────── */
 
@@ -552,11 +540,9 @@ html:has(.mp-app) body { overflow-y: visible; }
 .hp-hero-content .hp-kicker { margin-bottom: 18px; }
 .hp-hero-title {
   font-size: clamp(44px, 6.2vw, 96px);
-  line-height: 0.92;
   letter-spacing: 0.005em;
   color: #fff;
-  text-wrap: balance;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 .hp-hero-meta {
   display: flex;
@@ -760,25 +746,42 @@ html:has(.mp-app) body { overflow-y: visible; }
 .hp-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hp-card-img { object-fit: cover; transition: transform 0.7s var(--hp-ease), filter 0.45s; }
 
+/* Una obra sin afiche: el nombre tan grande como entre (--n son sus letras) y
+   la inicial en contorno, como los números de la selección. */
 .hp-card-fallback {
   position: absolute;
   inset: 0;
+  container-type: size;
   display: flex;
   align-items: flex-end;
-  padding: 16px;
+  overflow: hidden;
   font-family: var(--hp-display);
-  font-size: clamp(20px, 1.7vw, 26px);
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: 0.01em;
   text-transform: uppercase;
-  color: rgba(245, 245, 247, 0.92);
   background:
-    radial-gradient(120% 90% at 88% 0%, color-mix(in srgb, var(--hp-accent) 20%, transparent), transparent 58%),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 28px),
-    var(--hp-surface-2);
+    radial-gradient(ellipse 85% 130% at 100% 0%, color-mix(in srgb, var(--card-accent, var(--hp-accent)) 66%, transparent), transparent 74%),
+    radial-gradient(ellipse 70% 80% at 0% 112%, color-mix(in srgb, var(--hp-gold) 34%, transparent), transparent 72%),
+    #120c1d;
 }
-.hp-card-fallback.is-lg { font-size: clamp(28px, 3vw, 44px); padding: 22px; }
+.hp-card-fallback::before {
+  content: attr(data-inicial);
+  position: absolute;
+  right: -0.03em;
+  bottom: -0.24em;
+  font-size: min(150cqh, 120cqw);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: max(1px, 0.5cqw) rgba(255, 255, 255, 0.17);
+}
+.hp-card-fallback > b {
+  position: relative;
+  padding: 0 5cqw max(5cqh, 10px);
+  font-size: clamp(9cqw, calc(182cqw / var(--n)), 21cqw);
+  font-weight: 400;
+  line-height: var(--hp-titular);
+  text-box: trim-both cap alphabetic;
+  text-wrap: balance;
+  color: #fff;
+}
 
 .hp-card-hover {
   position: absolute;
@@ -953,7 +956,7 @@ html:has(.mp-app) body { overflow-y: visible; }
   gap: 16px;
   padding: clamp(28px, 4vw, 56px);
 }
-.hp-editorial-title { font-size: clamp(32px, 3.4vw, 54px); line-height: 0.95; text-wrap: balance; }
+.hp-editorial-title { font-size: clamp(32px, 3.4vw, 54px); }
 .hp-editorial-by { font-family: var(--hp-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--hp-muted); }
 .hp-editorial-text { font-size: 15px; line-height: 1.65; color: rgba(245, 245, 247, 0.75); max-width: 46ch; }
 .hp-editorial-awards { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -977,6 +980,15 @@ html:has(.mp-app) body { overflow-y: visible; }
   grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
   gap: 28px 16px;
   padding: 0 var(--hp-gutter);
+}
+@media (min-width: 1012px) and (max-width: 1500px) {
+  .hp-soon-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* De a dos: si son impares, la última va a lo ancho y no queda un hueco. */
+@media (min-width: 680px) and (max-width: 1011px) {
+  .hp-soon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hp-soon:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .hp-soon:last-child:nth-child(odd) .hp-soon-media { aspect-ratio: 21 / 9; }
 }
 .hp-soon-media {
   position: relative;
@@ -1011,9 +1023,13 @@ html:has(.mp-app) body { overflow-y: visible; }
 
 .hp-genres {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 12px;
   padding: 0 var(--hp-gutter);
+}
+/* Cuatro van de a dos o en una fila, nunca tres y una. */
+@media (min-width: 601px) and (max-width: 1180px) {
+  .hp-genres:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr; }
 }
 .hp-genre {
   position: relative;
@@ -1152,22 +1168,6 @@ html:has(.mp-app) body { overflow-y: visible; }
   color: #8a8a93;
 }
 
-/* Pie de /okupas. */
-.mp-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 30px var(--hp-gutter);
-  border-top: 1px solid var(--hp-border);
-  font-family: var(--hp-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--hp-muted);
-}
-.mp-footer-links { display: flex; gap: 20px; }
-.mp-footer-links a:hover { color: var(--hp-gold); }
-
 /* ── TELÉFONO ───────────────────────────────────────────────────────────── */
 
 @media (max-width: 1024px) {
@@ -1177,9 +1177,9 @@ html:has(.mp-app) body { overflow-y: visible; }
 }
 
 @media (max-width: 768px) {
-  .mp-app { --hp-header-h: 56px; --hp-card-w: 66vw; }
+  .mp-app { --hp-header-h: calc(56px + var(--hp-demo)); --hp-card-w: 66vw; }
 
-  .hp-nav, .hp-search-btn { display: none; }
+  .hp-nav, .hp-search-btn, .hp-yo { display: none; }
   .hp-header { justify-content: center; }
 
   .hp-tabbar {
@@ -1228,9 +1228,6 @@ html:has(.mp-app) body { overflow-y: visible; }
 
   .hp-footer { grid-template-columns: 1fr; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
   .hp-footer-cols { flex-wrap: wrap; gap: 28px 40px; }
-
-  .mp-footer { flex-direction: column; gap: 14px; }
-  .mp-footer-links { flex-wrap: wrap; justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1382,15 +1379,15 @@ html:has(.mp-app) body { overflow-y: visible; }
   .cp-cover { animation: none; }
 }
 
-/* El logo del header y del pie son dos destinos: la marca vuelve a la home
-   del dominio y la píldora PLAY, al catálogo. */
 .hp-logo-mark { display: flex; align-items: center; color: inherit; }
 
 /* ── TRANSICIONES DE VISTA ──
-   El nombre de RYTMOS viaja entre la home, el catálogo y su ficha
-   (transicion.tsx). Vive acá porque las tres páginas cargan esta hoja: la
-   regla tiene que existir de los dos lados de la navegación. Quién viaja lo
-   decide cada página con `view-transition-name: rytmos-obra`. */
-::view-transition-group(rytmos-obra) { animation-duration: 0.6s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+   El afiche que se toca viaja hasta el reproductor de su ficha
+   (transicion.tsx). Vive acá porque las dos páginas cargan esta hoja: la
+   regla tiene que existir de los dos lados de la navegación. */
+.tv-player { view-transition-name: obra; }
+::view-transition-group(obra) { animation-duration: 0.55s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+::view-transition-old(obra),
+::view-transition-new(obra) { height: 100%; object-fit: cover; }
 ::view-transition-old(root),
 ::view-transition-new(root) { animation-duration: 0.35s; }

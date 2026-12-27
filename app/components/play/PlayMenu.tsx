@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Menú de Chipiate PLAY para el teléfono.
+ * Menú para el teléfono.
  *
  * Reusa las piezas del menú de la casa —el botón con las tres líneas que se
  * cruzan, el velo, el cajón que entra desde la derecha y las entradas
@@ -10,47 +10,18 @@
  * hay nada que importar: alcanza con usar los mismos nombres, y cualquier
  * cambio de identidad llega a los dos menús a la vez.
  *
- * Lo abre "Más", en la barra inferior: el header de PLAY ya no lleva botón de
- * menú en el teléfono. En escritorio no se muestra: play.css decide eso.
- *
- * La home de RYTMOS usa este mismo cajón con su propia lista (el mapa de
- * app/lib/mapa.ts) y ahí sí se abre también en escritorio. Ahí lo abre y lo
- * cierra el botón "Menu / Cerrar" del header, como en el resto del sitio, y
- * el cajón no lleva cierre propio (`conCierre={false}`).
+ * Lo abre "Más", en la barra inferior: el header ya no lleva botón de menú en
+ * el teléfono. En escritorio no se muestra: play.css decide eso.
  */
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import ScrambleLink from "../ui/ScrambleLink";
 import { jumpTo } from "./jump";
-import WaGeneral from "../../components/ui/WaGeneral";
+import { useLinks } from "./links";
 
-/* Las secciones de la plataforma, más la salida al sitio institucional. */
-export type MenuItem = { label: string; href: string };
-
-const ITEMS: MenuItem[] = [
-  { label: "Inicio", href: "/" },
-  { label: "Series", href: "/#series" },
-  { label: "Películas", href: "/#peliculas" },
-  { label: "Próximamente", href: "/#proximamente" },
-];
-
-
-export default function PlayMenu({
-  open,
-  onClose: close,
-  items = ITEMS,
-  title = "Chipiate PLAY",
-  id,
-  conCierre = true,
-}: {
-  open: boolean;
-  onClose: () => void;
-  items?: MenuItem[];
-  title?: string;
-  id?: string;
-  /** Sin la X propia: lo cierra el mismo botón del header que lo abrió. */
-  conCierre?: boolean;
-}) {
+export default function PlayMenu({ open, onClose: close }: { open: boolean; onClose: () => void }) {
+  const items = useLinks();
   const cierre = useRef<HTMLButtonElement>(null);
   const cajon = useRef<HTMLElement>(null);
 
@@ -75,8 +46,8 @@ export default function PlayMenu({
     <>
       <div className={`nav-overlay-bg${open ? " open" : ""}`} onClick={close} />
 
-      <nav ref={cajon} id={id} className={`nav-drawer${open ? " open" : ""}`} aria-label="Navegación">
-        {conCierre && <button
+      <nav ref={cajon} className={`nav-drawer${open ? " open" : ""}`} aria-label="Navegación">
+        <button
           ref={cierre}
           type="button"
           className="mp-drawer-close"
@@ -87,9 +58,9 @@ export default function PlayMenu({
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round">
             <path d="M18 6L6 18M6 6l12 12" />
           </svg>
-        </button>}
+        </button>
 
-        <div className="nav-title-dec">{title}</div>
+        <div className="nav-title-dec">Hacete la película</div>
         <ul className="nav-menu">
           {items.map((item, i) => (
             <li key={item.href}>
@@ -103,8 +74,11 @@ export default function PlayMenu({
             </li>
           ))}
         </ul>
+        {/* A un toque del inicio, con su nombre completo: lo pide la norma de consumo. */}
         <div className="nav-cta">
-          <WaGeneral lugar="el menú">+ Contacto</WaGeneral>
+          {[["Mi espacio", "/mi-espacio/"], ["Contacto", "/contacto/"], ["Botón de arrepentimiento", "/arrepentimiento/"], ["Botón de baja de servicio", "/baja/"]].map(([t, href]) => (
+            <Link key={href} href={href} onClick={close} tabIndex={open ? 0 : -1}>{t}</Link>
+          ))}
         </div>
       </nav>
     </>

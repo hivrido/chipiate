@@ -4,7 +4,7 @@
  * Entrada del menú de navegación: el número en violeta y la etiqueta que se
  * descifra al pasar por encima.
  *
- * Vivía dentro de Header; se saca acá porque el menú de Chipiate PLAY usa el
+ * Vivía dentro de Header; se saca acá porque el menú del catálogo usa el
  * mismo gesto y duplicarlo garantizaba que los dos se fueran separando.
  *
  * No comparte código con `useScramble`: aquel resuelve el efecto con estado de

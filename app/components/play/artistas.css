@@ -1,0 +1,62 @@
+/* Los perfiles: la grilla y la página de cada persona. */
+
+.ar-grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 16px; padding: clamp(36px, 5vw, 72px) var(--hp-gutter) 0; }
+@media (min-width: 600px) and (max-width: 900px) { .ar-grilla { grid-template-columns: 1fr 1fr; } }
+.ar { position: relative; display: flex; align-items: flex-end; aspect-ratio: 4 / 4.7; border-radius: 18px; overflow: hidden; background: linear-gradient(200deg, #8b5cf6, #3c1053 60%, #160c22); box-shadow: 0 0 0 1px var(--hp-border); transition: box-shadow 0.4s var(--hp-ease); }
+.ar-foto { transition: transform 0.9s var(--hp-ease), filter 0.6s var(--hp-ease); }
+.ar-foto.is-obra { filter: grayscale(1) contrast(1.1) brightness(1.25); mix-blend-mode: luminosity; }
+.ar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 8, 16, 0.96) 6%, rgba(10, 8, 16, 0.6) 36%, transparent 66%); }
+.ar:hover { box-shadow: 0 0 0 1px color-mix(in srgb, var(--hp-gold) 55%, transparent), 0 30px 70px -36px rgba(255, 170, 59, 0.65); }
+.ar:hover .ar-foto { transform: scale(1.05); }
+.ar:hover .ar-foto.is-obra { filter: grayscale(0) contrast(1) brightness(0.9); mix-blend-mode: normal; }
+.ar-datos { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 12px; padding: 26px; }
+.ar h2 { margin: 4px 0; font-size: clamp(44px, 4.4vw, 68px); }
+.ar-obras { font-size: 14px; line-height: 1.5; color: rgba(245, 245, 247, 0.74); }
+
+.ap { position: relative; display: flex; align-items: flex-end; min-height: min(780px, 88svh); padding: calc(var(--hp-header-h) + 40px) var(--hp-gutter) clamp(28px, 4vw, 56px); overflow: hidden; isolation: isolate; background: radial-gradient(ellipse 70% 80% at 78% 0%, rgba(124, 58, 237, 0.62), transparent 72%), var(--hp-bg); }
+.ap-foto { z-index: -1; animation: hp-push 24s linear both; }
+.hp-poster.ap-foto:not(.is-obra) { inset: 0 0 0 auto; width: min(62%, 1000px); object-position: 50% 20%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%); mask-image: linear-gradient(90deg, transparent, #000 38%); }
+.ap-foto.is-obra { opacity: 0.5; filter: grayscale(1) contrast(1.1); mix-blend-mode: luminosity; }
+.ap::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, var(--hp-bg) 2%, transparent 62%); }
+.ap-datos { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.ap-datos > * { animation: hp-rise 0.9s var(--hp-ease) both; }
+.ap-datos h1 { font-size: clamp(64px, 13.5vw, 230px); animation-delay: 0.08s; }
+.ap-redes { display: flex; flex-wrap: wrap; gap: 10px; animation-delay: 0.16s; }
+.ap-hoja { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px clamp(32px, 7vw, 120px); padding: clamp(40px, 5vw, 80px) var(--hp-gutter) 0; }
+.mp-app .ap-bio { max-width: 62ch; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.6; white-space: pre-line; color: rgba(245, 245, 247, 0.88); }
+.mp-app .ap-bio.is-falta { font-size: 17px; color: var(--hp-muted); }
+.ap-numeros { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: start; }
+.ap-numeros dt { margin-bottom: 8px; font-size: 14px; color: var(--hp-muted); }
+.ap-numeros dd { font-family: var(--hp-display); font-size: 92px; line-height: 0.8; color: var(--hp-gold); }
+.ap-numeros .is-texto { font-family: var(--hp-sans); font-size: 17px; font-weight: 600; line-height: 1.5; color: var(--hp-text); }
+.ap-obras { margin-top: clamp(24px, 3vw, 44px); border-bottom: 1px solid var(--hp-border-strong); }
+.ap-obras a { position: relative; display: grid; grid-template-columns: 130px minmax(0, 1fr) auto 220px; align-items: center; gap: clamp(16px, 2.4vw, 40px); padding: 18px 0; border-top: 1px solid var(--hp-border-strong); }
+.ap-anio { font-family: var(--hp-mono); font-size: 14px; color: var(--hp-muted); }
+.ap-que b { display: block; font-family: var(--hp-display); font-size: clamp(28px, 3.4vw, 54px); font-weight: 400; line-height: var(--hp-titular); text-box: trim-both cap alphabetic; text-transform: uppercase; transition: color 0.3s, transform 0.5s var(--hp-ease); }
+.ap-que small { display: block; margin-top: 14px; font-size: 14.5px; color: rgba(245, 245, 247, 0.72); }
+.ap-obras a:hover .ap-que b { color: var(--hp-gold); transform: translateX(8px); }
+.ap-estado .hp-badges { position: static; }
+.ap-arte { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px var(--hp-border); }
+.ap-obras a:hover .hp-poster { transform: scale(1.06); }
+.ap-arte .hp-poster { transition: transform 0.8s var(--hp-ease); }
+.ap-premios { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 24px; margin-top: clamp(24px, 3vw, 44px); }
+.ap-premios li { padding-top: 16px; border-top: 2px solid var(--hp-gold); }
+.ap-premios b { display: block; margin-bottom: 6px; font-family: var(--hp-display); font-size: 26px; font-weight: 400; line-height: var(--hp-titular); text-transform: uppercase; }
+.ap-premios span { font-size: 15px; color: rgba(245, 245, 247, 0.76); }
+.ap-galeria { position: relative; flex: 0 0 auto; width: 300px; aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; scroll-snap-align: start; }
+.ap-reel { position: relative; margin-top: clamp(24px, 3vw, 44px); aspect-ratio: 16 / 9; max-width: 1100px; border-radius: 18px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--hp-border), 0 50px 120px -50px rgba(124, 58, 237, 0.8); }
+.ap-reel iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ap-reel > button { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(ellipse at 70% 20%, rgba(124, 58, 237, 0.6), transparent 70%) center / cover; }
+.mp-app .ap-reel-fuera { margin-top: 24px; }
+
+@media (max-width: 860px) {
+  .ap { min-height: 72svh; }
+  .hp-poster.ap-foto:not(.is-obra) { inset: 0; width: 100%; -webkit-mask-image: none; mask-image: none; }
+  .ap-hoja { grid-template-columns: 1fr; }
+  .ap-obras a { grid-template-columns: minmax(0, 1fr) 120px; gap: 6px 16px; }
+  .ap-anio { grid-column: 1; }
+  .ap-que { grid-column: 1; }
+  .ap-estado { grid-column: 1; }
+  .ap-arte { grid-column: 2; grid-row: 1 / span 3; }
+}
+@media (prefers-reduced-motion: reduce) { .ap-foto, .ap-datos > * { animation: none; } }

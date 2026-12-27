@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Reproductor de Chipiate PLAY. Usa YouTube como fuente pero no su interfaz:
+ * Reproductor de los tráilers. Usa YouTube como fuente pero no su interfaz:
  * el iframe de YouTube muestra arriba el título y el canal, abajo "Mirar en
  * YouTube", al pausar sugiere otros videos y deja franjas negras cuando la
  * obra es más ancha que 16:9. Acá nada de eso se ve.
@@ -14,6 +14,8 @@
  *   transparente encima del iframe impide que aparezca la interfaz de YouTube
  *   al pasar el mouse.
  * - En pausa y al terminar vuelve la portada, que tapa las sugerencias.
+ * - Si en YouTube está la obra entera, `hasta` corta el adelanto en su segundo
+ *   y no se ofrece ir a verla allá.
  * - YouTube puede negarse a reproducir en cualquier momento: pide verificar que
  *   no sos un bot, bloquea el autoplay o no llega a cargar. Nada de eso puede
  *   dejar el spinner girando: si el embed se rechaza se reintenta por el otro
@@ -87,6 +89,18 @@ export function loadYouTubeApi(): Promise<YTNamespace> {
   return apiPromise;
 }
 
+/* La API le habla al cuadro apenas lo crea y, si todavía no cargó, cada mensaje
+   queda en la consola como un error de origen. Acá el cuadro se arma a mano, se
+   espera a que cargue y recién ahí se conecta. `null`: lo sacaron en el medio. */
+type Pedido = ConstructorParameters<YTNamespace["Player"]>[1];
+export async function montarYouTube(caja: HTMLElement, o: Pedido & { host: string }): Promise<YTPlayer | null> {
+  const YT = await loadYouTubeApi(), f = document.createElement("iframe"), q = new URLSearchParams({ enablejsapi: "1", origin: location.origin });
+  for (const [k, v] of Object.entries(o.playerVars)) q.set(k, String(v));
+  f.src = `${o.host}/embed/${o.videoId}?${q}`; f.title = "Video"; f.allow = "autoplay; encrypted-media; picture-in-picture"; f.referrerPolicy = "strict-origin-when-cross-origin";
+  await new Promise((listo) => { f.onload = listo; caja.replaceChildren(f); });
+  return f.isConnected ? new YT.Player(f, o) : null;
+}
+
 const fmt = (s: number) => {
   if (!Number.isFinite(s) || s < 0) s = 0;
   const m = Math.floor(s / 60);
@@ -114,10 +128,12 @@ export default function CinePlayer({
   title,
   poster,
   zoom = 1,
-  adelanto = false,
-  label,
+  hasta,
+  label = "Tráiler",
   autoStart = false,
   trackId,
+  alArrancar,
+  final,
 }: {
   ytId: string;
   title: string;
@@ -125,15 +141,19 @@ export default function CinePlayer({
   poster?: string;
   /** Ampliación para recortar franjas negras (1 = sin recorte). */
   zoom?: number;
-  /** Es un tráiler o teaser: el rótulo va en grande sobre el botón. */
-  adelanto?: boolean;
-  /** Qué se va a ver: "Tráiler", "Película completa", "Episodio 1"… */
+  /** Segundo en que termina el adelanto. */
+  hasta?: number;
+  /** Qué se va a ver: "Tráiler", "Teaser", "Adelanto"… */
   label?: string;
-  /** Arranca solo al montarse (Okupas, al cambiar de episodio). */
+  /** Arranca solo al montarse (al elegir otro video de la ficha). */
   autoStart?: boolean;
   /** Obra a la que pertenece: si se pasa, se recuerda por dónde iba para
       "Seguir viendo" y se retoma desde ahí. */
   trackId?: string;
+  /** Una sola vez, cuando de verdad empieza a correr. */
+  alArrancar?: () => void;
+  /** Lo que se ofrece al terminar, junto a volver a verlo. */
+  final?: React.ReactNode;
 }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const mountRef = useRef<HTMLDivElement>(null);
@@ -146,6 +166,7 @@ export default function CinePlayer({
   const [muted, setMuted] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
 
+  const largo = useCallback((d: number) => (hasta && d ? Math.min(hasta, d) : d), [hasta]);
   const cover = poster ?? `https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg`;
 
   const release = useCallback(() => {
@@ -175,9 +196,8 @@ export default function CinePlayer({
     if (startingRef.current) return;
     startingRef.current = true;
     expect(STALL_MS, fail);
-    let YT: YTNamespace;
     try {
-      YT = await loadYouTubeApi();
+      await loadYouTubeApi();
     } catch {
       startingRef.current = false;
       fail();
@@ -187,12 +207,8 @@ export default function CinePlayer({
     const mount = mountRef.current;
     if (!mount) return;
 
-    const open = (host: number) => {
-      /* YouTube reemplaza el nodo que recibe por su iframe: se le da uno propio
-         para que React no pierda el que maneja. */
-      const el = document.createElement("div");
-      mount.replaceChildren(el);
-      playerRef.current = new YT.Player(el, {
+    const open = async (host: number) => {
+      const p = await montarYouTube(mount, {
         videoId: ytId,
         host: HOSTS[host],
         playerVars: {
@@ -205,11 +221,12 @@ export default function CinePlayer({
           playsinline: 1,
           rel: 0,
           cc_load_policy: 0,
+          ...(hasta && { end: hasta }),
         },
         events: {
           onReady: () => {
             const p = playerRef.current;
-            const dur = p?.getDuration() ?? 0;
+            const dur = largo(p?.getDuration() ?? 0);
             setDuration(dur);
             /* Retoma donde quedó, salvo que falte tan poco que no valga la pena. */
             const saved = trackId ? getProgress(trackId) : undefined;
@@ -223,7 +240,7 @@ export default function CinePlayer({
             if (e.data === 1 || e.data === 2 || e.data === 0) clearTimeout(timerRef.current);
             if (e.data === 1) {
               setPhase("playing");
-              setDuration(playerRef.current?.getDuration() ?? 0);
+              setDuration(largo(playerRef.current?.getDuration() ?? 0));
             } else if (e.data === 2) setPhase("paused");
             else if (e.data === 0) setPhase("ended");
           },
@@ -235,16 +252,16 @@ export default function CinePlayer({
             if (!EMBED_REFUSED.includes(e.data) || host + 1 >= HOSTS.length) return fail();
             release();
             expect(STALL_MS, fail);
-            open(host + 1);
+            void open(host + 1);
           },
         },
       });
+      if (p) playerRef.current = p;
     };
-    open(0);
-  }, [ytId, trackId, release, fail, expect]);
+    void open(0);
+  }, [ytId, trackId, hasta, largo, release, fail, expect]);
 
-  /* Un reproductor por video: quien cambia de video (Okupas) remonta el
-     componente con otra `key`, y acá solo se arranca y se libera. */
+  /* Un reproductor por video: quien cambia de video remonta el componente con otra `key`, y acá solo se arranca y se libera. */
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- el arranque mueve el estado del reproductor una sola vez
     if (autoStart) start();
@@ -255,9 +272,13 @@ export default function CinePlayer({
   /* El tiempo solo se consulta mientras reproduce. */
   useEffect(() => {
     if (phase !== "playing") return;
-    const t = setInterval(() => setTime(playerRef.current?.getCurrentTime() ?? 0), 250);
+    const t = setInterval(() => {
+      const p = playerRef.current, s = p?.getCurrentTime() ?? 0;
+      setTime(s);
+      if (hasta && s >= hasta) { p?.pauseVideo(); clearTimeout(timerRef.current); setPhase("ended"); }
+    }, 250);
     return () => clearInterval(t);
-  }, [phase]);
+  }, [phase, hasta]);
 
   /* Medición con los nombres de video que GA4 ya reconoce: arranque, cada
      cuarto visto y final. Cada hito sale una vez por reproductor, aunque se
@@ -273,9 +294,9 @@ export default function CinePlayer({
     [title, ytId],
   );
   useEffect(() => {
-    if (phase === "playing") hito("video_start");
+    if (phase === "playing" && !hitosRef.current.has("video_start")) { hito("video_start"); alArrancar?.(); }
     if (phase === "ended") hito("video_complete");
-  }, [phase, hito]);
+  }, [phase, hito, alArrancar]);
   useEffect(() => {
     if (!duration) return;
     for (const p of [25, 50, 75]) if (time / duration >= p / 100) hito("video_progress", { video_percent: p });
@@ -286,13 +307,13 @@ export default function CinePlayer({
   useEffect(() => {
     const p = playerRef.current;
     if (!trackId || !p) return;
-    const save = () => saveProgress(trackId, p.getCurrentTime(), p.getDuration());
+    const fin = largo(p.getDuration()), save = () => saveProgress(trackId, p.getCurrentTime(), fin);
     if (phase === "paused") save();
-    if (phase === "ended") saveProgress(trackId, p.getDuration(), p.getDuration());
+    if (phase === "ended") saveProgress(trackId, fin, fin);
     if (phase !== "playing") return;
     const t = setInterval(save, 5000);
     return () => clearInterval(t);
-  }, [phase, trackId]);
+  }, [phase, trackId, largo]);
 
   useEffect(() => {
     const onFs = () => setFullscreen(document.fullscreenElement === boxRef.current);
@@ -306,6 +327,7 @@ export default function CinePlayer({
     setPhase("loading");
     if (!p) return start();
     expect(STALL_MS, fail);
+    if (phase === "ended") p.seekTo(0, true);
     p.playVideo();
   };
 
@@ -357,22 +379,23 @@ export default function CinePlayer({
             <div className="cp-failed" role="alert">
               <p>El video no pudo arrancar acá.</p>
               <div className="cp-failed-actions">
-                <a className="cp-failed-btn is-primary" href={`https://www.youtube.com/watch?v=${ytId}`} target="_blank" rel="noopener noreferrer">
-                  Ver en YouTube
-                </a>
+                {!hasta && (
+                  <a className="cp-failed-btn is-primary" href={`https://www.youtube.com/watch?v=${ytId}`} target="_blank" rel="noopener noreferrer">
+                    Ver en YouTube
+                  </a>
+                )}
                 <button type="button" className="cp-failed-btn" onClick={toggle}>Reintentar</button>
               </div>
             </div>
           ) : (
             <>
-              {adelanto && label && !started && <RotuloTrailer texto={label} />}
-              <button type="button" className="play-btn cp-big-play" onClick={toggle} aria-label={`Reproducir ${title}`}>
-                <CaraPlay cargando={phase === "loading"} />
+              {label !== "Tráiler" && !started && <RotuloTrailer texto={label} />}
+              <button type="button" className="play-btn cp-big-play" onClick={toggle} aria-label={phase === "paused" ? `Seguir viendo ${title}` : `Ver ${title}`}>
+                <CaraPlay texto={phase === "ended" ? "Verlo de nuevo" : phase === "paused" ? "Seguir" : "Ver tráiler"} cargando={phase === "loading"} />
               </button>
+              {phase === "ended" && final}
             </>
           )}
-          {label && !adelanto && !started && <span className="cp-label">{label}</span>}
-          {phase === "ended" && <span className="cp-label">Volver a ver</span>}
         </div>
       )}
 
