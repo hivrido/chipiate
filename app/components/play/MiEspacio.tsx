@@ -90,6 +90,23 @@ function Plan({ m, hayPlanes }: { m: Miembro; hayPlanes: boolean }) {
   );
 }
 
+/** Lo que reservó y todavía no se cobra. */
+function Reservas({ m }: { m: Miembro }) {
+  const { va, error, hacer } = useHacer(), [suelta, setSuelta] = useState(""), l = m.compras.filter((c) => c.estado === "reservada");
+  if (!l.length) return null;
+  return (
+    <section className="es-caja" aria-label="Tus reservas">
+      <h2 className="ev-h2">Tus reservas</h2>
+      <p className="co-nota">No pagaste nada. Te escribimos cuando se abra el pago, y ahí decidís.</p>
+      <ul className="es-lista">{l.map((c) => <li key={c.token}><Link href={`/pagar/${c.token}/`}><span><b>{c.detalle}</b><small>Reservada el {fecha(c.en)}</small></span><span className="es-monto">{pesos(c.total)}</span></Link></li>)}</ul>
+      <Falla>{error}</Falla>
+      {l.map((c) => suelta === c.token
+        ? <div key={c.token} className="es-confirma"><p><b>Se cancela {c.detalle} y tu lugar queda libre.</b></p><div className="es-botones"><button type="button" className="hp-btn is-peligro" disabled={va} onClick={() => hacer("soltar", { orden: c.token })}>{va ? "Un segundo…" : "Cancelar la reserva"}</button><button type="button" className="hp-btn is-ghost" onClick={() => setSuelta("")}>Mejor no</button></div></div>
+        : <p key={c.token} className="es-salidas"><button type="button" className="fo-enlace" onClick={() => setSuelta(c.token)}>Cancelar {c.detalle}</button></p>)}
+    </section>
+  );
+}
+
 const TICKET: Record<string, string> = { reservada: "Confirmada", espera: "Lista de espera", pendiente: "Falta el pago", usada: "Ya entraste" };
 function Entradas({ m, hayEventos }: { m: Miembro; hayEventos: boolean }) {
   return (
@@ -126,7 +143,7 @@ function Titulos({ m }: { m: Miembro }) {
   );
 }
 
-const COMPRA: Record<string, string> = { pendiente: "Sin terminar", pagada: "Pagada, de prueba", rechazada: "Rechazada", vencida: "Venció", reembolsada: "Devuelta", anulada: "Anulada" };
+const COMPRA: Record<string, string> = { reservada: "Reservada, sin pagar", pendiente: "Sin terminar", pagada: "Pagada, de prueba", rechazada: "Rechazada", vencida: "Venció", reembolsada: "Devuelta", anulada: "Anulada" };
 function Datos({ m }: { m: Miembro }) {
   const router = useRouter(), { va, error, hacer } = useHacer(), [borrar, setBorrar] = useState(false), [falla, setFalla] = useState("");
   const bajar = async () => {
@@ -151,7 +168,7 @@ function Datos({ m }: { m: Miembro }) {
 }
 
 export default function MiEspacio({ m, hayPlanes, hayEventos }: { m: Miembro; hayPlanes: boolean; hayEventos: boolean }) {
-  const pendiente = m.compras.find((c) => c.estado === "pendiente");
+  const pendiente = m.compras.find((c) => c.estado === "pendiente"), compras = m.compras.filter((c) => c.estado !== "reservada");
   return (
     <>
       <header className="pg-cabeza">
@@ -161,6 +178,7 @@ export default function MiEspacio({ m, hayPlanes, hayEventos }: { m: Miembro; ha
       <div className="es">
         <div className="es-col">
           <Plan m={m} hayPlanes={hayPlanes} />
+          <Reservas m={m} />
           {m.pases.map((p) => <section key={p.grupo + p.nivel} className="es-pase"><p className="es-rotulo">{p.grupo}</p><h2>{p.nivel}</h2><ul>{p.beneficios.map((b) => <li key={b}>{b}</li>)}</ul></section>)}
         </div>
         <div className="es-col">
@@ -172,7 +190,7 @@ export default function MiEspacio({ m, hayPlanes, hayEventos }: { m: Miembro; ha
             </section>
           )}
           <Titulos m={m} />
-          {m.compras.length > 0 && <section className="es-caja" aria-label="Tus compras"><h2 className="ev-h2">Tus compras</h2><ul className="es-lista">{m.compras.map((c) => <li key={c.token}><Link href={`/pagar/${c.token}/`}><span><b>{c.detalle}</b><small>{COMPRA[c.estado]}, {fecha(c.en)}</small></span><span className="es-monto">{pesos(c.total)}</span></Link></li>)}</ul></section>}
+          {compras.length > 0 && <section className="es-caja" aria-label="Tus compras"><h2 className="ev-h2">Tus compras</h2><ul className="es-lista">{compras.map((c) => <li key={c.token}><Link href={`/pagar/${c.token}/`}><span><b>{c.detalle}</b><small>{COMPRA[c.estado]}, {fecha(c.en)}</small></span><span className="es-monto">{pesos(c.total)}</span></Link></li>)}</ul></section>}
           <Datos m={m} />
         </div>
       </div>

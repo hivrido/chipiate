@@ -12,6 +12,7 @@ import { cuantos, pesos } from "../../lib/formato";
 import type { Beneficio, Pase, Plan } from "../../lib/publico";
 import { BotonAvisame } from "./Avisame";
 import { Segmentos } from "./Campos";
+import { useCatalogo } from "./Catalogo";
 import Compra, { precioDe, type Pedido, type Que } from "./Compra";
 
 /** La luz de la tarjeta sigue al puntero (compras.css). Con movimiento reducido no la usa. */
@@ -43,7 +44,7 @@ function Sala({ cupo, quedan }: { cupo: number; quedan: number }) {
 }
 
 export default function Planes({ planes, beneficios, pases, quien }: { planes: Plan[]; beneficios: Beneficio[]; pases: Pase[]; quien: Miembro | null }) {
-  const [periodo, setPeriodo] = useState<Periodo>("mes"), [pedido, setPedido] = useState<Pedido | null>(null), pagos = planes.filter((p) => !p.gratis);
+  const { demo } = useCatalogo(), reservado = quien?.compras.filter((c) => c.estado === "reservada") ?? [], [periodo, setPeriodo] = useState<Periodo>("mes"), [pedido, setPedido] = useState<Pedido | null>(null), pagos = planes.filter((p) => !p.gratis);
   const abrir = (que: Que) => setPedido((p) => ({ n: (p?.n ?? 0) + 1, abierto: true, que })), cerrar = () => setPedido((p) => p && { ...p, abierto: false });
   const ahorro = Math.max(0, ...pagos.map((p) => 1 - Number(p.anual ?? 0) / (12 * Number(p.mensual || 1)))), propuesto = pagos.some((p) => !p.a_la_venta), mio = (quien?.membresia ?? quien?.plan)?.codigo;
   return (
@@ -64,13 +65,15 @@ export default function Planes({ planes, beneficios, pases, quien }: { planes: P
               <p className="pl-mas">{antes ? `Todo lo de ${antes.nombre}, y además` : "Para empezar"}</p>
               <ul className="pl-lista">{suma(beneficios, p.codigo, antes?.codigo).map((x) => <li key={x}><Si />{x}</li>)}</ul>
               {mio === p.codigo ? <p className="pl-tuyo">{p.gratis ? "Ya sos parte" : "Es tu plan"}</p>
+                : reservado.some((c) => c.plan === p.codigo && c.clase !== "regalo") ? <p className="pl-tuyo">Lo tenés reservado</p>
                 : p.gratis ? !quien && <BotonAvisame className="hp-btn is-ghost">Sumarme gratis</BotonAvisame>
                 : <button type="button" className={`hp-btn ${i === planes.length - 1 ? "is-gold" : "is-primary"}`} onClick={() => abrir({ clase: "suscripcion", plan: p })} aria-haspopup="dialog">{quien?.membresia ? `Cambiar a ${p.nombre}` : `Quiero ${p.nombre}`}</button>}
             </article>
           );
         })}
       </div>
-      {propuesto && <p className="pl-prueba"><b>Modo prueba.</b> Los precios son una propuesta y las compras no cobran nada.</p>}
+      {!demo && pagos.length > 0 && <p className="pl-prueba"><b>Hoy no pagás nada.</b> Reservás tu lugar y te escribimos cuando se abra el pago.</p>}
+      {demo && propuesto && <p className="pl-prueba"><b>Modo prueba.</b> Los precios son una propuesta y las compras no cobran nada.</p>}
 
       {beneficios.length > 0 && (
         <section className="pg-bloque">
@@ -101,6 +104,7 @@ export default function Planes({ planes, beneficios, pases, quien }: { planes: P
                     <Sala cupo={p.cupo} quedan={p.quedan} />
                     <p>{p.quedan > 0 ? <><b>{cuantos(p.quedan)}</b> de {cuantos(p.cupo)} disponibles</> : "Agotado"}</p>
                     {quien?.pases.some((x) => x.grupo === p.grupo && x.nivel === p.nivel) ? <p className="pl-tuyo">Ya es tuyo</p>
+                      : reservado.some((c) => c.pase === p.id) ? <p className="pl-tuyo">Lo tenés reservado</p>
                       : <button type="button" className="hp-btn is-gold" disabled={p.quedan < 1} onClick={() => abrir({ clase: "pase", pase: p })} aria-haspopup="dialog">Ser {p.nivel}</button>}
                   </div>
                 </article>

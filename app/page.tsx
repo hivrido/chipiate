@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Marco from "./components/play/Marco";
 import PlayHome from "./components/play/PlayHome";
 import { meta } from "./lib/meta";
-import { datos, oficio } from "./lib/publico";
+import { datos, obrasDe, oficio } from "./lib/publico";
 import { JsonLd, SITE, organizacion, sitioWeb } from "./lib/schema";
 
 export const viewport: Viewport = { themeColor: "#0a0a0b" };
@@ -19,7 +19,7 @@ export default async function Page() {
   return (
     <Marco>
       <JsonLd data={{ "@context": "https://schema.org", "@graph": [organizacion, sitioWeb, { "@type": "ItemList", name: "Catálogo de Chipiate", url: `${SITE}/`, itemListElement: lista }] }} />
-      <PlayHome eventos={d.eventos.filter((e) => e.estado === "publicado").slice(0, 3)} artistas={d.artistas.map((a) => ({ slug: a.slug, nombre: a.nombre, foto: a.foto, rol: oficio(d, a) }))} contenidos={d.contenidos.slice(0, 8)} />
+      <PlayHome eventos={d.eventos.filter((e) => e.estado === "publicado").slice(0, 3)} artistas={d.artistas.map((a) => ({ a, n: obrasDe(d, a.slug).length })).sort((x, y) => y.n - x.n).slice(0, 18).map(({ a }) => a).map((a) => ({ slug: a.slug, nombre: a.nombre, foto: a.foto, rol: oficio(d, a) }))} contenidos={d.contenidos.slice(0, 8)} />
     </Marco>
   );
 }

@@ -58,14 +58,14 @@ export const quien = cache(async (): Promise<Miembro | null> => {
 
 export type Periodo = "mes" | "anio";
 export type EstadoEntrada = "pendiente" | "reservada" | "espera" | "usada" | "cancelada";
-export type EstadoOrden = "pendiente" | "pagada" | "rechazada" | "vencida" | "anulada" | "reembolsada";
+export type EstadoOrden = "pendiente" | "reservada" | "pagada" | "rechazada" | "vencida" | "anulada" | "reembolsada";
 /** Lo que ve cada persona en su espacio. */
 export type Miembro = {
   nombre: string; contacto: string; plan: { codigo: string; nombre: string; acompanantes: number; vota: boolean; descuento: number }; avisos: boolean;
   /** El plan que pagó, aunque hoy esté en pausa y use el gratis. */
   membresia: { codigo: string; nombre: string; estado: "activa" | "gracia" | "pausada"; hasta: string | null; renueva: boolean; periodo: Periodo; origen: "alta" | "regalo" | "cortesia"; siguiente: string | null; arrepentirse: boolean } | null;
   titulos: { slug: string; titulo: string }[]; entradas: { token: string; estado: EstadoEntrada; evento: string; titulo: string; inicio: string; sede: string | null }[];
-  compras: { token: string; numero: number; detalle: string; total: number; estado: EstadoOrden; en: string }[]; pases: { grupo: string; nivel: string; beneficios: string[] }[];
+  compras: { token: string; numero: number; detalle: string; total: number; estado: EstadoOrden; en: string; clase?: Orden["clase"]; plan?: string | null; pase?: string | null }[]; pases: { grupo: string; nivel: string; beneficios: string[] }[];
   votaciones: { id: string; titulo: string; opciones: string[]; cierra: string; mio: number | null }[]; contenidos: { titulo: string; tipo: string; enlace: string | null; publicidad: boolean; en: string; artista: string | null }[];
 };
 export type Orden = {

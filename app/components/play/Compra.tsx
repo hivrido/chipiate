@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * Sumarse a un plan, regalarlo, cambiarlo o comprar un pase. Junta los datos,
- * pide la orden y sigue en la página de pago. El precio que vale es el que
+ * Sumarse a un plan, regalarlo, cambiarlo o tomar un pase. Hasta que se abra el
+ * cobro queda reservado, sin pagar; en la demostración sigue al pago de prueba. El precio que vale es el que
  * calcula el panel: lo de acá es para mostrarlo.
  */
 
@@ -13,6 +13,7 @@ import type { Miembro, Periodo } from "../../lib/central";
 import { PERMISO } from "../../lib/etiquetas";
 import { fecha, pesos } from "../../lib/formato";
 import type { Pase, Plan } from "../../lib/publico";
+import { useCatalogo } from "./Catalogo";
 import { Bien, Campo, Falla, Mandar, Persona, Segmentos, Tilde, Trampa, deForm } from "./Campos";
 import Dialogo from "./Dialogo";
 import { useEnvio } from "./enviar";
@@ -23,7 +24,7 @@ export const precioDe = (p: Plan, periodo: Periodo) => Number((periodo === "anio
 const PERIODOS: [Periodo, string][] = [["mes", "Por mes"], ["anio", "Por año"]];
 
 function Formulario({ que, planes, desde, quien, alCerrar }: { que: Que; planes: Plan[]; desde: Periodo; quien: Miembro | null; alCerrar: () => void }) {
-  const router = useRouter(), [periodo, setPeriodo] = useState(desde), [plan, setPlan] = useState(que.clase === "pase" ? null : que.plan);
+  const router = useRouter(), { demo } = useCatalogo(), [periodo, setPeriodo] = useState(desde), [plan, setPlan] = useState(que.clase === "pase" ? null : que.plan);
   const cambia = que.clase === "suscripcion" && !!quien?.membresia, compra = useEnvio<{ orden: string }>("comprar"), cambio = useEnvio<{ token?: string; desde?: string }>("miembro");
   const { va, error } = cambia ? cambio : compra, pase = que.clase === "pase" ? que.pase : null, total = pase ? pase.precio : precioDe(plan!, periodo), corre = cambio.listo?.desde;
   const seguir = async (e: React.SyntheticEvent<HTMLFormElement>) => {
@@ -40,7 +41,7 @@ function Formulario({ que, planes, desde, quien, alCerrar }: { que: Que; planes:
         <h2 id="compra-titulo" className="co-nombre">{pase ? <>{pase.grupo}<em>{pase.nivel}</em></> : plan!.nombre}</h2>
         <p className="co-total" key={total}><b>{pesos(total)}</b>{pase ? "pago único" : que.clase === "regalo" ? (periodo === "anio" ? "por un año" : "por un mes") : periodo === "anio" ? "por año" : "por mes"}</p>
         {pase ? <ul className="pl-lista">{pase.beneficios.map((b) => <li key={b}>{b}</li>)}</ul>
-          : que.clase === "suscripcion" && <p className="co-nota">Te avisamos 7 días antes de renovar, con la fecha y el monto. La baja se hace en dos toques.</p>}
+          : que.clase === "suscripcion" && <p className="co-nota">{demo ? "Te" : "Cuando se abra el pago, te"} avisamos 7 días antes de renovar, con la fecha y el monto. La baja se hace en dos toques.</p>}
       </div>
       <div className="av-lado">
         {corre ? (
@@ -58,8 +59,8 @@ function Formulario({ que, planes, desde, quien, alCerrar }: { que: Que; planes:
             {!quien?.avisos && !cambia && <Tilde name="acepta">{PERMISO.comprar}</Tilde>}
             <Trampa />
             <Falla>{error}</Falla>
-            <Mandar va={va || !!compra.listo || !!cambio.listo} clase="is-gold">{cambia ? "Cambiar de plan" : "Seguir al pago de prueba"}</Mandar>
-            <p className="co-chico">Modo prueba: no se cobra nada. Al seguir aceptás los <Link href="/terminos/">términos</Link>. Tenés 10 días para arrepentirte.</p>
+            <Mandar va={va || !!compra.listo || !!cambio.listo} clase="is-gold">{!demo ? "Reservar sin pagar" : cambia ? "Cambiar de plan" : "Seguir al pago de prueba"}</Mandar>
+            <p className="co-chico">{demo ? "Modo prueba: no se cobra nada." : "Hoy no pagás nada. Te escribimos cuando se abra el pago, y ahí decidís."} Al seguir aceptás los <Link href="/terminos/">términos</Link>.{demo && " Tenés 10 días para arrepentirte."}</p>
           </form>
         )}
       </div>
