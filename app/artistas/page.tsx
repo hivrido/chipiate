@@ -4,34 +4,45 @@ import { BotonAvisame } from "../components/play/Avisame";
 import Marco from "../components/play/Marco";
 import Poster from "../components/play/Poster";
 import { meta } from "../lib/meta";
-import { datos, obrasDe, oficio, porClaridad, type Artista, type Datos } from "../lib/publico";
+import { datos, obrasDe, oficio, type Artista } from "../lib/publico";
 
 export const generateMetadata = (): Promise<Metadata> => meta({ titulo: "Artistas | Chipiate", texto: "Quienes escriben, dirigen y actúan las historias de Chipiate, con todo lo que hicieron.", ruta: "/artistas/" });
 
-/* Sin foto cargada va el afiche de una de sus obras, teñido. Se reparten para
-   que no se repitan: elige primero quien tiene menos para elegir. */
-function repartir(d: Datos): Map<string, string> {
-  const usados = new Set<string>(), va = new Map<string, string>(), quedan = d.artistas.filter((a) => !a.foto).map((a) => ({ slug: a.slug, de: obrasDe(d, a.slug).flatMap((o) => o.obra.poster ?? []).reverse().sort(porClaridad) })).sort((a, b) => a.de.length - b.de.length);
-  for (const { slug, de } of quedan) { const p = de.find((x) => !usados.has(x)) ?? de[0]; if (p) { usados.add(p); va.set(slug, p); } }
-  return va;
-}
-function Tarjeta({ a, d, fondo }: { a: Artista; d: Datos; fondo?: string }) {
-  const obras = obrasDe(d, a.slug);
-  return (
+/* Cada persona va una sola vez, en el primer grupo que le corresponde, y
+   primero quienes más obras hicieron. Con foto, tarjeta grande; sin foto, una
+   ficha compacta: repetir los mismos afiches no decía quién es quién. */
+const GRUPOS: [string, (deptos: string[]) => boolean][] = [
+  ["Dirección y guion", (l) => l.includes("direccion") || l.includes("creacion")],
+  ["Elenco", (l) => l.includes("elenco")],
+  ["Equipo", () => true],
+];
+type Fila = { a: Artista; obras: string[]; que: string; deptos: string[] };
+function Tarjeta({ a, obras, que }: Fila) {
+  return a.foto ? (
     <Link href={`/artistas/${a.slug}/`} className="ar">
-      {a.foto ? <Poster src={a.foto} sizes="(max-width: 600px) 92vw, 420px" className="ar-foto" /> : fondo && <Poster src={fondo} sizes="(max-width: 600px) 92vw, 640px" className="ar-foto is-obra" />}
-      <span className="ar-datos"><span className="hp-kicker">{oficio(d, a)}</span><h2>{a.nombre}</h2><span className="ar-obras">{obras.map((o) => o.obra.title).join(", ")}</span></span>
+      <Poster src={a.foto} sizes="(max-width: 600px) 92vw, 420px" className="ar-foto" />
+      <span className="ar-datos"><span className="hp-kicker">{que}</span><h3>{a.nombre}</h3><span className="ar-obras">{obras.join(", ")}</span></span>
     </Link>
+  ) : (
+    <Link href={`/artistas/${a.slug}/`} className="ar-ficha"><span className="hp-kicker">{que}</span><h3>{a.nombre}</h3><span className="ar-obras">{obras.join(", ")}</span></Link>
   );
 }
 export default async function Page() {
-  const d = await datos(), fondos = repartir(d);
+  const d = await datos();
+  const filas: Fila[] = d.artistas.map((a) => { const l = obrasDe(d, a.slug); return { a, obras: l.map((o) => o.obra.title), que: oficio(d, a), deptos: l.flatMap((o) => o.creditos.map((c) => c.departamento)) }; }).sort((x, y) => y.obras.length - x.obras.length);
+  const grupos = GRUPOS.map(([t]) => ({ t, l: filas.filter((f) => GRUPOS.find(([, va]) => va(f.deptos))![0] === t) })).filter((g) => g.l.length);
   return (
     <Marco>
       <div className="pg">
         <header className="pg-cabeza"><h1 className="pg-titulo">Quiénes las hacen</h1><p className="pg-bajada">Las personas que escriben, dirigen y actúan estas historias, con todo lo que hicieron.</p></header>
-        {d.artistas.length ? <div className="ar-grilla">{d.artistas.map((a) => <Tarjeta key={a.slug} a={a} d={d} fondo={fondos.get(a.slug)} />)}</div>
-          : <div className="pg-vacio"><p>Los perfiles se están cargando. El elenco y el equipo de cada obra ya figuran en su ficha.</p><BotonAvisame className="hp-btn is-gold">Avisame cuando estén</BotonAvisame></div>}
+        {grupos.map(({ t, l }) => { const con = l.filter((f) => f.a.foto), sin = l.filter((f) => !f.a.foto); return (
+          <section key={t} className="ar-grupo" aria-label={t}>
+            <h2 className="pg-h2">{t}</h2>
+            {con.length > 0 && <div className="ar-grilla">{con.map((f) => <Tarjeta key={f.a.slug} {...f} />)}</div>}
+            {sin.length > 0 && <div className="ar-fichas">{sin.map((f) => <Tarjeta key={f.a.slug} {...f} />)}</div>}
+          </section>
+        ); })}
+        {!filas.length && <div className="pg-vacio"><p>Los perfiles se están cargando. El elenco y el equipo de cada obra ya figuran en su ficha.</p><BotonAvisame className="hp-btn is-gold">Avisame cuando estén</BotonAvisame></div>}
       </div>
     </Marco>
   );

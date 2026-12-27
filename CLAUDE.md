@@ -8,7 +8,7 @@ con entrada, planes y el espacio de cada persona. Nació como copia de Hivrido P
 - **El único nombre visible es «Chipiate»**, sin «PLAY». Eslogan: «Chipiate. Hacete la película.»
 - **Okupas no va en ningún lado**, a pedido (27/12/2026). Sus direcciones viejas llevan a la portada (`next.config.ts`).
 - **Desde el 26/12/2026 Chipiate es la plataforma y Suvidon la oferta de agentes** (antes era al revés; el tag `antes-del-intercambio` guarda lo anterior). Los dos sitios no se enlazan ni se redirigen entre sí, a pedido.
-- Está en prelanzamiento: no se cobra nada. Los planes y pases son propuestas y los pagos, de prueba.
+- Está en prelanzamiento: no se cobra nada. Los planes y el Pase Fundador están publicados desde el 27/12/2026 y **se reservan sin pagar**: la reserva ocupa su cupo, no activa nada y se cancela desde `/mi-espacio/`. El pago de prueba solo existe si la base dice `demo`.
 
 ## Lo que se muestra y de dónde sale
 
@@ -31,6 +31,8 @@ nunca le habla: pasa siempre por el servidor de este sitio.
 - Los títulos grandes usan `--hp-titular` (`play.css`): con menos interlineado, la tilde de una mayúscula pisa el renglón de arriba.
 - Contacto: `app/lib/contacto.ts`. Sin mail propio todavía. El WhatsApp y el Instagram son los de Hivrido.
 - Logo: el arte de `public/images/logo/CHIPIATE_logo-final.svg` tal cual (letras blancas con volumen y la A en degradé), servido en `chipiate-logo.webp`. `app/components/ui/LogoAnimated.tsx` lo separa por letra y le suma los trazos en amarillo `#FFC21A`; animación en `.hv-logo` (`app/globals.css`). Íconos: la C (`favicon.svg`, `apple-touch-icon.png`, `images/logo/chipiate-512.png`). El azul no va.
+- Una página que muestra quién entró (`quien()`) lleva `await connection()` arriba: si se genera sin planes ni eventos queda fija y no se entera cuando se publica el primero.
+- `/artistas/` va por grupos; quien no tiene foto lleva ficha compacta, sin afiche repetido.
 - Los números 01 a 05 del destacado no llevan recuadro de luz, a pedido.
 - Sin analítica de terceros: la etiqueta de Google Ads de Hivrido no se copió a propósito. El recorrido (visita, tráiler, interesado) se cuenta en el panel, sin cookies y sin guardar quién fue.
 - Los textos de `/terminos/`, `/privacidad/`, `/arrepentimiento/` y `/baja/` son **borradores para que los revise un abogado**, y así lo dicen.
