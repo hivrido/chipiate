@@ -97,7 +97,7 @@ const TITLES: Title[] = [
   /* ── SERIES ─────────────────────────────────────────────────────────── */
   {
     id: "rytmos",
-    title: "RYTMOS",
+    title: "Chipiado",
     type: "serie",
     genre: "",
     colecciones: ["universo-rytmos"],
@@ -478,7 +478,7 @@ const TITLES: Title[] = [
 
 /** Universos y colecciones. Un universo junta historias que comparten mundo. */
 export type Coleccion = { slug: string; nombre: string; clase: string; detalle?: string | null };
-export const COLECCIONES: Coleccion[] = [{ slug: "universo-rytmos", nombre: "Universo RYTMOS", clase: "universo" }];
+export const COLECCIONES: Coleccion[] = [{ slug: "universo-rytmos", nombre: "Universo Chipiado", clase: "universo" }];
 
 /** Una obra lista para mostrar: la de acá, la del panel o las dos juntas (lib/publico.ts). */
 export type Entry = Pick<Title, "id" | "title" | "type" | "year" | "genre" | "synopsis" | "poster" | "duration" | "seasons" | "hero"> & {
